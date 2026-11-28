@@ -57,7 +57,7 @@
                 [attr.aria-label]="salon.name"
                 (scroll)="onPhotosScroll($event, salon.id)"
               >
-                @for (photo of salon.photos; track photo) {
+                @for (photo of salon.photos; track photo; let i = $index) {
                   <div class="slide">
                     @if (!loadedPhotos().includes(photo)) {
                       <app-spinner class="loading" [small]="true" />
@@ -67,9 +67,7 @@
                       decoding="async"
                       [src]="photo"
                       [alt]="salon.name"
-                      [style.object-position]="
-                        (photo === salon.image ? salon.imagePosition : undefined) | focus
-                      "
+                      [style.object-position]="salon.positions[i] | focus"
                       (load)="photoLoaded(photo)"
                       (error)="photoLoaded(photo)"
                     />
@@ -169,7 +167,7 @@
               [attr.aria-label]="offer.name"
               (scroll)="onPhotosScroll($event, 'near-' + offer.id)"
             >
-              @for (photo of offer.photos; track photo) {
+              @for (photo of offer.photos; track photo; let i = $index) {
                 <div class="slide">
                   @if (!loadedPhotos().includes(photo)) {
                     <app-spinner class="loading" [small]="true" />
@@ -178,9 +176,7 @@
                     [src]="photo"
                     [alt]="offer.name"
                     loading="lazy"
-                    [style.object-position]="
-                      (photo === offer.image ? offer.imagePosition : undefined) | focus
-                    "
+                    [style.object-position]="offer.positions[i] | focus"
                     (load)="photoLoaded(photo)"
                     (error)="photoLoaded(photo)"
                   />

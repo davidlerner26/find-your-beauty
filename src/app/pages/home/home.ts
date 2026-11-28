@@ -9,6 +9,7 @@ import { Auth } from '../../services/auth';
 import { UserLocation } from '../../services/user-location';
 import { Spinner } from '../../components/spinner/spinner';
 import {
+  photoPositions,
   hasLocation,
   ImagePosition,
   isPro,
@@ -42,6 +43,8 @@ type Salon = {
   name: string;
   image: string;
   imagePosition?: ImagePosition;
+  // The part of each photo that shows (see photoPositions)
+  positions: (ImagePosition | undefined)[];
   // Work photos shown in the featured card (the profile photo when there is no gallery)
   photos: string[];
   address: string;
@@ -167,6 +170,7 @@ export class Home {
       name: professional.name,
       image: professional.image,
       imagePosition: professional.imagePosition,
+      positions: photoPositions(professional),
       photos: professional.gallery.length ? professional.gallery : [professional.image],
       address: shortLocationLabel(professional),
       rating: professional.rating,

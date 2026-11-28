@@ -1,6 +1,7 @@
 import { RJ_NEIGHBORHOODS } from '../../models/neighborhoods';
 import {
   DEFAULT_AVAILABILITY,
+  photoPositions,
   hasLocation,
   isPro,
   locationLabel,
@@ -99,8 +100,8 @@ export const toCard = (professional: Professional, user: Point | null) => {
   const km = located ? distanceKm(user, professional.position) : null;
   return {
     ...professional,
-    cardImage: professional.image,
-    cardPosition: professional.imagePosition,
+    // The part of each photo that shows (see photoPositions)
+    positions: photoPositions(professional),
     // The photos of the work (the profile photo when there is no gallery), like the cards of the home
     photos: professional.gallery.length ? professional.gallery : [professional.image],
     address: locationLabel(professional),

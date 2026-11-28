@@ -34,6 +34,7 @@ import { Professionals } from '../../services/professionals';
 import { LocationPrompt } from '../../components/location-prompt/location-prompt';
 import { UserLocation } from '../../services/user-location';
 import {
+  photoPositions,
   hasLocation,
   categoryOfService,
   SERVICE_NAMES,
@@ -347,6 +348,7 @@ export class Explore implements OnInit {
         address: shortLocationLabel(salon),
         // Work photos (the profile photo when there is no gallery)
         photos: salon.gallery.length ? salon.gallery : [salon.image],
+        positions: photoPositions(salon),
         distance: user && located ? formatDistance(distanceKm(user, salon.position)) : null,
         km: user && located ? distanceKm(user, salon.position) : null,
       };

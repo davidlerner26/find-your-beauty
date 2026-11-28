@@ -26,6 +26,7 @@ import { Location } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
 import {
   formatDuration,
+  photoPositions,
   hasLocation,
   Professional,
   Review,
@@ -293,6 +294,7 @@ export class ArtistDetails {
 
   // Home-only professionals have no address: there is nothing to find on the map
   protected readonly hasLocation = hasLocation;
+  protected readonly photoPositionsOf = photoPositions;
 
   // The photos of the cover: the gallery, or the profile photo when there is no gallery
   protected heroPhotos(artist: Professional) {

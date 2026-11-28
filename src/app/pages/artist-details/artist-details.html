@@ -28,9 +28,7 @@
           (keydown.enter)="openViewer($event, heroPhotos(artist), i)"
           [src]="photo"
           [alt]="t.photoOf(artist.name)"
-          [style.object-position]="
-            (photo === artist.image ? artist.imagePosition : undefined) | focus
-          "
+          [style.object-position]="photoPositionsOf(artist)[i] | focus"
         />
       }
     </div>

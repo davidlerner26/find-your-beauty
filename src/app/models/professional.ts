@@ -172,9 +172,15 @@ export const SERVICE_PLACES: { key: 'studio' | 'home'; label: string }[] = [
 export type Professional = {
   id: string;
   name: string;
-  // The one photo of the professional: cards, top of the page and round avatars in messages
+  // The profile photo: round avatars (messages, favorites). When there is no gallery it is also the photo of the cards and of the
+  // top of the page.
   image: string;
   imagePosition?: ImagePosition;
+  // Which part of each photo of the gallery shows when it is cropped (cards, top of the page): one for each photo, in the order of the
+  // gallery. A photo with no position is centered.
+  galleryPositions?: ImagePosition[];
+  // The position of the first photo, from when only that one could be adjusted (read when there are no `galleryPositions`)
+  galleryPosition?: ImagePosition;
   address: string;
   // Profiles from before this existed work at their address
   serviceMode?: ServiceMode;
@@ -214,6 +220,21 @@ export type Professional = {
   proUntil?: { toMillis(): number } | null;
   availability?: Availability;
 };
+
+// The part of each photo that shows when it is cropped (cards, top of the page), in the order of the photos that are shown: the
+// gallery, or the profile photo when there is no gallery. `undefined` is centered.
+export const photoPositions = (
+  professional: Pick<Professional, 'imagePosition' | 'galleryPositions' | 'galleryPosition'> & {
+    gallery?: string[];
+  },
+): (ImagePosition | undefined)[] =>
+  professional.gallery?.length
+    ? professional.gallery.map(
+        (_, index) =>
+          professional.galleryPositions?.[index] ??
+          (index === 0 ? professional.galleryPosition : undefined),
+      )
+    : [professional.imagePosition];
 
 // A professional with an active Pro subscription (the badge, the priority and the featured section)
 export const isPro = (professional: Pick<Professional, 'pro'>) => professional.pro === true;

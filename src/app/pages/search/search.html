@@ -115,15 +115,13 @@
         [attr.aria-label]="item.name"
         (scroll)="onPhotosScroll($event, item.id)"
       >
-        @for (photo of item.photos; track photo) {
+        @for (photo of item.photos; track photo; let i = $index) {
           <div class="slide">
             <img
               [src]="photo"
               [alt]="item.name"
               loading="lazy"
-              [style.object-position]="
-                (photo === item.cardImage ? item.cardPosition : undefined) | focus
-              "
+              [style.object-position]="item.positions[i] | focus"
             />
           </div>
         }

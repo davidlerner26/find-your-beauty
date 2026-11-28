@@ -36,6 +36,10 @@
   </button>
 </div>
 
+@if (round()) {
+  <span i18n class="caption">Arraste para ajustar</span>
+}
+
 @if (previews().length) {
   <div class="previews">
     @if (previews().includes('circle')) {

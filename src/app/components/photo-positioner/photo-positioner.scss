@@ -32,6 +32,14 @@
   }
 }
 
+// Under a round frame: the words do not fit inside a circle
+.caption {
+  display: block;
+  color: inherit;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
 // The photo of the profile is shown as a circle: the frame is one too
 .frame.round {
   width: 13rem;

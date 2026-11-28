@@ -19,6 +19,8 @@ export class PhotoPositioner {
   readonly position = model<ImagePosition>({ x: 50, y: 50 });
   // The crops shown under the frame: the round one (messages, favorites), the card and the top of the page
   readonly previews = input<PositionerPreview[]>(['circle', 'card', 'strip']);
+  // A round frame, for a photo that is shown as a circle (the crop is what shows inside the circle)
+  readonly round = input(false);
 
   protected readonly dragging = signal(false);
   private last: { x: number; y: number } | null = null;

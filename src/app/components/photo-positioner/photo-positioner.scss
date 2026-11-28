@@ -32,6 +32,26 @@
   }
 }
 
+// The photo of the profile is shown as a circle: the frame is one too
+.frame.round {
+  width: 13rem;
+  max-width: 100%;
+  margin: 0 auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+
+  // The words do not fit in a circle (the page that uses it says it); the button to center goes to the bottom, inside it
+  .hint {
+    display: none;
+  }
+
+  .center {
+    right: 50%;
+    bottom: 0.9rem;
+    transform: translateX(50%);
+  }
+}
+
 .hint {
   position: absolute;
   left: 50%;

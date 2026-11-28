@@ -45,15 +45,20 @@ h2 {
     min-width: 0;
   }
 
+  // The photo is a 3rem circle that never shrinks (it was squeezed into an oval beside a long name)
   .avatar-link {
     flex: none;
     display: block;
+    width: 3rem;
+    height: 3rem;
     line-height: 0;
   }
 
   .avatar {
     width: 3rem;
     height: 3rem;
+    max-width: none;
+    flex: none;
     border-radius: 50%;
     object-fit: cover;
 

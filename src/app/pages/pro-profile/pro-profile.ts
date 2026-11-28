@@ -13,14 +13,10 @@ import { Spinner } from '../../components/spinner/spinner';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { formatCpf, isValidCpf } from '../../utils/cpf';
+import { PhotoPositioner } from '../../components/photo-positioner/photo-positioner';
 import { FocusPipe } from '../../utils/focus.pipe';
-import { dotsWindow } from '../../utils/photo-dots';
 import { moveItem } from '../../utils/reorder';
-import { CatalogPipe } from '../../utils/catalog.pipe';
-import { parseDuration } from '../../utils/duration';
-import { ViewsLabelPipe } from '../../utils/views-label.pipe';
-import { CENTER, dragPosition, keyPosition } from '../../utils/photo-drag';
-import { ReviewsLabelPipe } from '../../utils/reviews-label.pipe';
+import { CENTER } from '../../utils/photo-drag';
 import { formatPhone } from '../../utils/phone';
 import {
   Availability,
@@ -31,7 +27,6 @@ import {
   SERVICE_PLACES,
   tagsOf,
   ServiceMode,
-  formatDuration,
   isPro,
   photoPositions,
 } from '../../models/professional';
@@ -63,13 +58,11 @@ import { proSignupEnabled } from '../../utils/features';
 @Component({
   selector: 'app-pro-profile',
   imports: [
-    CatalogPipe,
-    ViewsLabelPipe,
     FocusPipe,
-    ReviewsLabelPipe,
     AddressField,
     AvailabilityEditor,
     ServicesEditor,
+    PhotoPositioner,
     Spinner,
     FormsModule,
     MatIconModule,
@@ -107,99 +100,6 @@ export class ProProfile implements DoCheck {
   private reloadedList = false;
   protected image = '';
   protected readonly imagePosition = signal<ImagePosition>({ x: 50, y: 50 });
-  // The dots under the photos of the previews of the gallery
-  protected readonly dotsOf = dotsWindow;
-
-  // What the preview of the detail of a professional shows besides the photos: her own data, as the page has them
-  protected previewAbout() {
-    return aboutToParagraphs(this.about)[0] ?? '';
-  }
-
-  protected previewServices() {
-    return this.services
-      .filter(isServiceComplete)
-      .slice(0, 2)
-      .map((service) => ({
-        id: service.id,
-        name: service.name,
-        price: service.price,
-        duration: formatDuration(parseDuration(service.duration) ?? 0),
-      }));
-  }
-
-  protected categoryIcon(category: string) {
-    return category === 'Cabelo'
-      ? 'content_cut'
-      : category === 'Maquiagem'
-        ? 'brush'
-        : 'auto_awesome';
-  }
-  // The photo that the previews of the gallery are showing: the card and the top of the page go together
-  protected readonly previewPhoto = signal(0);
-
-  protected goPreview(step: -1 | 1) {
-    const count = this.gallery.length;
-    if (!count) return;
-    // After the last one it goes back to the first
-    this.previewPhoto.set((this.previewPhoto() + step + count) % count);
-  }
-
-  // ----- framing the photo that the previews show, by dragging it (or with the arrows of the keyboard)
-  protected readonly framing = signal(false);
-  private frameLast: { x: number; y: number } | null = null;
-
-  protected onFrameDown(event: PointerEvent) {
-    this.frameLast = { x: event.clientX, y: event.clientY };
-    this.framing.set(true);
-    (event.currentTarget as HTMLElement).setPointerCapture(event.pointerId);
-  }
-
-  protected onFrameMove(event: PointerEvent) {
-    if (!this.frameLast) return;
-    const dx = event.clientX - this.frameLast.x;
-    const dy = event.clientY - this.frameLast.y;
-    this.frameLast = { x: event.clientX, y: event.clientY };
-
-    const frame = event.currentTarget as HTMLElement;
-    const image = frame.querySelector('img');
-    if (!image) return;
-    this.setPhotoPosition(
-      dragPosition(
-        this.photoPosition(),
-        dx,
-        dy,
-        { width: frame.clientWidth, height: frame.clientHeight },
-        { width: image.naturalWidth, height: image.naturalHeight },
-      ),
-    );
-  }
-
-  protected onFrameUp() {
-    if (!this.frameLast) return;
-    this.frameLast = null;
-    this.framing.set(false);
-    // The crop is saved when the drag ends
-    this.autoSave();
-  }
-
-  protected onFrameKey(event: KeyboardEvent) {
-    const moved = keyPosition(this.photoPosition(), event.key);
-    if (moved) {
-      event.preventDefault();
-      this.setPhotoPosition(moved);
-      this.autoSave();
-    }
-  }
-
-  private photoPosition() {
-    return this.galleryPositions()[this.previewPhoto()] ?? CENTER;
-  }
-
-  private setPhotoPosition(position: ImagePosition) {
-    this.galleryPositions.update((all) =>
-      all.map((current, index) => (index === this.previewPhoto() ? position : current)),
-    );
-  }
   // The previews of the round photo: the name, and a date like the one of a booking
   protected previewName() {
     return this.name.trim() || $localize`Seu nome`;
@@ -416,7 +316,6 @@ export class ProProfile implements DoCheck {
     // The crop goes with its photo
     this.galleryPositions.set(moveItem(this.galleryPositions(), from, to));
     this.gallery = moveItem(this.gallery, from, to);
-    this.previewPhoto.set(to);
     this.autoSave();
   }
 
@@ -449,7 +348,6 @@ export class ProProfile implements DoCheck {
     const index = this.gallery.indexOf(url);
     this.galleryPositions.update((all) => all.filter((_, i) => i !== index));
     this.gallery = this.gallery.filter((photo) => photo !== url);
-    this.previewPhoto.set(Math.min(this.previewPhoto(), Math.max(this.gallery.length - 1, 0)));
     this.removedPhotos.push(url);
     this.autoSave();
   }

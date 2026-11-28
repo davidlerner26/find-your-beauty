@@ -13,6 +13,14 @@ import { Spinner } from '../../components/spinner/spinner';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { formatCpf, isValidCpf } from '../../utils/cpf';
+import { FocusPipe } from '../../utils/focus.pipe';
+import { dotsWindow } from '../../utils/photo-dots';
+import { moveItem } from '../../utils/reorder';
+import { CatalogPipe } from '../../utils/catalog.pipe';
+import { parseDuration } from '../../utils/duration';
+import { ViewsLabelPipe } from '../../utils/views-label.pipe';
+import { CENTER, dragPosition, keyPosition } from '../../utils/photo-drag';
+import { ReviewsLabelPipe } from '../../utils/reviews-label.pipe';
 import { formatPhone } from '../../utils/phone';
 import {
   Availability,
@@ -23,16 +31,17 @@ import {
   SERVICE_PLACES,
   tagsOf,
   ServiceMode,
+  formatDuration,
   isPro,
+  photoPositions,
 } from '../../models/professional';
 import { Auth } from '../../services/auth';
 import { ProfessionalAccounts } from '../../services/professional-accounts';
 import { Photos } from '../../services/photos';
 import { Feedback } from '../../services/feedback';
-import { PhotoPositioner } from '../../components/photo-positioner/photo-positioner';
 import { Instagram } from '../../services/instagram';
 import { Professionals } from '../../services/professionals';
-import { APP_LANGUAGE } from '../../utils/locale';
+import { APP_LANGUAGE, INTL_LOCALE } from '../../utils/locale';
 import { AddressField, NO_POSITION, Position } from './address-field/address-field';
 import { AvailabilityEditor } from './availability-editor/availability-editor';
 import { ServicesEditor } from './services-editor/services-editor';
@@ -54,7 +63,10 @@ import { proSignupEnabled } from '../../utils/features';
 @Component({
   selector: 'app-pro-profile',
   imports: [
-    PhotoPositioner,
+    CatalogPipe,
+    ViewsLabelPipe,
+    FocusPipe,
+    ReviewsLabelPipe,
     AddressField,
     AvailabilityEditor,
     ServicesEditor,
@@ -95,6 +107,109 @@ export class ProProfile implements DoCheck {
   private reloadedList = false;
   protected image = '';
   protected readonly imagePosition = signal<ImagePosition>({ x: 50, y: 50 });
+  // The dots under the photos of the previews of the gallery
+  protected readonly dotsOf = dotsWindow;
+
+  // What the preview of the detail of a professional shows besides the photos: her own data, as the page has them
+  protected previewAbout() {
+    return aboutToParagraphs(this.about)[0] ?? '';
+  }
+
+  protected previewServices() {
+    return this.services
+      .filter(isServiceComplete)
+      .slice(0, 2)
+      .map((service) => ({
+        id: service.id,
+        name: service.name,
+        price: service.price,
+        duration: formatDuration(parseDuration(service.duration) ?? 0),
+      }));
+  }
+
+  protected categoryIcon(category: string) {
+    return category === 'Cabelo'
+      ? 'content_cut'
+      : category === 'Maquiagem'
+        ? 'brush'
+        : 'auto_awesome';
+  }
+  // The photo that the previews of the gallery are showing: the card and the top of the page go together
+  protected readonly previewPhoto = signal(0);
+
+  protected goPreview(step: -1 | 1) {
+    const count = this.gallery.length;
+    if (!count) return;
+    // After the last one it goes back to the first
+    this.previewPhoto.set((this.previewPhoto() + step + count) % count);
+  }
+
+  // ----- framing the photo that the previews show, by dragging it (or with the arrows of the keyboard)
+  protected readonly framing = signal(false);
+  private frameLast: { x: number; y: number } | null = null;
+
+  protected onFrameDown(event: PointerEvent) {
+    this.frameLast = { x: event.clientX, y: event.clientY };
+    this.framing.set(true);
+    (event.currentTarget as HTMLElement).setPointerCapture(event.pointerId);
+  }
+
+  protected onFrameMove(event: PointerEvent) {
+    if (!this.frameLast) return;
+    const dx = event.clientX - this.frameLast.x;
+    const dy = event.clientY - this.frameLast.y;
+    this.frameLast = { x: event.clientX, y: event.clientY };
+
+    const frame = event.currentTarget as HTMLElement;
+    const image = frame.querySelector('img');
+    if (!image) return;
+    this.setPhotoPosition(
+      dragPosition(
+        this.photoPosition(),
+        dx,
+        dy,
+        { width: frame.clientWidth, height: frame.clientHeight },
+        { width: image.naturalWidth, height: image.naturalHeight },
+      ),
+    );
+  }
+
+  protected onFrameUp() {
+    if (!this.frameLast) return;
+    this.frameLast = null;
+    this.framing.set(false);
+    // The crop is saved when the drag ends
+    this.autoSave();
+  }
+
+  protected onFrameKey(event: KeyboardEvent) {
+    const moved = keyPosition(this.photoPosition(), event.key);
+    if (moved) {
+      event.preventDefault();
+      this.setPhotoPosition(moved);
+      this.autoSave();
+    }
+  }
+
+  private photoPosition() {
+    return this.galleryPositions()[this.previewPhoto()] ?? CENTER;
+  }
+
+  private setPhotoPosition(position: ImagePosition) {
+    this.galleryPositions.update((all) =>
+      all.map((current, index) => (index === this.previewPhoto() ? position : current)),
+    );
+  }
+  // The previews of the round photo: the name, and a date like the one of a booking
+  protected previewName() {
+    return this.name.trim() || $localize`Seu nome`;
+  }
+  protected readonly sampleDay = new Date(Date.now() - 86_400_000)
+    .toLocaleDateString(INTL_LOCALE, { day: 'numeric', month: 'short' })
+    .replace('.', '');
+  protected readonly sampleWhen = `${new Date(Date.now() + 86_400_000).toLocaleDateString(INTL_LOCALE, { weekday: 'short', day: 'numeric', month: 'long' })} · 10:10`;
+  // The crop of each photo of the gallery, in the same order as `gallery` (the cards and the top of the page show it)
+  protected readonly galleryPositions = signal<ImagePosition[]>([]);
   protected gallery: string[] = [];
   private removedPhotos: string[] = [];
   protected readonly address = signal('');
@@ -176,6 +291,7 @@ export class ProProfile implements DoCheck {
         (profile.image ? profile.imagePosition : legacy.coverPosition) ?? { x: 50, y: 50 },
       );
       this.gallery = [...profile.gallery];
+      this.galleryPositions.set(photoPositions(profile).map((position) => position ?? CENTER));
       this.address.set(profile.address);
       // Profiles from before this choice existed work at their address
       this.serviceMode.set(profile.serviceMode ?? (profile.address ? 'studio' : null));
@@ -280,6 +396,8 @@ export class ProProfile implements DoCheck {
       const urls = await Promise.all(
         files.map((file) => this.photos.upload(this.uid(), 'gallery', file)),
       );
+      // The new photos start centered
+      this.galleryPositions.update((all) => [...all, ...urls.map(() => CENTER)]);
       this.gallery = [...this.gallery, ...urls];
       this.autoSave();
     } catch (error) {
@@ -289,8 +407,49 @@ export class ProProfile implements DoCheck {
     }
   }
 
+  // ----- the order of the photos of the gallery (the first is the cover of the cards and of the top of the page)
+  // The place of the photo that is being dragged (null: none)
+  protected readonly dragFrom = signal<number | null>(null);
+  protected readonly dragOver = signal<number | null>(null);
+
+  protected moveGalleryPhoto(from: number, to: number) {
+    // The crop goes with its photo
+    this.galleryPositions.set(moveItem(this.galleryPositions(), from, to));
+    this.gallery = moveItem(this.gallery, from, to);
+    this.previewPhoto.set(to);
+    this.autoSave();
+  }
+
+  protected onDragStart(event: DragEvent, index: number) {
+    this.dragFrom.set(index);
+    event.dataTransfer?.setData('text/plain', String(index));
+    if (event.dataTransfer) event.dataTransfer.effectAllowed = 'move';
+  }
+
+  protected onDragOver(event: DragEvent, index: number) {
+    if (this.dragFrom() === null) return;
+    // Allows the drop
+    event.preventDefault();
+    this.dragOver.set(index);
+  }
+
+  protected onDrop(event: DragEvent, index: number) {
+    event.preventDefault();
+    const from = this.dragFrom();
+    this.endDrag();
+    if (from !== null && from !== index) this.moveGalleryPhoto(from, index);
+  }
+
+  protected endDrag() {
+    this.dragFrom.set(null);
+    this.dragOver.set(null);
+  }
+
   protected removeGalleryPhoto(url: string) {
+    const index = this.gallery.indexOf(url);
+    this.galleryPositions.update((all) => all.filter((_, i) => i !== index));
     this.gallery = this.gallery.filter((photo) => photo !== url);
+    this.previewPhoto.set(Math.min(this.previewPhoto(), Math.max(this.gallery.length - 1, 0)));
     this.removedPhotos.push(url);
     this.autoSave();
   }
@@ -359,6 +518,7 @@ export class ProProfile implements DoCheck {
       phone: this.phone.trim(),
       image: this.image.trim(),
       imagePosition: this.imagePosition(),
+      galleryPositions: this.galleryPositions(),
       serviceMode: this.serviceMode(),
       lang: APP_LANGUAGE,
       ...(keepAddress

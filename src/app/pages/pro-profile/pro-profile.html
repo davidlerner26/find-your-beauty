@@ -89,7 +89,8 @@
       <section class="s-foto">
         <h2 i18n>Foto</h2>
         <p i18n class="hint muted">
-          Aparece nos cards, no topo da sua página e redonda nas mensagens.
+          Aparece redonda nas mensagens, agendamentos e nos favoritos. Sem galeria, aparece também
+          nos cards.
         </p>
         <div class="photo">
           @if (!image) {
@@ -114,7 +115,71 @@
           </label>
         </div>
         @if (image) {
-          <app-photo-positioner [src]="image" [(position)]="imagePosition" />
+          <!-- How the round photo really looks where it is used (it can't be adjusted): the messages, the bookings and the
+               favorites -->
+          <div class="looks" aria-hidden="true">
+            <div class="look">
+              <span i18n class="look-label">Mensagens</span>
+              <!-- The conversation list -->
+              <div class="m-conversation">
+                <img
+                  class="m-avatar conversation-avatar"
+                  [src]="image"
+                  alt=""
+                  [style.object-position]="imagePosition() | focus"
+                />
+                <div class="m-body">
+                  <strong class="m-name">{{ previewName() }}</strong>
+                  <span i18n class="m-message">Gostei muito do seu perfil!</span>
+                </div>
+                <span class="m-time">{{ sampleDay }}</span>
+              </div>
+            </div>
+            <div class="look">
+              <span i18n class="look-label">Agendamentos</span>
+              <!-- The card of a booking -->
+              <div class="m-booking">
+                <div class="m-booking-head">
+                  <img
+                    class="m-avatar booking-avatar"
+                    [src]="image"
+                    alt=""
+                    [style.object-position]="imagePosition() | focus"
+                  />
+                  <div class="m-body">
+                    <strong class="m-name m-booking-name">{{ previewName() }}</strong>
+                    <span class="m-when">{{ sampleWhen }}</span>
+                    <span class="m-place">
+                      <mat-icon>home</mat-icon>
+                      <ng-container i18n>Atendimento a domicílio</ng-container>
+                    </span>
+                  </div>
+                  <span i18n class="m-status">Aguardando</span>
+                </div>
+                <div class="m-services"><strong i18n>Serviços</strong></div>
+                <div class="m-total">
+                  <strong i18n>Total</strong>
+                  <strong>R$ 215,00</strong>
+                </div>
+                <div class="m-actions">
+                  <span class="m-chat"><mat-icon>chat_bubble</mat-icon></span>
+                  <span class="m-cancel"><mat-icon>close</mat-icon></span>
+                </div>
+              </div>
+            </div>
+            <div class="look">
+              <span i18n class="look-label">Favoritos</span>
+              <div class="fav">
+                <img
+                  class="av fav-img"
+                  [src]="image"
+                  alt=""
+                  [style.object-position]="imagePosition() | focus"
+                />
+                <span class="fav-name">{{ previewName() }}</span>
+              </div>
+            </div>
+          </div>
         }
       </section>
 
@@ -209,46 +274,318 @@
         </section>
       }
 
-      <section class="s-galeria">
-        <div class="head">
+      <!-- The gallery and how its photos look: one column (two on a big screen) -->
+      <div class="s-fotos">
+        <section class="s-galeria">
           <h2 i18n>Galeria</h2>
-          <label i18n class="link upload-link">
-            @if (uploadingGallery()) {
-              <app-spinner [small]="true" />
-            } @else {
-              + Adicionar fotos
-            }
-            <input
-              type="file"
-              accept="image/*"
-              multiple
-              hidden
-              [disabled]="uploadingGallery()"
-              #galleryFile
-              (change)="uploadGalleryPhotos(galleryFile)"
-            />
-          </label>
-        </div>
-        <div class="gallery">
-          @for (photo of gallery; track photo) {
-            <div class="thumb">
-              <img i18n-alt [src]="photo" alt="Foto da galeria" />
-              <button
-                i18n-aria-label
-                type="button"
-                aria-label="Remover foto"
-                (click)="removeGalleryPhoto(photo)"
-              >
-                ✕
-              </button>
-            </div>
-          } @empty {
+          @if (gallery.length) {
+            <!-- The first photo is the cover: the cards and the top of the page show it, cropped as chosen here -->
             <p i18n class="hint muted">
-              Mostre o seu trabalho: as fotos aparecem na galeria do seu perfil.
+              As fotos aparecem nos cards e no topo da sua página. Arraste para ajustar.
             </p>
           }
-        </div>
-      </section>
+          <!-- The same button, in the same place, as the one of the profile photo -->
+          <div class="photo">
+            <label i18n class="upload">
+              @if (uploadingGallery()) {
+                Enviando...
+              } @else {
+                Adicionar fotos
+              }
+              <input
+                type="file"
+                accept="image/*"
+                multiple
+                hidden
+                [disabled]="uploadingGallery()"
+                #galleryFile
+                (change)="uploadGalleryPhotos(galleryFile)"
+              />
+            </label>
+          </div>
+          <div class="gallery">
+            @for (photo of gallery; track photo; let n = $index; let last = $last) {
+              <div
+                class="thumb"
+                draggable="true"
+                [class.dragging]="dragFrom() === n"
+                [class.over]="dragOver() === n && dragFrom() !== n"
+                (dragstart)="onDragStart($event, n)"
+                (dragover)="onDragOver($event, n)"
+                (drop)="onDrop($event, n)"
+                (dragend)="endDrag()"
+              >
+                <img i18n-alt [src]="photo" alt="Foto da galeria" draggable="false" />
+                @if (n === 0) {
+                  <span i18n class="cover-tag">Capa</span>
+                }
+                <button
+                  i18n-aria-label
+                  type="button"
+                  aria-label="Remover foto"
+                  (click)="removeGalleryPhoto(photo)"
+                >
+                  ✕
+                </button>
+                <!-- The order, for the keyboard and for the finger (dragging works with the mouse) -->
+                <button
+                  i18n-aria-label
+                  i18n-title
+                  type="button"
+                  class="move before"
+                  aria-label="Mover para antes"
+                  title="Mover para antes"
+                  [disabled]="n === 0"
+                  (click)="moveGalleryPhoto(n, n - 1)"
+                >
+                  ‹
+                </button>
+                <button
+                  i18n-aria-label
+                  i18n-title
+                  type="button"
+                  class="move after"
+                  aria-label="Mover para depois"
+                  title="Mover para depois"
+                  [disabled]="last"
+                  (click)="moveGalleryPhoto(n, n + 1)"
+                >
+                  ›
+                </button>
+              </div>
+            } @empty {
+              <p i18n class="hint muted">
+                Mostre o seu trabalho: as fotos aparecem na galeria do seu perfil.
+              </p>
+            }
+          </div>
+        </section>
+
+        @if (gallery.length) {
+          <!-- How the photos really look. Drag a photo to frame it (it is the same crop for both previews) and go through the photos with
+               the arrows: the card and the detail go together. -->
+          <section class="s-previews">
+            <h2 i18n>Como as fotos aparecem</h2>
+            <div class="previews">
+              <div class="s-card">
+                <p i18n class="hint muted">Card</p>
+                <div class="m-card">
+                  <div class="m-card-image">
+                    <div
+                      class="m-frame"
+                      [class.dragging]="framing()"
+                      tabindex="0"
+                      role="group"
+                      i18n-aria-label
+                      aria-label="Enquadramento da foto. Use as setas do teclado para mover."
+                      (pointerdown)="onFrameDown($event)"
+                      (pointermove)="onFrameMove($event)"
+                      (pointerup)="onFrameUp()"
+                      (pointercancel)="onFrameUp()"
+                      (keydown)="onFrameKey($event)"
+                    >
+                      <img
+                        [src]="gallery[previewPhoto()]"
+                        alt=""
+                        draggable="false"
+                        [style.object-position]="galleryPositions()[previewPhoto()] | focus"
+                      />
+                      <span class="m-adjust"
+                        ><mat-icon>open_with</mat-icon
+                        ><span i18n class="m-adjust-text">Arraste para ajustar</span></span
+                      >
+                    </div>
+                    @if (gallery.length > 1) {
+                      <button
+                        i18n-aria-label
+                        type="button"
+                        class="m-arrow prev"
+                        aria-label="Foto anterior"
+                        (pointerdown)="$event.stopPropagation()"
+                        (click)="goPreview(-1)"
+                      >
+                        <mat-icon>chevron_left</mat-icon>
+                      </button>
+                      <button
+                        i18n-aria-label
+                        type="button"
+                        class="m-arrow next"
+                        aria-label="Próxima foto"
+                        (pointerdown)="$event.stopPropagation()"
+                        (click)="goPreview(1)"
+                      >
+                        <mat-icon>chevron_right</mat-icon>
+                      </button>
+                    }
+                    <span class="m-round m-card-heart"
+                      ><mat-icon class="filled">favorite</mat-icon></span
+                    >
+                    <span class="m-dots">
+                      @for (dot of dotsOf(gallery.length, previewPhoto()); track dot.index) {
+                        <span [class.on]="dot.on" [class.small]="dot.small"></span>
+                      }
+                    </span>
+                  </div>
+                  <div class="m-card-info">
+                    <span class="m-tags">{{ profile()?.tags?.join(' . ') }}</span>
+                    <strong class="m-name m-card-name">{{ previewName() }}</strong>
+                    <span class="m-address">{{ address() }}</span>
+                    <span class="m-rating">
+                      <mat-icon class="filled">star</mat-icon>
+                      <strong>{{ profile()?.rating ?? 0 }}</strong>
+                      ({{ profile()?.reviewsCount ?? 0 }}
+                      {{ profile()?.reviewsCount | reviewsLabel }})
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <div class="s-detail">
+                <p i18n class="hint muted">Detalhe de profissional</p>
+                <div class="m-detail">
+                  <div class="m-detail-hero">
+                    <div
+                      class="m-frame"
+                      [class.dragging]="framing()"
+                      tabindex="0"
+                      role="group"
+                      i18n-aria-label
+                      aria-label="Enquadramento da foto. Use as setas do teclado para mover."
+                      (pointerdown)="onFrameDown($event)"
+                      (pointermove)="onFrameMove($event)"
+                      (pointerup)="onFrameUp()"
+                      (pointercancel)="onFrameUp()"
+                      (keydown)="onFrameKey($event)"
+                    >
+                      <img
+                        [src]="gallery[previewPhoto()]"
+                        alt=""
+                        draggable="false"
+                        [style.object-position]="galleryPositions()[previewPhoto()] | focus"
+                      />
+                      <span class="m-adjust"
+                        ><mat-icon>open_with</mat-icon
+                        ><span i18n class="m-adjust-text">Arraste para ajustar</span></span
+                      >
+                    </div>
+                    @if (gallery.length > 1) {
+                      <button
+                        i18n-aria-label
+                        type="button"
+                        class="m-arrow prev"
+                        aria-label="Foto anterior"
+                        (pointerdown)="$event.stopPropagation()"
+                        (click)="goPreview(-1)"
+                      >
+                        <mat-icon>chevron_left</mat-icon>
+                      </button>
+                      <button
+                        i18n-aria-label
+                        type="button"
+                        class="m-arrow next"
+                        aria-label="Próxima foto"
+                        (pointerdown)="$event.stopPropagation()"
+                        (click)="goPreview(1)"
+                      >
+                        <mat-icon>chevron_right</mat-icon>
+                      </button>
+                    }
+                    <span class="m-round m-hero-back"
+                      ><mat-icon class="m-back-phone">chevron_left</mat-icon
+                      ><mat-icon class="m-back-web">close</mat-icon></span
+                    >
+                    <span class="m-dots m-hero-dots">
+                      @for (dot of dotsOf(gallery.length, previewPhoto()); track dot.index) {
+                        <span [class.on]="dot.on" [class.small]="dot.small"></span>
+                      }
+                    </span>
+                    <span class="m-hero-actions">
+                      <span class="m-round"><mat-icon class="filled">favorite</mat-icon></span>
+                    </span>
+                  </div>
+                  <div class="m-detail-body">
+                    <div class="m-detail-name">
+                      <strong class="m-detail-title">{{ previewName() }}</strong>
+                      <span class="m-round m-chat-round"><mat-icon>chat_bubble</mat-icon></span>
+                    </div>
+                    <span class="m-muted">
+                      @if (hasPlace('studio')) {
+                        {{ address() }}
+                      } @else {
+                        <ng-container i18n>Atendimento a domicílio</ng-container>
+                      }
+                    </span>
+                    @if (hasPlace('studio') && hasPlace('home')) {
+                      <span i18n class="m-muted">Também atende a domicílio</span>
+                    }
+                    @if (profile()?.instagram; as instagram) {
+                      <span class="m-instagram">&#64;{{ instagram }}</span>
+                    }
+                    <div class="m-facts">
+                      <span class="m-fact"
+                        ><mat-icon>schedule</mat-icon
+                        ><ng-container i18n>Aberto hoje</ng-container></span
+                      >
+                      <span class="m-fact">
+                        <mat-icon>visibility</mat-icon>
+                        {{ profile()?.views ?? 0 }} {{ profile()?.views ?? 0 | viewsLabel }}
+                      </span>
+                      <span class="m-fact">
+                        <mat-icon class="filled m-star">star</mat-icon>
+                        <strong>{{ profile()?.rating ?? 0 }}</strong>
+                        ({{ profile()?.reviewsCount ?? 0 }}
+                        {{ profile()?.reviewsCount | reviewsLabel }})
+                      </span>
+                    </div>
+                    <h3 i18n class="m-detail-heading">Sobre</h3>
+                    <p class="m-muted m-about">{{ previewAbout() }}</p>
+                    <span i18n class="m-link">Ler mais</span>
+                    <h3 i18n class="m-detail-heading">Horário de funcionamento</h3>
+                    <div class="m-hours">
+                      <span class="m-hours-row"
+                        ><span i18n class="m-muted">Segunda a sexta</span
+                        ><strong>08:00 - 15:00</strong></span
+                      >
+                      <span class="m-hours-row"
+                        ><span i18n class="m-muted">Sábado e domingo</span
+                        ><strong>09:00 - 14:00</strong></span
+                      >
+                    </div>
+                    <h3 i18n class="m-detail-heading">Nossos serviços</h3>
+                    <div class="m-categories">
+                      @for (tag of profile()?.tags ?? []; track tag) {
+                        <span class="m-category">
+                          <mat-icon>{{ categoryIcon(tag) }}</mat-icon>
+                          {{ tag | catalog }}
+                        </span>
+                      }
+                    </div>
+                    @for (service of previewServices(); track service.id) {
+                      <div class="m-service">
+                        <div class="m-service-info">
+                          <strong>{{ service.name | catalog }}</strong>
+                          <span class="m-service-meta">
+                            <strong>R$ {{ service.price }}</strong>
+                            <span class="m-muted">· {{ service.duration }}</span>
+                          </span>
+                        </div>
+                        <span class="m-toggle">+</span>
+                      </div>
+                    }
+                  </div>
+                  <div class="m-book-bar">
+                    <span class="m-total">
+                      <strong i18n>Total</strong>
+                      <strong>R$ 0,00</strong>
+                    </span>
+                    <span class="m-round m-chat-round"><mat-icon>chat_bubble</mat-icon></span>
+                    <span class="m-book"><mat-icon>calendar_month</mat-icon></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        }
+      </div>
 
       <section class="s-local">
         <h2 i18n>Localização</h2>

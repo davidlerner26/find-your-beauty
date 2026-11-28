@@ -52,6 +52,448 @@ h1 {
   object-fit: cover;
 }
 
+// How the round photo looks where it is used. Each one is a white piece of its own, with dark letters, as on those screens (also
+// inside the blue professional area); the names under them are in the color of the area
+.looks {
+  display: grid;
+  gap: 1.1rem;
+}
+
+.look {
+  display: grid;
+  gap: 0.4rem;
+  color: var(--ink);
+}
+
+.previews {
+  display: grid;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+// Space between the title, the names of the two previews and the previews
+.previews .hint {
+  margin: 0 0 1rem;
+}
+
+// The button of the top of the page: a close on the web (as in the real screen, floating over the map), a back arrow on a phone
+.m-back-web {
+  display: none;
+}
+
+.look-label {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.av {
+  flex: none;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.m-avatar {
+  flex: none;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.m-name {
+  display: block;
+}
+
+.m-body {
+  flex: 1;
+  min-width: 0;
+}
+
+// The list of conversations: the photo, the name, the last message and the day
+.m-conversation {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border-radius: 16px;
+  background: #fff;
+
+  .conversation-avatar {
+    width: 3.25rem;
+    height: 3.25rem;
+  }
+
+  .m-name {
+    margin-bottom: 0.25rem;
+    font-size: 1.1rem;
+  }
+
+  .m-message {
+    display: block;
+    overflow: hidden;
+    color: var(--gray);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .m-time {
+    align-self: flex-start;
+    color: var(--gray);
+    font-size: 0.8rem;
+  }
+}
+
+// The card of a booking, as on the bookings screen (the colors are the fixed ones of the client area, not those of the blue area)
+.m-booking {
+  display: grid;
+  gap: 0;
+  padding: 1.25rem;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: var(--shadow-card);
+
+  .m-booking-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .booking-avatar {
+    width: 3rem;
+    height: 3rem;
+  }
+
+  .m-booking-name {
+    font-size: 1.1rem;
+  }
+
+  .m-when {
+    display: block;
+    margin-top: 0.25rem;
+    color: var(--brand);
+    text-transform: capitalize;
+  }
+
+  .m-place {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-top: 0.2rem;
+    color: var(--gray);
+    font-size: 0.9rem;
+
+    mat-icon {
+      width: 1.1rem;
+      height: 1.1rem;
+      font-size: 1.1rem;
+    }
+  }
+
+  .m-status {
+    align-self: flex-start;
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--radius-pill);
+    background: var(--warning-bg);
+    color: var(--warning);
+    font-size: 0.8rem;
+  }
+
+  .m-services {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 1rem 0 0.75rem;
+
+    // The chevron on the right
+    &::after {
+      content: '';
+      width: 0.5rem;
+      height: 0.5rem;
+      margin: -0.2rem 0.25rem 0 0;
+      border-right: 2px solid currentColor;
+      border-bottom: 2px solid currentColor;
+      transform: rotate(45deg);
+    }
+  }
+
+  .m-total {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 0.75rem;
+    border-top: 1px dashed var(--border);
+  }
+
+  .m-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    padding-top: 1rem;
+  }
+
+  .m-chat,
+  .m-cancel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.9rem;
+    height: 2.9rem;
+    border-radius: var(--radius-pill);
+
+    mat-icon {
+      width: 1.4rem;
+      height: 1.4rem;
+      font-size: 1.4rem;
+    }
+  }
+
+  .m-chat {
+    background: var(--surface);
+    color: var(--brand);
+  }
+
+  .m-cancel {
+    border: 1.5px solid var(--danger);
+    background: #fff;
+    color: var(--danger);
+  }
+}
+
+.m-round {
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--brand);
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.2);
+
+  mat-icon {
+    width: 1.3rem;
+    height: 1.3rem;
+    font-size: 1.3rem;
+  }
+}
+
+// The photo that the preview shows, which can be dragged to frame it (the same crop for the card and for the top of the page)
+.m-frame {
+  position: absolute;
+  inset: 0;
+  cursor: grab;
+  // Dragging must move the photo, not scroll the page
+  touch-action: none;
+  user-select: none;
+
+  &.dragging {
+    cursor: grabbing;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+  }
+}
+
+// The sign that the photo can be moved (it does not take the mouse: the photo under it is what is dragged)
+.m-adjust {
+  position: absolute;
+  bottom: 0.6rem;
+  left: 0.6rem;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.5rem;
+  border-radius: var(--radius-pill);
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: 0.8rem;
+  pointer-events: none;
+
+  mat-icon {
+    width: 1.1rem;
+    height: 1.1rem;
+    font-size: 1.1rem;
+  }
+}
+
+// The card of a phone has no room for the words: only the icon
+.m-card .m-adjust-text {
+  display: none;
+}
+
+// The arrows to go through the photos, as on the cards (the card and the top of the page go together)
+.m-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  color: var(--ink);
+  cursor: pointer;
+  transform: translateY(-50%);
+
+  &:hover {
+    background: #fff;
+  }
+
+  &.prev {
+    left: 0.6rem;
+  }
+
+  &.next {
+    right: 0.6rem;
+  }
+
+  mat-icon {
+    width: 1.3rem;
+    height: 1.3rem;
+    font-size: 1.3rem;
+  }
+}
+
+// The dots under the photos, as on the cards (one for each photo of the gallery, five at most)
+.m-dots {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  left: 0;
+  right: 0;
+  bottom: 0.75rem;
+  display: flex;
+  justify-content: center;
+  gap: 0.3rem;
+
+  span {
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.6);
+    box-shadow: 0 0 4px rgba(0, 0, 0, 0.5);
+
+    &.on {
+      background: #fff;
+    }
+
+    &.small {
+      transform: scale(0.6);
+    }
+  }
+}
+
+.m-hero-dots {
+  bottom: 1rem;
+}
+
+// The card of a professional (the search, the map and the home): the cover on top, with the heart, then the details
+.m-card {
+  display: flex;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: var(--shadow-card);
+  // The page is white on dark: the card is white, its texts are not
+  color: var(--ink);
+
+  // As on a phone: the photo at the side, 9rem wide
+  .m-card-image {
+    position: relative;
+    flex: none;
+    width: 9rem;
+    min-height: 9rem;
+    background: var(--surface);
+  }
+
+  .m-card-heart {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    color: var(--danger);
+  }
+
+  .m-card-info {
+    display: grid;
+    flex: 1;
+    align-content: center;
+    gap: 0.15rem;
+    padding: 0.9rem 1rem 1rem;
+    min-width: 0;
+  }
+
+  .m-tags {
+    color: var(--brand);
+    font-size: 0.8rem;
+  }
+
+  .m-card-name {
+    font-size: 1.1rem;
+  }
+
+  .m-address {
+    overflow: hidden;
+    color: var(--gray);
+    font-size: 0.9rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .m-rating {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin-top: 0.35rem;
+    font-size: 0.85rem;
+
+    mat-icon {
+      width: 1rem;
+      height: 1rem;
+      color: var(--accent);
+      font-size: 1rem;
+    }
+  }
+}
+
+.fav {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  width: 7.5rem;
+  padding: 1rem;
+  border-radius: 16px;
+  background: #fff;
+  text-align: center;
+
+  .av {
+    width: 5.5rem;
+    height: 5.5rem;
+    // Ring: a white gap, then the color of the app
+    border: 3px solid #fff;
+    box-shadow: 0 0 0 3px var(--brand);
+  }
+}
+
+.fav-name {
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.85rem;
+}
+
 .message {
   margin-bottom: 1rem;
   padding: 0.9rem 1.1rem;
@@ -209,41 +651,71 @@ h1 {
 //   Serviços (as many cards in a line as fit)
 //   Horários de atendimento | Dias bloqueados
 @include desktop {
+  // The same sizes as the real screens on the web: the card is a column with a 13rem photo, the top of the page is 26rem high
+  .m-card .m-adjust-text {
+    display: inline;
+  }
+
+  .m-card {
+    flex-direction: column;
+
+    .m-card-image {
+      width: auto;
+      height: 13rem;
+    }
+  }
+
+  .m-back-phone {
+    display: none;
+  }
+
+  .m-back-web {
+    display: block;
+  }
+
+  // On the web the photos have arrows and no dots (on a phone, dots)
+  .m-dots {
+    display: none;
+  }
+
   .profile {
     max-width: none;
     padding: 3rem 2.5rem 4rem;
   }
 
+  // Twelve columns: "Dados" and "Localização" take half each, and the row of the photos has three columns (four on a big screen)
   form {
     display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-auto-flow: row dense;
     gap: 0 3rem;
     align-items: start;
   }
 
   // The order of the screen of a phone is not the one of the wide screen
   .s-dados {
-    grid-column: span 3;
+    grid-column: span 6;
     order: 1;
   }
 
   .s-local {
-    grid-column: span 3;
+    grid-column: span 6;
     order: 2;
   }
 
   .s-foto,
-  .s-galeria,
+  .s-fotos,
   .s-instagram {
-    grid-column: span 2;
+    grid-column: span 4;
+  }
+
+  // The gallery and its previews: one column, the previews under the gallery (on a big screen each has its own column)
+  .s-fotos {
+    order: 4;
   }
 
   .s-foto {
     order: 3;
-  }
-
-  .s-galeria {
-    order: 4;
   }
 
   .s-instagram {
@@ -253,22 +725,82 @@ h1 {
   // Without the Instagram section the photo and the gallery share the line
   form.no-instagram {
     .s-foto,
-    .s-galeria {
-      grid-column: span 3;
+    .s-fotos {
+      grid-column: span 6;
     }
   }
 
+  // A big screen (it depends on the width): two rows of columns.
+  //   Dados | Localização | Instagram
+  //   Foto | Galeria | Card | Detalhe de profissional
+  @include wide-desktop {
+    // The group dissolves: the gallery and the two previews are columns of the row
+    .s-fotos {
+      display: contents;
+    }
+
+    .s-dados,
+    .s-local,
+    .s-instagram {
+      grid-column: span 4;
+    }
+
+    .s-instagram {
+      order: 3;
+    }
+
+    .s-foto,
+    .s-galeria {
+      grid-column: span 3;
+    }
+
+    .s-previews {
+      grid-column: span 6;
+      order: 6;
+    }
+
+    .previews {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .s-foto {
+      order: 4;
+    }
+
+    .s-galeria {
+      order: 5;
+    }
+
+    // Without Instagram the first row is two columns again
+    form.no-instagram {
+      .s-dados,
+      .s-local {
+        grid-column: span 6;
+      }
+    }
+
+    // The link of the subscription is as wide as "Dados": a third of the form, or half without Instagram
+    .s-pro {
+      width: calc((100% - 6rem) / 3);
+    }
+
+    form.no-instagram .s-pro {
+      width: calc(50% - 1.5rem);
+    }
+  }
+
+  // The full rows come after the rows of the photos
   app-services-editor {
-    order: 6;
+    order: 10;
   }
 
   app-availability-editor {
-    order: 7;
+    order: 11;
   }
 
   form > section.wide {
     grid-column: 1 / -1;
-    order: 8;
+    order: 12;
   }
 
   // The link to the Pro subscription is on top of the first column: as wide as the fields of "Dados" (three columns of
@@ -282,7 +814,7 @@ h1 {
   // "Salvar perfil" and "Sair" side by side
   .actions {
     grid-column: 1 / -1;
-    order: 9;
+    order: 13;
     display: flex;
     gap: 1rem;
     margin: 1rem 0 0;
@@ -292,5 +824,228 @@ h1 {
       flex: 1;
       margin-top: 0;
     }
+  }
+}
+
+// ----- The detail of a professional, as the page shows it (the whole card: photos, data, services and the bar to book)
+// Nothing in the previews is a real button, except the arrows and the framing: they look turned off
+.m-card,
+.m-detail {
+  .m-round,
+  .m-toggle,
+  .m-book,
+  .m-category,
+  .m-link {
+    cursor: not-allowed;
+    filter: grayscale(1);
+    opacity: 0.45;
+  }
+
+  h3,
+  strong {
+    color: inherit;
+  }
+}
+
+.m-detail {
+  overflow: hidden;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: var(--shadow-card);
+  color: var(--ink);
+
+  .m-detail-hero {
+    position: relative;
+    height: 20rem;
+    background: var(--surface);
+  }
+
+  .m-hero-back {
+    position: absolute;
+    top: 0.9rem;
+    left: 0.9rem;
+  }
+
+  .m-hero-actions {
+    position: absolute;
+    top: 0.9rem;
+    right: 0.9rem;
+    display: flex;
+    gap: 0.6rem;
+
+    .m-round {
+      color: var(--danger);
+    }
+  }
+
+  .m-detail-body {
+    display: grid;
+    gap: 0.35rem;
+    padding: 1.1rem 1.25rem 1.25rem;
+  }
+
+  .m-detail-name {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .m-detail-title {
+    font-size: 1.5rem;
+    line-height: 1.2;
+  }
+
+  .m-chat-round {
+    position: static;
+    flex: none;
+    background: var(--surface);
+    box-shadow: none;
+  }
+
+  .m-muted {
+    color: var(--gray);
+  }
+
+  .m-instagram {
+    color: var(--brand);
+    font-weight: 600;
+  }
+
+  .m-facts {
+    display: grid;
+    gap: 0.4rem;
+    margin-top: 0.5rem;
+  }
+
+  .m-fact {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    mat-icon {
+      width: 1.2rem;
+      height: 1.2rem;
+      font-size: 1.2rem;
+    }
+  }
+
+  .m-star {
+    color: var(--accent);
+  }
+
+  .m-detail-heading {
+    margin: 1.1rem 0 0.2rem;
+    font-size: 1.1rem;
+  }
+
+  .m-about {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
+
+  .m-link {
+    color: var(--brand);
+  }
+
+  .m-hours {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem 1rem;
+  }
+
+  .m-hours-row {
+    display: grid;
+    gap: 0.15rem;
+  }
+
+  .m-categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .m-category {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.5rem 1rem;
+    border: 1.5px solid var(--brand);
+    border-radius: var(--radius-pill);
+    color: var(--brand);
+    font-weight: 600;
+
+    mat-icon {
+      width: 1.2rem;
+      height: 1.2rem;
+      font-size: 1.2rem;
+    }
+  }
+
+  .m-service {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+    padding: 0.9rem 1rem;
+    border-radius: 14px;
+    background: var(--surface);
+  }
+
+  .m-service-info {
+    display: grid;
+    flex: 1;
+    gap: 0.15rem;
+    min-width: 0;
+  }
+
+  .m-service-meta {
+    display: flex;
+    gap: 0.35rem;
+  }
+
+  .m-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: var(--brand);
+    color: #fff;
+    font-size: 1.3rem;
+  }
+
+  // The bar to book, at the bottom
+  .m-book-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.9rem 1.25rem;
+    border-top: 1px solid var(--divider);
+  }
+
+  .m-total {
+    display: grid;
+    flex: 1;
+  }
+
+  .m-book {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.5rem;
+    height: 2.9rem;
+    border-radius: var(--radius-pill);
+    background: var(--brand);
+    color: #fff;
+  }
+}
+
+// The top of the page is as high as the real one on the web
+@include desktop {
+  .m-detail .m-detail-hero {
+    height: 26rem;
   }
 }

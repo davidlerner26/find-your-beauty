@@ -6324,6 +6324,118 @@
           <context context-type="linenumber">4,5</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="5115241334095343217" datatype="html">
+        <source>Remover o filtro de serviço</source>
+        <target>Remove the service filter</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/explore/explore.html</context>
+          <context context-type="linenumber">101,102</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5387037874278059528" datatype="html">
+        <source> Aparece redonda nas mensagens, agendamentos e nos favoritos. Sem galeria, aparece também nos cards. </source>
+        <target>It shows round in the messages, bookings and favorites. Without a gallery, it also shows on the cards.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/pro-profile/pro-profile.html</context>
+          <context context-type="linenumber">92,93</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2710599080827070832" datatype="html">
+        <source>Foto de perfil</source>
+        <target>Profile photo</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/pro-profile/pro-profile.html</context>
+          <context context-type="linenumber">123,124</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="8307013293442796509" datatype="html">
+        <source>Favoritos</source>
+        <target>Favorites</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/pro-profile/pro-profile.html</context>
+          <context context-type="linenumber">158,159</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="3318499954654056538" datatype="html">
+        <source>Seu nome</source>
+        <target>Your name</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/pro-profile/pro-profile.ts</context>
+          <context context-type="linenumber">102</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="1293704125289477393" datatype="html">
+        <source>Gostei muito do seu perfil!</source>
+        <target>I really liked your profile!</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/pro-profile/pro-profile.html</context>
+          <context context-type="linenumber">132,133</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="8328425253895212133" datatype="html">
+        <source> As fotos aparecem nos cards e no topo da sua página. Arraste para ajustar. </source>
+        <target>The photos show on the cards and at the top of your page. Drag to adjust.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/pro-profile/pro-profile.html</context>
+          <context context-type="linenumber">300</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="1813809101356289927" datatype="html">
+        <source>Capa</source>
+        <target>Cover</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/pro-profile/pro-profile.html</context>
+          <context context-type="linenumber">317,318</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4424806357360455187" datatype="html">
+        <source>Mover para antes</source>
+        <target>Move earlier</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/pro-profile/pro-profile.html</context>
+          <context context-type="linenumber">333,334</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/pro-profile/pro-profile.html</context>
+          <context context-type="linenumber">334,335</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5248746333660247433" datatype="html">
+        <source>Mover para depois</source>
+        <target>Move later</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/pro-profile/pro-profile.html</context>
+          <context context-type="linenumber">345,346</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/pro-profile/pro-profile.html</context>
+          <context context-type="linenumber">346,347</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="3939603533896089616" datatype="html">
+        <source>Como as fotos aparecem</source>
+        <target>How the photos look</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/pro-profile/pro-profile.html</context>
+          <context context-type="linenumber">364,365</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="8333158718323756790" datatype="html">
+        <source>Detalhe de profissional</source>
+        <target>Professional detail</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/pro-profile/pro-profile.html</context>
+          <context context-type="linenumber">439,440</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="459115822555948153" datatype="html">
+        <source>Aberto hoje</source>
+        <target>Open today</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/pro-profile/pro-profile.html</context>
+          <context context-type="linenumber">515</context>
+        </context-group>
+      </trans-unit>
     </body>
   </file>
 </xliff>

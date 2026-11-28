@@ -174,6 +174,54 @@ select {
     color: #fff;
     cursor: pointer;
   }
+
+  // The order of the photos: two buttons at the bottom, and the first one says it is the cover
+  button.move {
+    top: auto;
+    right: auto;
+    bottom: 0.35rem;
+    font-size: 1.1rem;
+    line-height: 1;
+
+    &.before {
+      left: 0.35rem;
+    }
+
+    &.after {
+      right: 0.35rem;
+    }
+
+    &:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+  }
+
+  .cover-tag {
+    position: absolute;
+    left: 0.35rem;
+    top: 0.35rem;
+    padding: 0.1rem 0.5rem;
+    border-radius: var(--radius-pill);
+    background: var(--accent);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+
+  // Being dragged, and the place where it would go
+  &[draggable='true'] {
+    cursor: grab;
+  }
+
+  &.dragging {
+    opacity: 0.4;
+  }
+
+  &.over img {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
 }
 
 h3 {

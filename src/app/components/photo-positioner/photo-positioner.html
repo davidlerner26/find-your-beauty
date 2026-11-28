@@ -35,17 +35,25 @@
   </button>
 </div>
 
-<div class="previews">
-  <div class="preview-item">
-    <img class="circle" [src]="src()" alt="" [style.object-position]="position() | focus" />
-    <span i18n>Mensagens</span>
+@if (previews().length) {
+  <div class="previews">
+    @if (previews().includes('circle')) {
+      <div class="preview-item">
+        <img class="circle" [src]="src()" alt="" [style.object-position]="position() | focus" />
+        <span i18n>Mensagens</span>
+      </div>
+    }
+    @if (previews().includes('card')) {
+      <div class="preview-item">
+        <img class="card" [src]="src()" alt="" [style.object-position]="position() | focus" />
+        <span i18n>Card</span>
+      </div>
+    }
+    @if (previews().includes('strip')) {
+      <div class="preview-item grow">
+        <img class="strip" [src]="src()" alt="" [style.object-position]="position() | focus" />
+        <span i18n>Topo da página</span>
+      </div>
+    }
   </div>
-  <div class="preview-item">
-    <img class="card" [src]="src()" alt="" [style.object-position]="position() | focus" />
-    <span i18n>Card</span>
-  </div>
-  <div class="preview-item grow">
-    <img class="strip" [src]="src()" alt="" [style.object-position]="position() | focus" />
-    <span i18n>Topo da página</span>
-  </div>
-</div>
+}

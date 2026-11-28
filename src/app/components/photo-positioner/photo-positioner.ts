@@ -2,8 +2,10 @@ import { MatIconModule } from '@angular/material/icon';
 import { Component, model, input, signal } from '@angular/core';
 import { ImagePosition } from '../../models/professional';
 import { FocusPipe } from '../../utils/focus.pipe';
+import { dragPosition, keyPosition } from '../../utils/photo-drag';
 
-const clamp = (value: number) => Math.min(100, Math.max(0, value));
+// How the photo shows after it is cropped
+export type PositionerPreview = 'circle' | 'card' | 'strip';
 
 // Drag the photo inside the frame to choose which part of it shows when it is cropped
 @Component({
@@ -15,6 +17,8 @@ const clamp = (value: number) => Math.min(100, Math.max(0, value));
 export class PhotoPositioner {
   readonly src = input.required<string>();
   readonly position = model<ImagePosition>({ x: 50, y: 50 });
+  // The crops shown under the frame: the round one (messages, favorites), the card and the top of the page
+  readonly previews = input<PositionerPreview[]>(['circle', 'card', 'strip']);
 
   protected readonly dragging = signal(false);
   private last: { x: number; y: number } | null = null;
@@ -32,21 +36,16 @@ export class PhotoPositioner {
     const dy = event.clientY - this.last.y;
     this.last = { x: event.clientX, y: event.clientY };
 
-    // How much of the photo sticks out of the frame is how far it can be moved
     const frame = event.currentTarget as HTMLElement;
-    const scale = Math.max(
-      frame.clientWidth / image.naturalWidth,
-      frame.clientHeight / image.naturalHeight,
+    this.position.set(
+      dragPosition(
+        this.position(),
+        dx,
+        dy,
+        { width: frame.clientWidth, height: frame.clientHeight },
+        { width: image.naturalWidth, height: image.naturalHeight },
+      ),
     );
-    const overflowX = image.naturalWidth * scale - frame.clientWidth;
-    const overflowY = image.naturalHeight * scale - frame.clientHeight;
-
-    const { x, y } = this.position();
-    this.position.set({
-      // Dragging the photo to the right shows more of its left side, hence the minus
-      x: overflowX > 1 ? clamp(x - (dx / overflowX) * 100) : x,
-      y: overflowY > 1 ? clamp(y - (dy / overflowY) * 100) : y,
-    });
   }
 
   protected onUp() {
@@ -55,17 +54,10 @@ export class PhotoPositioner {
   }
 
   protected onKey(event: KeyboardEvent) {
-    const step = 5;
-    const { x, y } = this.position();
-    const moves: Record<string, ImagePosition> = {
-      ArrowLeft: { x: clamp(x + step), y },
-      ArrowRight: { x: clamp(x - step), y },
-      ArrowUp: { x, y: clamp(y + step) },
-      ArrowDown: { x, y: clamp(y - step) },
-    };
-    if (moves[event.key]) {
+    const moved = keyPosition(this.position(), event.key);
+    if (moved) {
       event.preventDefault();
-      this.position.set(moves[event.key]);
+      this.position.set(moved);
     }
   }
 

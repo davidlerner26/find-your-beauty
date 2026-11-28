@@ -5,6 +5,13 @@
   }
 }
 
+// A wide web screen (the pages that use more columns)
+@mixin wide-desktop {
+  @media (min-width: 1400px) {
+    @content;
+  }
+}
+
 @mixin reduced-motion {
   @media (prefers-reduced-motion: reduce) {
     @content;

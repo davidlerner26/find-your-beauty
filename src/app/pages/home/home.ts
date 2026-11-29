@@ -30,7 +30,6 @@ import { PATHS } from '../../utils/paths';
 import { wideScreen } from '../../utils/screen';
 import { nearbyOrder } from '../../utils/nearby';
 import { proSubscriptionEnabled } from '../../utils/features';
-import { ProBadge } from '../../components/pro-badge/pro-badge';
 import { log } from '../../utils/log';
 import { SiteFooter } from '../../components/site-footer/site-footer';
 
@@ -67,7 +66,6 @@ type Salon = {
     ReviewsLabelPipe,
     FocusPipe,
     RouterLink,
-    ProBadge,
     Spinner,
     MatIconModule,
   ],

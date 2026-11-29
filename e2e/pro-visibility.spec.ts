@@ -21,30 +21,28 @@ test.describe('what the Pro subscription shows', () => {
     await expect(page.getByRole('heading', { name: 'Profissionais em destaque' })).toHaveCount(0);
   });
 
-  test('the featured section has the subscribers only, with the Pro badge', async ({ page }) => {
+  test('the featured section has the subscribers only, with no badge on the cards', async ({
+    page,
+  }) => {
     await updateProfessional(PRO.uid, { pro: true });
     await page.goto('/');
 
     const section = featured(page);
     await expect(section.getByRole('link', { name: PRO.name })).toBeVisible();
-    await expect(section.locator('.pro-badge')).toHaveCount(1);
+    await expect(section.locator('.pro-badge')).toHaveCount(0);
     // Who does not subscribe is not featured (the home-only professional has no subscription)
     await expect(section.getByText(PRO_HOME.name)).toHaveCount(0);
   });
 
-  test('the page of the professional and the list of the map show the badge', async ({ page }) => {
+  test('the list of the map has no badge for a subscriber', async ({ page }) => {
     await updateProfessional(PRO.uid, { pro: true });
 
     await page.goto(`/explorar/${PRO.uid}`);
-    await expect(
-      page.locator('.results .offer', { hasText: PRO.name }).locator('.pro-badge'),
-    ).toBeVisible();
-    await expect(
-      page.locator('.results .offer', { hasText: PRO.name }).locator('.pro-badge'),
-    ).toContainText('Pro');
+    await expect(page.locator('.results .offer', { hasText: PRO.name })).toBeVisible();
+    await expect(page.locator('.pro-badge')).toHaveCount(0);
   });
 
-  test('a professional that does not subscribe has no badge', async ({ page }) => {
+  test('a professional that does not subscribe has no badge either', async ({ page }) => {
     await page.goto(`/explorar/${PRO.uid}`);
 
     await expect(page.locator('.results .offer', { hasText: PRO.name })).toBeVisible();

@@ -5,6 +5,7 @@ import { defineSecret, defineString } from 'firebase-functions/params';
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import { appUrl } from './email';
 import { HttpsError, onCall, onRequest } from 'firebase-functions/v2/https';
+import { mayConnectInstagram } from './subscription';
 import { onSchedule } from 'firebase-functions/v2/scheduler';
 
 // Instagram API with Instagram Login. The professional connects her own account (Business or Creator).
@@ -98,6 +99,14 @@ export const connectInstagram = onCall(
   { region: REGION, invoker: 'public', secrets: [appSecret] },
   async (request) => {
     const uid = await requireProfessional(request.auth?.uid);
+    // Only the Pro professionals connect an account
+    const profile = (await db().doc(`professionals/${uid}`).get()).data();
+    if (!mayConnectInstagram(profile)) {
+      throw new HttpsError(
+        'permission-denied',
+        'Conectar o Instagram é um benefício do plano Pro.',
+      );
+    }
     const { code, redirectUri } = request.data as { code?: string; redirectUri?: string };
     if (!code || !redirectUri) throw new HttpsError('invalid-argument', 'Código ausente.');
     if (!appId.value())

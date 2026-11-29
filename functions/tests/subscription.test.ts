@@ -4,6 +4,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import {
   GRACE_MS,
   isProNow,
+  mayConnectInstagram,
   periodEndOf,
   SubscriptionError,
   Subscriptions,
@@ -337,5 +338,14 @@ describe('deleting the account', () => {
 
     expect(await subs.deleteAccount('p1')).toBe(true);
     expect(fake.deletedCustomers).toEqual(['cus_1']);
+  });
+});
+
+describe('mayConnectInstagram', () => {
+  it('is a benefit of the Pro professionals only', () => {
+    expect(mayConnectInstagram({ pro: true })).toBe(true);
+    expect(mayConnectInstagram({ pro: false })).toBe(false);
+    expect(mayConnectInstagram({})).toBe(false);
+    expect(mayConnectInstagram(undefined)).toBe(false);
   });
 });

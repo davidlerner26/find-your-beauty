@@ -1,16 +1,24 @@
 import { expect, test } from '@playwright/test';
 import { PRO } from './support/data';
 import { signIn } from './support/helpers';
-import { seed } from './support/seed';
+import { seed, updateProfessional } from './support/seed';
 
 test.beforeEach(async () => {
   await seed();
 });
 
 test.describe('professional profile', () => {
-  test('shows the Instagram connection, turned off while the Meta app is not configured', async ({
+  test('a professional that is not Pro has no way to connect Instagram', async ({ page }) => {
+    await signIn(page, PRO.email, 'professional');
+    await page.goto('/pro/perfil');
+    await expect(page.getByRole('heading', { name: 'Dados' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Instagram', exact: true })).toHaveCount(0);
+  });
+
+  test('shows the Instagram connection to a Pro professional, turned off while the Meta app is not configured', async ({
     page,
   }) => {
+    await updateProfessional(PRO.uid, { pro: true });
     await signIn(page, PRO.email, 'professional');
     await page.goto('/pro/perfil');
     await expect(page.getByRole('heading', { name: 'Instagram', exact: true })).toBeVisible();

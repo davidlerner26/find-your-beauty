@@ -21,11 +21,7 @@
   @if (!profile()) {
     <app-spinner />
   } @else {
-    <form
-      (ngSubmit)="save()"
-      (focusout)="autoSave()"
-      [class.no-instagram]="!(instagramService.connectEnabled || profile()?.instagramConnected)"
-    >
+    <form (ngSubmit)="save()" (focusout)="autoSave()" [class.no-instagram]="!instagramVisible()">
       @if (proEnabled && !signup()) {
         <a class="pro-link s-pro" [routerLink]="proPath">
           <mat-icon class="filled">star</mat-icon>
@@ -190,8 +186,8 @@
         }
       </section>
 
-      <!-- Off in production until Meta grants advanced access: only the connected professionals keep it -->
-      @if (instagramService.connectEnabled || profile()?.instagramConnected) {
+      <!-- Only for the Pro professionals, and off in production until Meta grants advanced access -->
+      @if (instagramVisible()) {
         <section class="s-instagram">
           <h2>Instagram</h2>
           @if (profile()?.instagramConnected) {

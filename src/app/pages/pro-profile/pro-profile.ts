@@ -145,6 +145,14 @@ export class ProProfile implements DoCheck {
     return !!profile && isPro(profile);
   });
 
+  // Connecting an Instagram account is for the Pro professionals (and only where it is open: production has it off until Meta
+  // grants advanced access). Who is already connected keeps the section, to refresh or disconnect.
+  protected readonly instagramVisible = computed(
+    () =>
+      (this.instagramService.connectEnabled && this.isPro()) ||
+      !!this.profile()?.instagramConnected,
+  );
+
   constructor() {
     // Back from Instagram (see pages/pro-instagram): the connection is finished here, with a small loading in the
     // Instagram section instead of a screen of its own

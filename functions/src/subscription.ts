@@ -75,6 +75,10 @@ export const GRACE_MS = 3 * 86_400_000;
 export const isProNow = (status: string, periodEnd: number | null, now: number) =>
   PRO_STATUSES.includes(status) && (periodEnd === null || now < periodEnd + GRACE_MS);
 
+// Connecting an Instagram account is a benefit of the Pro plan: `pro` of the public profile (written only by the webhook)
+export const mayConnectInstagram = (profile: Record<string, unknown> | undefined) =>
+  profile?.['pro'] === true;
+
 // The end of the paid period in milliseconds (null when Stripe did not say)
 export const periodEndOf = (subscription: StripeSubscription) => {
   const seconds =

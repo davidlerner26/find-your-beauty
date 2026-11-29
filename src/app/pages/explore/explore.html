@@ -35,7 +35,8 @@
         @if (salon.located) {
           <map-marker
             [position]="salon.position"
-            [icon]="markerIcon(i)"
+            [icon]="markerIcon(i, salon.pro)"
+            [options]="salon.pro && proOn ? proMarker : {}"
             (mapClick)="onPin(i, salon.id)"
           />
         }
@@ -260,7 +261,7 @@
     <div class="offer-info">
       <p class="tags">{{ salon.tags | catalog }}</p>
       <h3>
-        <span class="name-text">{{ salon.name }}</span>
+        <span class="name-text">{{ salon.name }}</span> <app-pro-badge [pro]="salon.pro" />
       </h3>
       <p class="muted">{{ salon.address }}</p>
       <p class="rating">

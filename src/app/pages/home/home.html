@@ -99,6 +99,7 @@
             <p class="tags">{{ salon.tagList | catalog }}</p>
             <h3>
               <a class="name" [routerLink]="['/explorar', salon.id]">{{ salon.name }}</a>
+              <app-pro-badge [pro]="salon.pro" />
             </h3>
             <p class="muted">{{ salon.address }}</p>
             <p class="rating">
@@ -211,6 +212,7 @@
             <p class="tags">{{ offer.tagList | catalog }}</p>
             <h3>
               <a class="name" [routerLink]="['/explorar', offer.id]">{{ offer.name }}</a>
+              <app-pro-badge [pro]="offer.pro" />
             </h3>
             <p class="muted">{{ offer.address }}</p>
             <p class="rating">

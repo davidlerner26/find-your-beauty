@@ -436,15 +436,24 @@ h1 {
     padding: 3rem 2.5rem 4rem;
   }
 
-  // Every row has three columns (the rows are filled in this order; without Instagram the photo takes its place)
+  // Every row has three columns, each one two tracks of a grid of six (the same width), so that a row with only two of them
+  // (the photo and the gallery) sits in the middle:
   //   Dados | Localização | Instagram
-  //   Foto | Galeria
+  //        Foto | Galeria
   form {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     grid-auto-flow: row dense;
     gap: 0 3rem;
     align-items: start;
+  }
+
+  .s-dados,
+  .s-local,
+  .s-instagram,
+  .s-foto,
+  .s-fotos {
+    grid-column: span 2;
   }
 
   // The order of the screen of a phone is not the one of the wide screen
@@ -466,6 +475,20 @@ h1 {
 
   .s-fotos {
     order: 5;
+  }
+
+  // With Instagram the second row has two columns, in the middle (without it the photo takes the third column of the first
+  // row and the gallery is alone in the middle)
+  form:not(.no-instagram) .s-foto {
+    grid-column: 2 / span 2;
+  }
+
+  form:not(.no-instagram) .s-fotos {
+    grid-column: 4 / span 2;
+  }
+
+  form.no-instagram .s-fotos {
+    grid-column: 3 / span 2;
   }
 
   // The full rows come after the rows of the photos

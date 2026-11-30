@@ -13,9 +13,18 @@
   align-items: start;
 }
 
+// Two columns of the width of a third each, in the middle (the same as the columns of the rest of the form)
 @include desktop {
   .columns {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+
+    > section:first-child {
+      grid-column: 2 / span 2;
+    }
+
+    > section:last-child {
+      grid-column: 4 / span 2;
+    }
   }
 }
 

@@ -272,14 +272,14 @@ h2 {
     display: block;
     overflow-y: auto;
     padding: 1rem 1.5rem 2rem;
-    border-right: 1px solid var(--border-soft);
+    border-right: 1px solid var(--line, var(--border-soft));
   }
 
   .split .chat-pane,
   .split:not(.chat-open) .chat-pane {
     display: block;
     min-width: 0;
-    background: #f9fafb;
+    background: var(--chat-bg, #f9fafb);
   }
 
   .pick {

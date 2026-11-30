@@ -390,3 +390,27 @@ describe('the Pro subscription of a professional', () => {
     );
   });
 });
+
+describe('the gallery of a professional', () => {
+  const owner = () => env.authenticatedContext(PRO_UID).firestore();
+  const photos = (count: number) => Array.from({ length: count }, (_, i) => `https://photo/${i}`);
+
+  it('lets the owner have 20 photos', async () => {
+    await assertSucceeds(updateDoc(doc(owner(), 'professionals', PRO_ID), { gallery: photos(20) }));
+  });
+
+  it('denies the owner a 21st photo', async () => {
+    await assertFails(updateDoc(doc(owner(), 'professionals', PRO_ID), { gallery: photos(21) }));
+  });
+
+  it('denies a new account that starts with more than 20 photos', async () => {
+    const fresh = (gallery: string[]) =>
+      setDoc(doc(env.authenticatedContext('newUid').firestore(), 'professionals', 'newUid'), {
+        approved: false,
+        gallery,
+      });
+
+    await assertFails(fresh(photos(21)));
+    await assertSucceeds(fresh(photos(20)));
+  });
+});

@@ -124,6 +124,11 @@ select {
   cursor: pointer;
 }
 
+.upload.full {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
 .upload-link {
   padding: 0;
   border: 0;

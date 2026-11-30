@@ -15,6 +15,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { formatCpf, isValidCpf } from '../../utils/cpf';
 import { PhotoPositioner } from '../../components/photo-positioner/photo-positioner';
 import { FocusPipe } from '../../utils/focus.pipe';
+import { MAX_GALLERY_PHOTOS, withinGalleryLimit } from '../../utils/gallery-limit';
 import { moveItem } from '../../utils/reorder';
 import { CENTER } from '../../utils/photo-drag';
 import { formatPhone } from '../../utils/phone';
@@ -130,6 +131,9 @@ export class ProProfile implements DoCheck {
   // The profile photo and the gallery have their own loading
   protected readonly uploading = signal(false);
   protected readonly uploadingGallery = signal(false);
+  protected get galleryFull() {
+    return this.gallery.length >= MAX_GALLERY_PHOTOS;
+  }
   private filled = false;
   // The CPF is read apart from the profile: until it came (or failed) the form is not complete, and nothing is missing yet
   private cpfLoaded = false;
@@ -295,8 +299,15 @@ export class ProProfile implements DoCheck {
   }
 
   protected async uploadGalleryPhotos(input: HTMLInputElement) {
-    const files = Array.from(input.files ?? []);
+    const chosen = Array.from(input.files ?? []);
     input.value = '';
+    if (!chosen.length) return;
+
+    // The gallery has a limit of photos: the ones that do not fit are left out, and it says so
+    const { accepted: files, skipped } = withinGalleryLimit(chosen, this.gallery.length);
+    if (skipped) {
+      this.show($localize`A galeria tem um limite de fotos. Remova alguma para adicionar outras.`);
+    }
     if (!files.length) return;
 
     this.uploadingGallery.set(true);

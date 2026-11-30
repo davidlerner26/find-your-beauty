@@ -289,9 +289,11 @@
           }
           <!-- The same button, in the same place, as the one of the profile photo -->
           <div class="photo">
-            <label i18n class="upload">
+            <label i18n class="upload" [class.full]="galleryFull">
               @if (uploadingGallery()) {
                 Enviando...
+              } @else if (galleryFull) {
+                Galeria cheia
               } @else {
                 Adicionar fotos
               }
@@ -300,7 +302,7 @@
                 accept="image/*"
                 multiple
                 hidden
-                [disabled]="uploadingGallery()"
+                [disabled]="uploadingGallery() || galleryFull"
                 #galleryFile
                 (change)="uploadGalleryPhotos(galleryFile)"
               />

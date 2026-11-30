@@ -100,4 +100,21 @@ test.describe('the photos of the gallery: the cards and the top of the page', ()
     await expect(slides.nth(1)).toHaveAttribute('style', /object-position: 80% 30%/);
     await visitor.close();
   });
+
+  test('a gallery with 20 photos is full: the button says so and takes no more', async ({
+    page,
+  }) => {
+    await updateProfessional(PRO.uid, {
+      gallery: Array.from({ length: 20 }, (_, i) =>
+        picture(`#${(0x100000 + i * 4000).toString(16)}`),
+      ),
+      galleryPositions: [],
+    });
+    await signIn(page, PRO.email, 'professional');
+    await page.goto('/pro/perfil');
+
+    await expect(page.locator('.s-galeria .gallery .thumb')).toHaveCount(20);
+    await expect(page.locator('.s-galeria .upload')).toContainText('Galeria cheia');
+    await expect(page.locator('.s-galeria input[type=file]')).toBeDisabled();
+  });
 });

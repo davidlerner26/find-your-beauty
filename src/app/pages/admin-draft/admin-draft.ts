@@ -1,3 +1,4 @@
+import { MAX_GALLERY_PHOTOS, withinGalleryLimit } from '../../utils/gallery-limit';
 import { MatIconModule } from '@angular/material/icon';
 import { Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -154,12 +155,24 @@ export class AdminDraft {
     }
   }
 
+  protected get galleryFull() {
+    return this.form.gallery.length >= MAX_GALLERY_PHOTOS;
+  }
+
   protected async uploadGalleryPhotos(input: HTMLInputElement) {
-    const files = Array.from(input.files ?? []);
+    const chosen = Array.from(input.files ?? []);
     input.value = '';
+    if (!chosen.length) return;
+    // The same limit of photos as the gallery of a profile
+    const { accepted: files, skipped } = withinGalleryLimit(chosen, this.form.gallery.length);
+    if (skipped) {
+      this.error.set(
+        $localize`A galeria tem um limite de fotos. Remova alguma para adicionar outras.`,
+      );
+    }
     if (!files.length) return;
     this.uploadingGallery.set(true);
-    this.error.set('');
+    if (!skipped) this.error.set('');
     try {
       const urls = await Promise.all(
         files.map((file) => this.drafts.uploadPhoto(this.id, 'gallery', file)),

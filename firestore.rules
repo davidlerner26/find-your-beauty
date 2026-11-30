@@ -16,11 +16,14 @@ service cloud.firestore {
       allow create: if request.auth != null && request.auth.uid == id && request.resource.data.approved == false &&
         request.resource.data.get('admin', false) == false &&
         // The Pro subscription is only written by the Cloud Functions (from Stripe)
-        request.resource.data.get('pro', false) == false && request.resource.data.get('proUntil', null) == null;
+        request.resource.data.get('pro', false) == false && request.resource.data.get('proUntil', null) == null &&
+        // The gallery has 20 photos at most (src/app/utils/gallery-limit.ts says the same)
+        request.resource.data.get('gallery', []).size() <= 20;
       // The owner edits the profile but can't change the approval or the Pro subscription; admins can change anything
       // (a denied sign up can be sent again: the owner may only turn `rejected` from true to false)
       allow update: if (request.auth != null && request.auth.uid == id &&
         !request.resource.data.diff(resource.data).affectedKeys().hasAny(['approved', 'admin', 'pro', 'proUntil']) &&
+        request.resource.data.get('gallery', []).size() <= 20 &&
         (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['rejected']) ||
           (resource.data.get('rejected', false) == true && request.resource.data.rejected == false))) || isAdmin();
 

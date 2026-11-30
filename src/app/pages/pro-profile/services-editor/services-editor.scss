@@ -1,3 +1,4 @@
+@use '../../../../styles/breakpoints' as *;
 @use '../form-fields';
 
 // The section sits in the wide column of the form, like the other long ones
@@ -15,6 +16,32 @@
   );
   align-items: start;
   gap: 1rem;
+}
+
+// On the web the cards are columns as wide as the ones of the rest of the form (a third, 22rem at least), and the section is as wide
+// as its cards, in the middle: two cards are two columns in the middle, three fill the line. The title is over the first card.
+@include desktop {
+  :host {
+    container-type: inline-size;
+    --column: max(22rem, calc((100cqw - 6rem) / 3));
+  }
+
+  section {
+    width: fit-content;
+    max-width: 100%;
+    margin: 1.5rem auto;
+  }
+
+  .list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 3rem;
+
+    > * {
+      flex: 0 0 var(--column);
+      max-width: 100%;
+    }
+  }
 }
 
 .add {

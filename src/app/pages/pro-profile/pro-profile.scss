@@ -436,6 +436,12 @@ h1 {
     padding: 3rem 2.5rem 4rem;
   }
 
+  // The title (and the words under it) in the middle, as the rest of the page
+  h1,
+  .profile > p {
+    text-align: center;
+  }
+
   // Every row has three columns, each one two tracks of a grid of six (the same width), so that a row with only two of them
   // sits in the middle:
   //   Dados | Localização | Instagram   (without Instagram: Dados | Localização, in the middle)
@@ -518,6 +524,7 @@ h1 {
   .s-pro {
     grid-column: 1 / -1;
     order: 0;
+    justify-self: center;
     width: calc((100% - 6rem) / 3);
   }
 

@@ -437,8 +437,8 @@ h1 {
   }
 
   // Every row has three columns, each one two tracks of a grid of six (the same width), so that a row with only two of them
-  // (the photo and the gallery) sits in the middle:
-  //   Dados | Localização | Instagram
+  // sits in the middle:
+  //   Dados | Localização | Instagram   (without Instagram: Dados | Localização, in the middle)
   //        Foto | Galeria
   form {
     display: grid;
@@ -477,18 +477,24 @@ h1 {
     order: 5;
   }
 
-  // With Instagram the second row has two columns, in the middle (without it the photo takes the third column of the first
-  // row and the gallery is alone in the middle)
-  form:not(.no-instagram) .s-foto {
+  // The photo and the gallery are always the second row, two columns in the middle
+  .s-foto {
     grid-column: 2 / span 2;
   }
 
-  form:not(.no-instagram) .s-fotos {
+  .s-fotos {
     grid-column: 4 / span 2;
   }
 
-  form.no-instagram .s-fotos {
-    grid-column: 3 / span 2;
+  // Without Instagram the first row has two columns too, in the middle (the photo never shares the row of "Dados")
+  form.no-instagram {
+    .s-dados {
+      grid-column: 2 / span 2;
+    }
+
+    .s-local {
+      grid-column: 4 / span 2;
+    }
   }
 
   // The full rows come after the rows of the photos

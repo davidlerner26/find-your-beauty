@@ -122,30 +122,36 @@
           <!-- The round photo where it is used, at its real sizes: only the crop matters, so no sample screens -->
           <div class="looks" aria-hidden="true">
             <div class="look">
-              <img
-                class="look-img small"
-                [src]="image"
-                alt=""
-                [style.object-position]="imagePosition() | focus"
-              />
+              <div class="look-frame">
+                <img
+                  class="look-img small"
+                  [src]="image"
+                  alt=""
+                  [style.object-position]="imagePosition() | focus"
+                />
+              </div>
               <span i18n class="look-label">Mensagens</span>
             </div>
             <div class="look">
-              <img
-                class="look-img medium"
-                [src]="image"
-                alt=""
-                [style.object-position]="imagePosition() | focus"
-              />
+              <div class="look-frame">
+                <img
+                  class="look-img medium"
+                  [src]="image"
+                  alt=""
+                  [style.object-position]="imagePosition() | focus"
+                />
+              </div>
               <span i18n class="look-label">Agendamentos</span>
             </div>
             <div class="look">
-              <img
-                class="look-img large"
-                [src]="image"
-                alt=""
-                [style.object-position]="imagePosition() | focus"
-              />
+              <div class="look-frame">
+                <img
+                  class="look-img large"
+                  [src]="image"
+                  alt=""
+                  [style.object-position]="imagePosition() | focus"
+                />
+              </div>
               <span i18n class="look-label">Favoritos</span>
             </div>
           </div>

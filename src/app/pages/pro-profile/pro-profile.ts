@@ -14,6 +14,7 @@ import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { formatCpf, isValidCpf } from '../../utils/cpf';
 import { PhotoPositioner } from '../../components/photo-positioner/photo-positioner';
+import { DialogFocus } from '../../utils/dialog.directive';
 import { FocusPipe } from '../../utils/focus.pipe';
 import { MAX_GALLERY_PHOTOS, withinGalleryLimit } from '../../utils/gallery-limit';
 import { moveItem } from '../../utils/reorder';
@@ -37,7 +38,7 @@ import { Photos } from '../../services/photos';
 import { Feedback } from '../../services/feedback';
 import { Instagram } from '../../services/instagram';
 import { Professionals } from '../../services/professionals';
-import { APP_LANGUAGE } from '../../utils/locale';
+import { APP_LANGUAGE, INTL_LOCALE } from '../../utils/locale';
 import { AddressField, NO_POSITION, Position } from './address-field/address-field';
 import { AvailabilityEditor } from './availability-editor/availability-editor';
 import { ServicesEditor } from './services-editor/services-editor';
@@ -60,6 +61,7 @@ import { proSignupEnabled } from '../../utils/features';
   selector: 'app-pro-profile',
   imports: [
     FocusPipe,
+    DialogFocus,
     AddressField,
     AvailabilityEditor,
     ServicesEditor,
@@ -101,6 +103,19 @@ export class ProProfile implements DoCheck {
   private reloadedList = false;
   protected image = '';
   protected readonly imagePosition = signal<ImagePosition>({ x: 50, y: 50 });
+  // The sample screens of the round photo are in a dialog, opened on demand
+  protected readonly looksOpen = signal(false);
+  protected onLooksBackdrop(event: Event) {
+    if (event.target === event.currentTarget) this.looksOpen.set(false);
+  }
+  // The previews of the round photo: the name, and a date like the one of a booking
+  protected previewName() {
+    return this.name.trim() || $localize`Seu nome`;
+  }
+  protected readonly sampleDay = new Date(Date.now() - 86_400_000)
+    .toLocaleDateString(INTL_LOCALE, { day: 'numeric', month: 'short' })
+    .replace('.', '');
+  protected readonly sampleWhen = `${new Date(Date.now() + 86_400_000).toLocaleDateString(INTL_LOCALE, { weekday: 'short', day: 'numeric', month: 'long' })} · 10:10`;
   // The crop of each photo of the gallery, in the same order as `gallery` (the cards and the top of the page show it)
   protected readonly galleryPositions = signal<ImagePosition[]>([]);
   protected gallery: string[] = [];

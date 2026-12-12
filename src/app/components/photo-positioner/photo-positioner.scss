@@ -32,14 +32,6 @@
   }
 }
 
-// Under a round frame: the words do not fit inside a circle
-.caption {
-  display: block;
-  color: inherit;
-  font-size: 0.9rem;
-  text-align: center;
-}
-
 // The photo of the profile is shown as a circle: the frame is one too
 .frame.round {
   width: 13rem;
@@ -48,9 +40,10 @@
   aspect-ratio: 1;
   border-radius: 50%;
 
-  // The words do not fit in a circle (the page that uses it says it); the button to center goes to the bottom, inside it
+  // The words sit inside the circle, just above the button to center, where it is wide enough for them
   .hint {
-    display: none;
+    bottom: 3.6rem;
+    white-space: nowrap;
   }
 
   .center {

@@ -118,94 +118,37 @@
             [round]="true"
             (positionChange)="autoSave()"
           />
-          <button i18n type="button" class="see-looks" (click)="looksOpen.set(true)">
-            Ver como a foto aparece no app
-          </button>
-          <!-- How the round photo really looks where it is used (messages, bookings, favorites). Only on demand: on the
-               page the sample cards were taken for real messages and bookings -->
-          @if (looksOpen()) {
-            <div class="looks-backdrop" role="presentation" (click)="onLooksBackdrop($event)">
-              <div
-                class="looks-dialog"
-                role="dialog"
-                aria-modal="true"
-                aria-labelledby="looks-title"
-                appDialog
-                (escape)="looksOpen.set(false)"
-              >
-                <h2 i18n id="looks-title">Como a foto aparece</h2>
-                <p i18n class="hint muted">
-                  Exemplos só para você ver o enquadramento. Nada disso é real.
-                </p>
-                <div class="looks">
-                  <div class="look">
-                    <span i18n class="look-label">Mensagens</span>
-                    <!-- The conversation list -->
-                    <div class="m-conversation">
-                      <img
-                        class="m-avatar conversation-avatar"
-                        [src]="image"
-                        alt=""
-                        [style.object-position]="imagePosition() | focus"
-                      />
-                      <div class="m-body">
-                        <strong class="m-name">{{ previewName() }}</strong>
-                        <span i18n class="m-message">Gostei muito do seu perfil!</span>
-                      </div>
-                      <span class="m-time">{{ sampleDay }}</span>
-                    </div>
-                  </div>
-                  <div class="look">
-                    <span i18n class="look-label">Agendamentos</span>
-                    <!-- The card of a booking -->
-                    <div class="m-booking">
-                      <div class="m-booking-head">
-                        <img
-                          class="m-avatar booking-avatar"
-                          [src]="image"
-                          alt=""
-                          [style.object-position]="imagePosition() | focus"
-                        />
-                        <div class="m-body">
-                          <strong class="m-name m-booking-name">{{ previewName() }}</strong>
-                          <span class="m-when">{{ sampleWhen }}</span>
-                          <span class="m-place">
-                            <mat-icon>home</mat-icon>
-                            <ng-container i18n>Atendimento a domicílio</ng-container>
-                          </span>
-                        </div>
-                        <span i18n class="m-status">Aguardando</span>
-                      </div>
-                      <div class="m-services"><strong i18n>Serviços</strong></div>
-                      <div class="m-total">
-                        <strong i18n>Total</strong>
-                        <strong>R$ 215,00</strong>
-                      </div>
-                      <div class="m-actions">
-                        <span class="m-chat"><mat-icon>chat_bubble</mat-icon></span>
-                        <span class="m-cancel"><mat-icon>close</mat-icon></span>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="look">
-                    <span i18n class="look-label">Favoritos</span>
-                    <div class="fav">
-                      <img
-                        class="av fav-img"
-                        [src]="image"
-                        alt=""
-                        [style.object-position]="imagePosition() | focus"
-                      />
-                      <span class="fav-name">{{ previewName() }}</span>
-                    </div>
-                  </div>
-                </div>
-                <button i18n type="button" class="looks-close" (click)="looksOpen.set(false)">
-                  Fechar
-                </button>
-              </div>
+          <p i18n class="hint muted looks-title">Assim a foto aparece no app:</p>
+          <!-- The round photo where it is used, at its real sizes: only the crop matters, so no sample screens -->
+          <div class="looks" aria-hidden="true">
+            <div class="look">
+              <img
+                class="look-img small"
+                [src]="image"
+                alt=""
+                [style.object-position]="imagePosition() | focus"
+              />
+              <span i18n class="look-label">Mensagens</span>
             </div>
-          }
+            <div class="look">
+              <img
+                class="look-img medium"
+                [src]="image"
+                alt=""
+                [style.object-position]="imagePosition() | focus"
+              />
+              <span i18n class="look-label">Agendamentos</span>
+            </div>
+            <div class="look">
+              <img
+                class="look-img large"
+                [src]="image"
+                alt=""
+                [style.object-position]="imagePosition() | focus"
+              />
+              <span i18n class="look-label">Favoritos</span>
+            </div>
+          </div>
         }
       </section>
 

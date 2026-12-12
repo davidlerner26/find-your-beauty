@@ -52,71 +52,50 @@ h1 {
   object-fit: cover;
 }
 
-// How the round photo looks where it is used. Each one is a white piece of its own, with dark letters, as on those screens (also
-// inside the blue professional area); the names under them are in the color of the area
-.see-looks {
-  justify-self: center;
-  padding: 0.5rem 1rem;
-  border: 0;
-  background: none;
-  color: inherit;
-  font-size: 0.95rem;
-  text-decoration: underline;
-  cursor: pointer;
-}
-
-.looks-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 30;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1rem;
-  background: rgba(60, 66, 75, 0.45);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-}
-
-// Same blue as the page, so the white sample pieces look as they do on the real screens
-.looks-dialog {
-  width: 100%;
-  max-width: 26rem;
-  max-height: 100%;
-  overflow-y: auto;
-  padding: 1.5rem 1.25rem 1rem;
-  border-radius: 28px;
-  background: var(--brand);
-  color: #fff;
-  display: grid;
-  gap: 0.75rem;
-
-  .look-label,
-  .hint {
-    color: inherit;
-  }
-}
-
-.looks-close {
-  justify-self: center;
-  padding: 0.6rem 1.5rem;
-  border: 0;
-  border-radius: var(--radius-pill);
-  background: #fff;
-  color: var(--brand);
-  font-size: 1rem;
-  cursor: pointer;
-}
-
+// The round photo at the sizes where it is used (messages, bookings, favorites), only to see the crop
 .looks {
-  display: grid;
-  gap: 1.1rem;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 1.75rem;
+}
+
+.looks-title {
+  text-align: center;
 }
 
 .look {
   display: grid;
-  gap: 0.4rem;
-  color: var(--ink);
+  justify-items: center;
+  gap: 0.5rem;
+}
+
+.look-label {
+  font-size: 0.8rem;
+  color: inherit;
+}
+
+.look-img {
+  border-radius: 50%;
+  object-fit: cover;
+
+  &.small {
+    width: 3.25rem;
+    height: 3.25rem;
+  }
+
+  &.medium {
+    width: 3rem;
+    height: 3rem;
+  }
+
+  // Ring: a gap, then a line, as on the favorites
+  &.large {
+    width: 5.5rem;
+    height: 5.5rem;
+    border: 3px solid var(--brand);
+    box-shadow: 0 0 0 3px #fff;
+  }
 }
 
 // The photo to adjust sits on the blue of the page, with no white piece around it
@@ -124,208 +103,6 @@ h1 {
   padding: 0;
   background: none;
   color: inherit;
-}
-
-.look-label {
-  font-size: 0.8rem;
-  color: var(--muted);
-}
-
-.av {
-  flex: none;
-  border-radius: 50%;
-  object-fit: cover;
-}
-
-.m-avatar {
-  flex: none;
-  border-radius: 50%;
-  object-fit: cover;
-}
-
-.m-name {
-  display: block;
-}
-
-.m-body {
-  flex: 1;
-  min-width: 0;
-}
-
-// The list of conversations: the photo, the name, the last message and the day
-.m-conversation {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  padding: 1rem 1.25rem;
-  border-radius: 16px;
-  background: #fff;
-
-  .conversation-avatar {
-    width: 3.25rem;
-    height: 3.25rem;
-  }
-
-  .m-name {
-    margin-bottom: 0.25rem;
-    font-size: 1.1rem;
-  }
-
-  .m-message {
-    display: block;
-    overflow: hidden;
-    color: var(--gray);
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  .m-time {
-    align-self: flex-start;
-    color: var(--gray);
-    font-size: 0.8rem;
-  }
-}
-
-// The card of a booking, as on the bookings screen (the colors are the fixed ones of the client area, not those of the blue area)
-.m-booking {
-  display: grid;
-  gap: 0;
-  padding: 1.25rem;
-  border-radius: 16px;
-  background: #fff;
-  box-shadow: var(--shadow-card);
-
-  .m-booking-head {
-    display: flex;
-    justify-content: space-between;
-    gap: 0.75rem;
-  }
-
-  .booking-avatar {
-    width: 3rem;
-    height: 3rem;
-  }
-
-  .m-booking-name {
-    font-size: 1.1rem;
-  }
-
-  .m-when {
-    display: block;
-    margin-top: 0.25rem;
-    color: var(--brand);
-    text-transform: capitalize;
-  }
-
-  .m-place {
-    display: flex;
-    align-items: center;
-    gap: 0.35rem;
-    margin-top: 0.2rem;
-    color: var(--gray);
-    font-size: 0.9rem;
-
-    mat-icon {
-      width: 1.1rem;
-      height: 1.1rem;
-      font-size: 1.1rem;
-    }
-  }
-
-  .m-status {
-    align-self: flex-start;
-    padding: 0.25rem 0.75rem;
-    border-radius: var(--radius-pill);
-    background: var(--warning-bg);
-    color: var(--warning);
-    font-size: 0.8rem;
-  }
-
-  .m-services {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin: 1rem 0 0.75rem;
-
-    // The chevron on the right
-    &::after {
-      content: '';
-      width: 0.5rem;
-      height: 0.5rem;
-      margin: -0.2rem 0.25rem 0 0;
-      border-right: 2px solid currentColor;
-      border-bottom: 2px solid currentColor;
-      transform: rotate(45deg);
-    }
-  }
-
-  .m-total {
-    display: flex;
-    justify-content: space-between;
-    padding-top: 0.75rem;
-    border-top: 1px dashed var(--border);
-  }
-
-  .m-actions {
-    display: flex;
-    justify-content: flex-end;
-    gap: 0.75rem;
-    padding-top: 1rem;
-  }
-
-  .m-chat,
-  .m-cancel {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 2.9rem;
-    height: 2.9rem;
-    border-radius: var(--radius-pill);
-
-    mat-icon {
-      width: 1.4rem;
-      height: 1.4rem;
-      font-size: 1.4rem;
-    }
-  }
-
-  .m-chat {
-    background: var(--surface);
-    color: var(--brand);
-  }
-
-  .m-cancel {
-    border: 1.5px solid var(--danger);
-    background: #fff;
-    color: var(--danger);
-  }
-}
-
-.fav {
-  display: grid;
-  justify-items: center;
-  gap: 0.5rem;
-  width: 7.5rem;
-  padding: 1rem;
-  border-radius: 16px;
-  background: #fff;
-  text-align: center;
-
-  .av {
-    width: 5.5rem;
-    height: 5.5rem;
-    // Ring: a white gap, then the color of the app
-    border: 3px solid #fff;
-    box-shadow: 0 0 0 3px var(--brand);
-  }
-}
-
-.fav-name {
-  width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-size: 0.85rem;
 }
 
 .message {

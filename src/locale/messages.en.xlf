@@ -6468,6 +6468,13 @@
                 (change)=&quot;uploadGalleryPhotos(galleryFile)&quot;
               /&gt;"/></target>
       </trans-unit>
+      <trans-unit id="1134472136917826308" datatype="html">
+        <source>Assim a foto aparece no app:</source>
+        <target>This is how the photo looks in the app:</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/pro-profile/pro-profile.html</context>
+        </context-group>
+      </trans-unit>
     </body>
   </file>
 </xliff>

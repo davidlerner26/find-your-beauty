@@ -118,8 +118,9 @@
             [round]="true"
             (positionChange)="autoSave()"
           />
-          <button i18n type="button" class="see-looks" (click)="looksOpen.set(true)">
-            Ver como a foto aparece no app
+          <button type="button" class="see-looks" (click)="looksOpen.set(true)">
+            <mat-icon aria-hidden="true">visibility</mat-icon>
+            <ng-container i18n>Ver como a foto aparece no app</ng-container>
           </button>
           <!-- How the round photo really looks where it is used (messages, bookings, favorites). Only on demand: on the
                page the sample cards were taken for real messages and bookings -->
@@ -133,6 +134,15 @@
                 appDialog
                 (escape)="looksOpen.set(false)"
               >
+                <button
+                  i18n-aria-label
+                  type="button"
+                  class="looks-close"
+                  aria-label="Fechar"
+                  (click)="looksOpen.set(false)"
+                >
+                  <mat-icon aria-hidden="true">close</mat-icon>
+                </button>
                 <h2 i18n id="looks-title">Como a foto aparece</h2>
                 <p i18n class="hint muted">
                   Exemplos só para você ver o enquadramento. Nada disso é real.
@@ -200,9 +210,6 @@
                     </div>
                   </div>
                 </div>
-                <button i18n type="button" class="looks-close" (click)="looksOpen.set(false)">
-                  Fechar
-                </button>
               </div>
             </div>
           }

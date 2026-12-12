@@ -6468,6 +6468,27 @@
                 (change)=&quot;uploadGalleryPhotos(galleryFile)&quot;
               /&gt;"/></target>
       </trans-unit>
+      <trans-unit id="1425305674981491943" datatype="html">
+        <source> Exemplos só para você ver o enquadramento. Nada disso é real. </source>
+        <target>These are only examples so you can check the framing. None of this is real.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/pro-profile/pro-profile.html</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2222403144744882778" datatype="html">
+        <source>Como a foto aparece</source>
+        <target>How the photo looks</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/pro-profile/pro-profile.html</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5150251418005070450" datatype="html">
+        <source>Ver como a foto aparece no app</source>
+        <target>See how the photo looks in the app</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/pro-profile/pro-profile.html</context>
+        </context-group>
+      </trans-unit>
     </body>
   </file>
 </xliff>

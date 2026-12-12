@@ -14,6 +14,7 @@ import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { formatCpf, isValidCpf } from '../../utils/cpf';
 import { PhotoPositioner } from '../../components/photo-positioner/photo-positioner';
+import { DialogFocus } from '../../utils/dialog.directive';
 import { FocusPipe } from '../../utils/focus.pipe';
 import { MAX_GALLERY_PHOTOS, withinGalleryLimit } from '../../utils/gallery-limit';
 import { moveItem } from '../../utils/reorder';
@@ -60,6 +61,7 @@ import { proSignupEnabled } from '../../utils/features';
   selector: 'app-pro-profile',
   imports: [
     FocusPipe,
+    DialogFocus,
     AddressField,
     AvailabilityEditor,
     ServicesEditor,
@@ -101,6 +103,11 @@ export class ProProfile implements DoCheck {
   private reloadedList = false;
   protected image = '';
   protected readonly imagePosition = signal<ImagePosition>({ x: 50, y: 50 });
+  // The sample screens of the round photo are in a dialog, opened on demand
+  protected readonly looksOpen = signal(false);
+  protected onLooksBackdrop(event: Event) {
+    if (event.target === event.currentTarget) this.looksOpen.set(false);
+  }
   // The previews of the round photo: the name, and a date like the one of a booking
   protected previewName() {
     return this.name.trim() || $localize`Seu nome`;

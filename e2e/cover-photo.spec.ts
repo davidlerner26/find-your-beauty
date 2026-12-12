@@ -29,17 +29,24 @@ test.describe('the photos of the gallery: the cards and the top of the page', ()
 
     const profile = page.locator('.s-foto');
     await expect(profile.locator('app-photo-positioner')).toHaveCount(1);
-    await expect(profile.locator('.looks img')).toHaveCount(3);
-    for (const place of ['Mensagens', 'Agendamentos', 'Favoritos']) {
-      await expect(profile.getByText(place, { exact: true })).toBeVisible();
-    }
+    // The sample screens are not on the page: they open on demand
+    await expect(page.locator('.looks')).toHaveCount(0);
 
     // The arrows of the keyboard move the crop (the seed has it at 10% 90%)
     await profile.locator('app-photo-positioner .frame').focus();
     await page.keyboard.press('ArrowLeft');
-    for (const image of await profile.locator('.looks img').all()) {
+
+    await profile.getByRole('button', { name: 'Ver como a foto aparece no app' }).click();
+    const dialog = page.getByRole('dialog', { name: 'Como a foto aparece' });
+    await expect(dialog.locator('.looks img')).toHaveCount(3);
+    for (const place of ['Mensagens', 'Agendamentos', 'Favoritos']) {
+      await expect(dialog.getByText(place, { exact: true })).toBeVisible();
+    }
+    for (const image of await dialog.locator('.looks img').all()) {
       await expect(image).toHaveAttribute('style', /object-position: 15% 90%/);
     }
+    await page.keyboard.press('Escape');
+    await expect(dialog).toHaveCount(0);
   });
 
   test('the cards show each photo of the gallery with its crop, and the profile photo keeps its own', async ({

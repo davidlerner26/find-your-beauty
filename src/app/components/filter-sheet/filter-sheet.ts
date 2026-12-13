@@ -10,6 +10,7 @@ import {
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
+import { areaKey, areaLabel, ServiceArea } from '../../models/service-areas';
 import { Filters, MAX_KM, noFilters, Point, SortKey } from '../../pages/search/search-filter';
 import { CalendarDay as Day, monthDays, startOfDay, startOfMonth } from '../../utils/calendar';
 import { CatalogPipe } from '../../utils/catalog.pipe';
@@ -34,6 +35,8 @@ export class FilterSheet {
   // What the chips and the lists offer
   readonly tags = input.required<string[]>();
   readonly neighborhoods = input.required<string[]>();
+  // The cities where the professionals of the catalog work
+  readonly areas = input<ServiceArea[]>([]);
   // Where the client is (null: it was not allowed): the distance and the order by distance need it
   readonly userPosition = input<Point | null>(null);
   // On the right of a wide screen, as a card over the map
@@ -43,6 +46,8 @@ export class FilterSheet {
   readonly cancelled = output<void>();
 
   protected readonly t = T;
+  protected readonly areaKey = areaKey;
+  protected readonly areaLabel = areaLabel;
   protected readonly maxKm = MAX_KM;
   protected readonly stars = [1, 2, 3, 4, 5];
   protected readonly sortOptions: { key: SortKey; label: string }[] = [

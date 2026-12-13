@@ -7,7 +7,7 @@ import {
   locationLabel,
   Professional,
 } from '../../models/professional';
-import { areaLabel, areasOf } from '../../models/service-areas';
+import { areaLabel, areasOf, worksIn } from '../../models/service-areas';
 import { catalogLabel } from '../../utils/catalog.pipe';
 import { distanceKm, formatDistance } from '../../utils/geo';
 import { lowestPrice } from '../../utils/pricing';
@@ -23,6 +23,8 @@ export type Filters = {
   sort: SortKey | null;
   // A neighborhood of the city of Rio de Janeiro
   neighborhood: string | null;
+  // A city where the professional works, as `areaKey` writes it ("RJ|Rio de Janeiro")
+  area: string | null;
   // Only who goes to the client / who has a studio (both on: who does both)
   home: boolean;
   studio: boolean;
@@ -39,6 +41,7 @@ export const noFilters = (): Filters => ({
   maxKm: MAX_KM,
   sort: null,
   neighborhood: null,
+  area: null,
   home: false,
   studio: false,
 });
@@ -84,10 +87,12 @@ export const countFilters = ({
   maxKm,
   sort,
   neighborhood,
+  area,
   home,
   studio,
 }: Filters) =>
   (neighborhood ? 1 : 0) +
+  (area ? 1 : 0) +
   (home ? 1 : 0) +
   (studio ? 1 : 0) +
   (date ? 1 : 0) +
@@ -135,11 +140,12 @@ export const search = (
   proFirst = false,
 ): Card[] => {
   const text = normalize(term.trim());
-  const { date, tags, minRating, maxKm, sort, neighborhood, home, studio } = filters;
+  const { date, tags, minRating, maxKm, sort, neighborhood, area, home, studio } = filters;
 
   const found = professionals
     .filter((professional) => {
       if (text && !matchesText(professional, text)) return false;
+      if (area && !worksIn(professional, area)) return false;
       if (neighborhood && !inNeighborhood(professional.address, neighborhood)) return false;
       if (home && !goesToClient(professional)) return false;
       if (studio && !hasStudio(professional)) return false;

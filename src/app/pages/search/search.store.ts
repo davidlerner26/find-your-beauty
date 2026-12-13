@@ -2,6 +2,7 @@ import { computed, inject } from '@angular/core';
 import { patchState, signalStore, withComputed, withMethods, withState } from '@ngrx/signals';
 import { Professionals } from '../../services/professionals';
 import { UserLocation } from '../../services/user-location';
+import { areasWith } from '../../models/service-areas';
 import { proSubscriptionEnabled } from '../../utils/features';
 import {
   countFilters,
@@ -61,6 +62,8 @@ export const SearchStore = signalStore(
         neighborhoods: computed(() =>
           neighborhoodsWith(professionals.published().map((professional) => professional.address)),
         ),
+        // Only the cities where there is a professional
+        areas: computed(() => areasWith(professionals.published())),
         activeFilterCount,
         searching: computed(() => !!term().trim() || activeFilterCount() > 0),
         results: computed(() =>

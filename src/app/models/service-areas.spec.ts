@@ -1,6 +1,9 @@
 import {
   addArea,
   areaFromAddress,
+  areaKey,
+  areasWith,
+  worksIn,
   areaLabel,
   areasOf,
   DEFAULT_AREA,
@@ -68,5 +71,32 @@ describe('matchingCities', () => {
 
   it('limits the list when nothing is typed', () => {
     expect(matchingCities(cities, '', 2)).toEqual(['Niterói', 'Nova Iguaçu']);
+  });
+});
+
+describe('areasWith', () => {
+  it('lists each city once, by name, and counts a profile without areas as Rio de Janeiro', () => {
+    expect(
+      areasWith([
+        {},
+        { areas: [{ state: 'SP', city: 'Santos' }] },
+        {
+          areas: [
+            { state: 'RJ', city: 'rio de janeiro' },
+            { state: 'MG', city: 'Belo Horizonte' },
+          ],
+        },
+      ]),
+    ).toEqual([
+      { state: 'MG', city: 'Belo Horizonte' },
+      { state: 'RJ', city: 'Rio de Janeiro' },
+      { state: 'SP', city: 'Santos' },
+    ]);
+  });
+
+  it('knows who works in the city of a key', () => {
+    expect(worksIn({}, areaKey(DEFAULT_AREA))).toBe(true);
+    expect(worksIn({ areas: [{ state: 'SP', city: 'São Paulo' }] }, 'SP|Sao Paulo')).toBe(true);
+    expect(worksIn({ areas: [{ state: 'SP', city: 'São Paulo' }] }, 'RJ|São Paulo')).toBe(false);
   });
 });

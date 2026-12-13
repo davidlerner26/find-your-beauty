@@ -34,6 +34,20 @@
       <p i18n class="muted range-label">Permita a localização para ordenar por distância.</p>
     }
 
+    <h2 i18n>Cidade</h2>
+    <select
+      i18n-aria-label
+      class="neighborhood"
+      name="area"
+      aria-label="Cidade"
+      [(ngModel)]="draft.area"
+    >
+      <option i18n [ngValue]="null">Todas as cidades</option>
+      @for (area of areas(); track areaKey(area)) {
+        <option [ngValue]="areaKey(area)">{{ areaLabel(area) }}</option>
+      }
+    </select>
+
     <h2 i18n>Bairro</h2>
     <select
       i18n-aria-label

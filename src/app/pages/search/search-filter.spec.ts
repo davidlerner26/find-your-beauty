@@ -313,3 +313,44 @@ describe('search by place of service', () => {
     expect(countFilters({ ...noFilters(), home: true, studio: true })).toBe(2);
   });
 });
+
+describe('the city filter', () => {
+  const rio = pro({ name: 'Rio' });
+  const santos = pro({
+    name: 'Santos',
+    address: 'Rua B, 2 - Gonzaga, Santos - SP',
+    areas: [{ state: 'SP', city: 'Santos' }],
+  });
+  const both = pro({
+    name: 'Ambas',
+    areas: [
+      { state: 'RJ', city: 'Rio de Janeiro' },
+      { state: 'SP', city: 'São Paulo' },
+    ],
+  });
+  const all = [rio, santos, both];
+  const names = (key: string | null) =>
+    search(all, '', { ...noFilters(), area: key }, null).map((card) => card.name);
+
+  it('shows everybody without a city', () => {
+    expect(names(null)).toEqual(['Rio', 'Santos', 'Ambas']);
+  });
+
+  it('keeps who works in the city, and a profile without areas counts as Rio de Janeiro', () => {
+    expect(names('RJ|Rio de Janeiro')).toEqual(['Rio', 'Ambas']);
+    expect(names('SP|Santos')).toEqual(['Santos']);
+    expect(names('SP|São Paulo')).toEqual(['Ambas']);
+    expect(names('MG|Belo Horizonte')).toEqual([]);
+  });
+
+  it('counts as a filter and is cleared with the others', () => {
+    expect(countFilters({ ...noFilters(), area: 'RJ|Rio de Janeiro' })).toBe(1);
+    expect(noFilters().area).toBeNull();
+  });
+
+  it('finds a city typed in the search box', () => {
+    expect(matchesText(santos, 'santos')).toBe(true);
+    expect(matchesText(both, 'sao paulo')).toBe(true);
+    expect(matchesText(rio, 'santos')).toBe(false);
+  });
+});

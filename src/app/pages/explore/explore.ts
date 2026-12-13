@@ -1,4 +1,5 @@
 import { ArtistDetails } from '../artist-details/artist-details';
+import { areasWith } from '../../models/service-areas';
 import { ChipsRow } from '../../components/chips-row/chips-row';
 import { FilterSheet } from '../../components/filter-sheet/filter-sheet';
 import {
@@ -162,6 +163,7 @@ export class Explore implements OnInit {
   protected readonly allTags = computed(() => [
     ...new Set(this.professionals.published().flatMap((professional) => professional.tags)),
   ]);
+  protected readonly areas = computed(() => areasWith(this.professionals.published()));
   protected readonly neighborhoods = computed(() =>
     neighborhoodsWith(this.professionals.published().map((professional) => professional.address)),
   );

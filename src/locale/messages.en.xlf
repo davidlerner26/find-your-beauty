@@ -6555,6 +6555,14 @@
           <context context-type="linenumber">88</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="6372560422932829057" datatype="html">
+        <source>Todas as cidades</source>
+        <target>All cities</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/filter-sheet/filter-sheet.html</context>
+          <context context-type="linenumber">45,46</context>
+        </context-group>
+      </trans-unit>
     </body>
   </file>
 </xliff>

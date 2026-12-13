@@ -77,3 +77,21 @@ export const matchingCities = (cities: string[], text: string, limit = 8) => {
   );
   return [...starts, ...contains].slice(0, limit);
 };
+
+// A key that stands for an area in a filter ("RJ|Rio de Janeiro")
+export const areaKey = ({ state, city }: ServiceArea) => `${state}|${city}`;
+
+// The cities where at least one of the professionals works, by name
+export const areasWith = (professionals: { areas?: ServiceArea[] }[]): ServiceArea[] => {
+  const byKey = new Map<string, ServiceArea>();
+  for (const area of professionals.flatMap(areasOf)) {
+    if (![...byKey.values()].some((known) => sameArea(known, area))) byKey.set(areaKey(area), area);
+  }
+  return [...byKey.values()].sort((a, b) => a.city.localeCompare(b.city, 'pt-BR'));
+};
+
+// Does the professional work in the city of this key? (the accents and the case of the name do not matter)
+export const worksIn = (professional: { areas?: ServiceArea[] }, key: string) => {
+  const [state, ...city] = key.split('|');
+  return areasOf(professional).some((area) => sameArea(area, { state, city: city.join('|') }));
+};

@@ -54,6 +54,7 @@ export class Search {
   protected readonly allTags = this.store.allTags;
   protected readonly popular = this.store.popular;
   protected readonly neighborhoods = this.store.neighborhoods;
+  protected readonly areas = this.store.areas;
   protected readonly activeFilterCount = this.store.activeFilterCount;
   protected readonly searching = this.store.searching;
   protected readonly results = this.store.results;

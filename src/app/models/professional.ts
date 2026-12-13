@@ -1,5 +1,6 @@
 import { localizeAddress } from '../utils/address';
 import { Lang } from '../../../shared/domain';
+import { ServiceArea } from './service-areas';
 // professionals/{professionalId}/reviews/{clientUid}: one review per client
 export type Review = {
   id: string;
@@ -182,6 +183,8 @@ export type Professional = {
   // The position of the first photo, from when only that one could be adjusted (read when there are no `galleryPositions`)
   galleryPosition?: ImagePosition;
   address: string;
+  // The states and cities where the professional works. Profiles from before this existed work in Rio de Janeiro (see `areasOf`).
+  areas?: ServiceArea[];
   // Profiles from before this existed work at their address
   serviceMode?: ServiceMode;
   tags: string[];

@@ -6482,6 +6482,79 @@
           <context context-type="sourcefile">src/app/pages/pro-profile/pro-profile.html</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="7919570224954298689" datatype="html">
+        <source>Cidades onde você atende</source>
+        <target>Cities where you work</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/pro-profile/service-areas-field/service-areas-field.html</context>
+          <context context-type="linenumber">4,5</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="8456700009398645015" datatype="html">
+        <source>Sugestões de cidade</source>
+        <target>City suggestions</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/pro-profile/service-areas-field/service-areas-field.html</context>
+          <context context-type="linenumber">55,56</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="775145203718514753" datatype="html">
+        <source>Em quais estados e cidades você atende? Escolha pelo menos uma.</source>
+        <target>In which states and cities do you work? Choose at least one.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/pro-profile/service-areas-field/service-areas-field.html</context>
+          <context context-type="linenumber">1,3</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4963172891871550734" datatype="html">
+        <source>Estado</source>
+        <target>State</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/pro-profile/service-areas-field/service-areas-field.html</context>
+          <context context-type="linenumber">19,20</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6410499185783836311" datatype="html">
+        <source>Escolha o estado</source>
+        <target>Choose the state</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/pro-profile/service-areas-field/service-areas-field.html</context>
+          <context context-type="linenumber">21,22</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="1368387173409336978" datatype="html">
+        <source>Cidade</source>
+        <target>City</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/pro-profile/service-areas-field/service-areas-field.html</context>
+          <context context-type="linenumber">30,31</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4669629101907763484" datatype="html">
+        <source> Escolha a cidade na lista para adicioná-la. Você pode adicionar quantas quiser.
+</source>
+        <target>Choose the city from the list to add it. You can add as many as you like.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/pro-profile/service-areas-field/service-areas-field.html</context>
+          <context context-type="linenumber">75,77</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="3725139863134215160" datatype="html">
+        <source>Escolha pelo menos um estado e uma cidade.</source>
+        <target>Choose at least one state and one city.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/pro-profile/service-areas-field/service-areas-field.html</context>
+          <context context-type="linenumber">15,18</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="1511720134365867572" datatype="html">
+        <source>estado e cidade onde atende</source>
+        <target>state and city where you work</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/pro-profile/profile-form.ts</context>
+          <context context-type="linenumber">88</context>
+        </context-group>
+      </trans-unit>
     </body>
   </file>
 </xliff>

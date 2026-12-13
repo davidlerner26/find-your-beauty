@@ -20,6 +20,8 @@ import {
 import { log } from '../../utils/log';
 import { PATHS } from '../../utils/paths';
 import { formatPhone } from '../../utils/phone';
+import { addArea, areaFromAddress } from '../../models/service-areas';
+import { ServiceAreasField } from '../pro-profile/service-areas-field/service-areas-field';
 import { AddressField } from '../pro-profile/address-field/address-field';
 import { ServicesEditor } from '../pro-profile/services-editor/services-editor';
 
@@ -35,6 +37,7 @@ import { ServicesEditor } from '../pro-profile/services-editor/services-editor';
     MatIconModule,
     PhotoPositioner,
     AddressField,
+    ServiceAreasField,
     ServicesEditor,
   ],
   templateUrl: './admin-draft.html',
@@ -109,6 +112,12 @@ export class AdminDraft {
     const studio = this.hasPlace('studio') !== (place === 'studio');
     const home = this.hasPlace('home') !== (place === 'home');
     this.form.serviceMode = studio && home ? 'both' : studio ? 'studio' : home ? 'home' : null;
+  }
+
+  // A confirmed address brings its state and city along
+  protected onAddressConfirmed(confirmed: boolean) {
+    const area = confirmed ? areaFromAddress(this.form.address) : null;
+    if (area) this.form.areas = addArea(this.form.areas, area);
   }
 
   protected get needsAddress() {

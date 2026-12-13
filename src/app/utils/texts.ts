@@ -13,6 +13,7 @@ export const T = {
     count === 1 ? $localize`1 estrela` : $localize`${count}:count: estrelas`,
   step: (n: number) => $localize`Passo ${n}:n:`,
   digit: (n: number) => $localize`Número ${n}:n: do código`,
+  removeArea: (name: string) => $localize`Remover ${name}:name:`,
   removeRecent: (text: string) => $localize`Remover ${text}:text:`,
   photoOf: (name: string) => $localize`Foto de ${name}:name:`,
   workOf: (name: string) => $localize`Trabalho de ${name}:name:`,

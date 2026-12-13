@@ -187,8 +187,11 @@
             [(address)]="form.address"
             [(position)]="form.position"
             [(confirmed)]="form.addressConfirmed"
+            (confirmedChange)="onAddressConfirmed($event)"
           />
         }
+
+        <app-service-areas-field [(areas)]="form.areas" [tried]="submitted()" />
       </section>
 
       <app-services-editor

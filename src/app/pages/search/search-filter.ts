@@ -7,6 +7,7 @@ import {
   locationLabel,
   Professional,
 } from '../../models/professional';
+import { areaLabel, areasOf } from '../../models/service-areas';
 import { catalogLabel } from '../../utils/catalog.pipe';
 import { distanceKm, formatDistance } from '../../utils/geo';
 import { lowestPrice } from '../../utils/pricing';
@@ -58,6 +59,7 @@ export const matchesText = (professional: Professional, term: string) => {
   const haystack = [
     professional.name,
     professional.address,
+    ...areasOf(professional).map(areaLabel),
     ...professional.tags,
     ...professional.services.flatMap((service) => [service.name, catalogLabel(service.name)]),
   ]

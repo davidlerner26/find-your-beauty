@@ -416,8 +416,15 @@
             [(address)]="address"
             [(position)]="position"
             [(confirmed)]="addressConfirmed"
+            (confirmedChange)="onAddressConfirmed($event)"
           />
         }
+
+        <app-service-areas-field
+          [(areas)]="areas"
+          [tried]="serviceTried()"
+          (areasChange)="autoSave()"
+        />
       </section>
 
       <app-services-editor

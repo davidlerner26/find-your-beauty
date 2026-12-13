@@ -40,6 +40,8 @@ import { Instagram } from '../../services/instagram';
 import { Professionals } from '../../services/professionals';
 import { APP_LANGUAGE, INTL_LOCALE } from '../../utils/locale';
 import { AddressField, NO_POSITION, Position } from './address-field/address-field';
+import { ServiceAreasField } from './service-areas-field/service-areas-field';
+import { addArea, areaFromAddress, areasOf, ServiceArea } from '../../models/service-areas';
 import { AvailabilityEditor } from './availability-editor/availability-editor';
 import { ServicesEditor } from './services-editor/services-editor';
 import { WEEKDAYS } from './weekdays';
@@ -63,6 +65,7 @@ import { proSignupEnabled } from '../../utils/features';
     FocusPipe,
     DialogFocus,
     AddressField,
+    ServiceAreasField,
     AvailabilityEditor,
     ServicesEditor,
     PhotoPositioner,
@@ -121,6 +124,7 @@ export class ProProfile implements DoCheck {
   protected gallery: string[] = [];
   private removedPhotos: string[] = [];
   protected readonly address = signal('');
+  protected readonly areas = signal<ServiceArea[]>([]);
   protected readonly servicePlaces = SERVICE_PLACES;
   // Nothing is chosen on a new sign up: the professional has to pick one
   protected readonly serviceMode = signal<ServiceMode | null>(null);
@@ -212,6 +216,8 @@ export class ProProfile implements DoCheck {
       this.gallery = [...profile.gallery];
       this.galleryPositions.set(photoPositions(profile).map((position) => position ?? CENTER));
       this.address.set(profile.address);
+      // Profiles from before the areas existed work in Rio de Janeiro
+      this.areas.set([...areasOf(profile)]);
       // Profiles from before this choice existed work at their address
       this.serviceMode.set(profile.serviceMode ?? (profile.address ? 'studio' : null));
       this.about = paragraphsToAbout(profile.about);
@@ -231,6 +237,13 @@ export class ProProfile implements DoCheck {
   // Each place is switched on or off on its own (both on is 'both'), but one always stays on
   protected togglePlace(place: 'studio' | 'home') {
     this.serviceMode.set(toggleServicePlace(this.serviceMode(), place));
+  }
+
+  // A confirmed address brings its state and city along (more can be added by hand)
+  protected onAddressConfirmed(confirmed: boolean) {
+    const area = confirmed ? areaFromAddress(this.address()) : null;
+    if (area) this.areas.update((areas) => addArea(areas, area));
+    this.autoSave();
   }
 
   // Only home-only professionals work without an address
@@ -253,6 +266,7 @@ export class ProProfile implements DoCheck {
       needsAddress: this.needsAddress,
       address: this.address(),
       addressConfirmed: this.addressConfirmed(),
+      areas: this.areas(),
       services: this.services,
     });
   }
@@ -444,6 +458,7 @@ export class ProProfile implements DoCheck {
       imagePosition: this.imagePosition(),
       galleryPositions: this.galleryPositions(),
       serviceMode: this.serviceMode(),
+      areas: this.areas(),
       lang: APP_LANGUAGE,
       ...(keepAddress
         ? {}

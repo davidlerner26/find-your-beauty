@@ -113,3 +113,16 @@ describe('draftToForm', () => {
     expect(draftMissing(draftToForm({ name: 'Ana' }))).toContain('CPF');
   });
 });
+
+describe('draft areas', () => {
+  it('saves the areas and reads them back', () => {
+    const areas = [{ state: 'SP', city: 'São Paulo' }];
+    expect(draftFields({ ...form, areas }).areas).toEqual(areas);
+    expect(draftToForm({ name: 'Ana', areas }).areas).toEqual(areas);
+    expect(draftToForm({ name: 'Ana' }).areas).toEqual([]);
+  });
+
+  it('lists the missing area', () => {
+    expect(draftMissing(draftToForm({ name: 'Ana' }))).toContain('estado e cidade onde atende');
+  });
+});

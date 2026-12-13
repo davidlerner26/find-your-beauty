@@ -4,6 +4,7 @@ import {
   DEFAULT_AVAILABILITY,
   ServiceMode,
 } from '../../models/professional';
+import { ServiceArea } from '../../models/service-areas';
 import { isValidCpf } from '../../utils/cpf';
 import { INTL_LOCALE } from '../../utils/locale';
 import { toMinutes } from '../../utils/slots';
@@ -67,6 +68,8 @@ export type ProfileDraft = {
   needsAddress: boolean;
   address: string;
   addressConfirmed: boolean;
+  // Where the professional works: at least one state and city
+  areas: ServiceArea[];
   services: ServiceDraft[];
 };
 
@@ -82,6 +85,7 @@ export const missingFields = (draft: ProfileDraft) => {
     else if (!draft.addressConfirmed)
       missing.push($localize`escolher o endereço na lista de sugestões`);
   }
+  if (!draft.areas.length) missing.push($localize`estado e cidade onde atende`);
   if (!draft.services.some(isServiceComplete)) {
     missing.push($localize`pelo menos 1 serviço completo`);
   }

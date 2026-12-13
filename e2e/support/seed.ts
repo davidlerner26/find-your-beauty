@@ -48,6 +48,7 @@ const professional = (uid: string, name: string, email: string, mode: 'studio' |
   image: picture('#c98b9e'),
   imagePosition: { x: 50, y: 40 },
   address: mode === 'home' ? '' : 'Rua das Flores, 100 - Botafogo, Rio de Janeiro - RJ, 22250-040',
+  areas: [{ state: 'RJ', city: 'Rio de Janeiro' }],
   serviceMode: mode,
   tags: ['Maquiagem'],
   rating: 4.5,

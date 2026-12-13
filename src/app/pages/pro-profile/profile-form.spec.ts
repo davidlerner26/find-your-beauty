@@ -136,6 +136,7 @@ describe('missingFields', () => {
     needsAddress: true,
     address: 'Rua das Flores, 100 - Botafogo',
     addressConfirmed: true,
+    areas: [{ state: 'RJ', city: 'Rio de Janeiro' }],
     services: [service],
   };
 
@@ -153,15 +154,27 @@ describe('missingFields', () => {
         needsAddress: true,
         address: '',
         addressConfirmed: false,
+        areas: [],
         services: [],
       }),
-    ).toEqual(['nome', 'CPF', 'foto', 'onde você atende', 'pelo menos 1 serviço completo']);
+    ).toEqual([
+      'nome',
+      'CPF',
+      'foto',
+      'onde você atende',
+      'estado e cidade onde atende',
+      'pelo menos 1 serviço completo',
+    ]);
   });
 
   it('wants a name of at least 3 letters, a valid CPF and a photo', () => {
     expect(missingFields({ ...ready, name: ' Al ' })).toEqual(['nome']);
     expect(missingFields({ ...ready, cpf: '111.111.111-11' })).toEqual(['CPF']);
     expect(missingFields({ ...ready, image: '  ' })).toEqual(['foto']);
+  });
+
+  it('wants at least one state and city', () => {
+    expect(missingFields({ ...ready, areas: [] })).toEqual(['estado e cidade onde atende']);
   });
 
   it('wants an address chosen from the suggestions, unless the professional goes to the client', () => {

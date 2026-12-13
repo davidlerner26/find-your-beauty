@@ -1,0 +1,76 @@
+<p i18n class="hint muted">Em quais estados e cidades você atende? Escolha pelo menos uma.</p>
+
+@if (areas().length) {
+  <ul i18n-aria-label class="chips" aria-label="Cidades onde você atende">
+    @for (area of areas(); track label(area)) {
+      <li class="chip">
+        <span>{{ label(area) }}</span>
+        <button type="button" [attr.aria-label]="removeText(area)" (click)="remove(area)">
+          <mat-icon>close</mat-icon>
+        </button>
+      </li>
+    }
+  </ul>
+} @else if (tried()) {
+  <p i18n class="hint error">Escolha pelo menos um estado e uma cidade.</p>
+}
+
+<label>
+  <span i18n>Estado</span>
+  <select name="area-state" [ngModel]="state()" (ngModelChange)="onState($event)">
+    <option value="" i18n>Escolha o estado</option>
+    @for (item of states; track item.code) {
+      <option [value]="item.code">{{ item.name }} ({{ item.code }})</option>
+    }
+  </select>
+</label>
+
+<div class="autocomplete">
+  <label>
+    <span i18n>Cidade</span>
+    <input
+      i18n-placeholder
+      name="area-city"
+      autocomplete="off"
+      placeholder="Digite o nome da cidade"
+      role="combobox"
+      aria-autocomplete="list"
+      aria-controls="service-areas-list"
+      [disabled]="!state()"
+      [attr.aria-expanded]="open() && suggestions().length > 0"
+      [ngModel]="text()"
+      (ngModelChange)="onText($event)"
+      (focus)="open.set(true)"
+      (blur)="close()"
+      (keydown.escape)="close()"
+      (keydown.enter)="onEnter($event)"
+    />
+  </label>
+
+  @if (open() && suggestions().length) {
+    <ul
+      i18n-aria-label
+      class="suggestions"
+      role="listbox"
+      aria-label="Sugestões de cidade"
+      id="service-areas-list"
+    >
+      @for (city of suggestions(); track city) {
+        <li role="presentation">
+          <button
+            type="button"
+            role="option"
+            aria-selected="false"
+            (mousedown)="$event.preventDefault()"
+            (click)="choose(city)"
+          >
+            {{ city }}
+          </button>
+        </li>
+      }
+    </ul>
+  }
+</div>
+<p i18n class="hint muted">
+  Escolha a cidade na lista para adicioná-la. Você pode adicionar quantas quiser.
+</p>

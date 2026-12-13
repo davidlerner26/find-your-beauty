@@ -1,7 +1,7 @@
 # Find Your Beauty
 
 A multilingual (Portuguese, English, Spanish) marketplace that connects clients with makeup artists and hair
-stylists in Rio de Janeiro. Clients search by service, location and rating, book real-time slots and chat with
+stylists across Brazil. Clients search by service, location and rating, book real-time slots and chat with
 professionals; professionals manage their own profile and schedule, and an admin approves new accounts.
 
 Angular 21 (standalone, zoneless, Signals, NgRx SignalStore) · Firebase (Auth, Firestore, Storage, Cloud

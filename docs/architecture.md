@@ -68,6 +68,16 @@ without one, whoever has the link can. The document id has to be the uid, so the
 The new profile is approved but not published until the professional completes it (CPF, hours, services). The mobile app has
 the same screens.
 
+**Where a professional works.** `Professional.areas` is a list of `{ state, city }` (`models/service-areas.ts`). At least one is
+needed to publish a profile (`missingFields`). The cities of the 27 states (IBGE, 5,571 municipalities) are in `models/cities.ts`,
+which is big and only loaded when a state is chosen (`ServiceAreasField`, a dynamic import: keep it out of the main bundle).
+Confirming an address adds its city and state by itself (`areaFromAddress` reads the end of the address Google writes: "...,
+Rio de Janeiro - RJ, 22250-040"); more can be added by hand. A profile saved before this existed has no `areas` and counts as Rio de
+Janeiro (`areasOf`), so nothing had to be migrated; it is saved with the first edit of the profile. Admin drafts carry `areas` too
+and `claim.ts` copies them. The search has a city filter (`Filters.area`, a key like `RJ|Rio de Janeiro`) that offers only the
+cities where a published professional works (`areasWith`), and the text search finds a city too. The mobile app has the same
+field and filter.
+
 **Errors.** Log with `log.error(message, error)` (`utils/log.ts`), never `console`. `AppErrorHandler` logs what
 nobody caught and tells the user once every 10 seconds. A sink can be plugged in with `setLogSink` for an error
 tracker.

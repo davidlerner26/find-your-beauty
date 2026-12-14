@@ -31,6 +31,8 @@ import {
   imports: [CatalogPipe, Spinner, FormsModule, TimeField],
   templateUrl: './services-editor.html',
   styleUrl: './services-editor.scss',
+  // The screen of the admin (`simple`) is narrow: its cards are two for each line, filling it
+  host: { '[class.two]': 'simple()' },
 })
 export class ServicesEditor {
   private readonly photos = inject(Photos);

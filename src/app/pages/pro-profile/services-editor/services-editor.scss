@@ -42,6 +42,19 @@
       max-width: 100%;
     }
   }
+
+  // Two cards in each line, as wide as half of the section
+  :host(.two) {
+    --column: calc((100cqw - 1.5rem) / 2);
+
+    section {
+      width: 100%;
+    }
+
+    .list {
+      gap: 1rem 1.5rem;
+    }
+  }
 }
 
 .add {

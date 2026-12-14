@@ -1,12 +1,13 @@
-import { Location } from '@angular/common';
 import { Component, computed, effect, inject, input, signal } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
+import { Router } from '@angular/router';
 import { Spinner } from '../../components/spinner/spinner';
 import { Auth } from '../../services/auth';
 import { Feedback } from '../../services/feedback';
 import { ProSubscription } from '../../services/pro-subscription';
 import { Professionals } from '../../services/professionals';
 import { isPro } from '../../models/professional';
+import { PATHS } from '../../utils/paths';
 import { INTL_LOCALE } from '../../utils/locale';
 import { log } from '../../utils/log';
 import { planState, ProStatus } from '../../utils/pro-plan';
@@ -22,7 +23,7 @@ import { planState, ProStatus } from '../../utils/pro-plan';
 export class ProSubscriptionPage {
   private readonly auth = inject(Auth);
   private readonly feedback = inject(Feedback);
-  private readonly location = inject(Location);
+  private readonly router = inject(Router);
   private readonly professionals = inject(Professionals);
   private readonly subscription = inject(ProSubscription);
 
@@ -97,6 +98,7 @@ export class ProSubscriptionPage {
   }
 
   protected goBack() {
-    this.location.back();
+    // Not the previous screen: after the page of Stripe that would be inside it
+    void this.router.navigate([PATHS.proProfile]);
   }
 }

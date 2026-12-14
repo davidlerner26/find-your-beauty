@@ -7,6 +7,7 @@ import { HttpsError, onCall } from 'firebase-functions/v2/https';
 import { onSchedule } from 'firebase-functions/v2/scheduler';
 import { asLang, emailOf, L, Lang, link, money, resendKey, sendEmail, when } from './email';
 import { serviceName } from './catalog';
+import { firstPublishFromInvite } from './claim';
 import * as logger from 'firebase-functions/logger';
 import { checkEmailCode } from './email-code';
 import { paymentsOn, payments, stripeKey } from './payments-api';
@@ -655,6 +656,44 @@ export const onProfessionalSubmitted = onDocumentUpdated(
           ],
           button: {
             label: 'Revisar o cadastro',
+            url: link('pt', `/admin/profissionais/${event.params.uid}`),
+          },
+        });
+      }),
+    );
+    for (const result of results) {
+      if (result.status === 'rejected') logger.error('Admin e-mail failed', result.reason);
+    }
+  },
+);
+
+// A profile that an admin made (an invite) was claimed by the professional and is public for the first time: tells every admin,
+// once. A sign up that the professional sent herself is announced by `onProfessionalSubmitted` when it waits for the review.
+export const onInvitedProfilePublished = onDocumentWritten(
+  { document: 'professionals/{uid}', secrets: [resendKey] },
+  async (event) => {
+    const after = event.data?.after.data();
+    if (!firstPublishFromInvite(event.data?.before.data(), after) || !after) return;
+
+    // Marked first: a retry or another save must not send it again
+    await event.data?.after.ref.update({ publishedNotified: true });
+
+    const admins = await db.collection('users').where('admin', '==', true).get();
+    const name = String(after['name'] ?? '').trim() || 'Sem nome';
+    const results = await Promise.allSettled(
+      admins.docs.map(async (admin) => {
+        const to = await emailOf(admin.id);
+        if (!to) return;
+        await sendEmail({
+          to,
+          lang: 'pt',
+          subject: `Perfil publicado: ${name}`,
+          heading: 'Um perfil criado por você ficou público',
+          paragraphs: [
+            `${name} entrou pela primeira vez e o perfil dela já está público para os clientes.`,
+          ],
+          button: {
+            label: 'Ver o perfil',
             url: link('pt', `/admin/profissionais/${event.params.uid}`),
           },
         });

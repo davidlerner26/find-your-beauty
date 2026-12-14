@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   claimedPhotoPath,
   cpfOf,
+  firstPublishFromInvite,
   hashToken,
   inviteState,
   newToken,
@@ -156,5 +157,24 @@ describe('profileFromDraft', () => {
     const full = profileFromDraft(draft, 'u1', 'd1', copied, 'ana@example.com');
     expect(full['gallery']).toEqual(['NEW-GALLERY', 'https://example.com/outside.jpg']);
     expect((full['services'] as { photos: string[] }[])[0].photos).toEqual(['NEW-SERVICE']);
+  });
+});
+
+describe('firstPublishFromInvite', () => {
+  const invited = { claimedFromDraft: 'd1', published: true };
+  it('is true when a claimed profile is public for the first time', () => {
+    expect(firstPublishFromInvite(undefined, invited)).toBe(true);
+    expect(firstPublishFromInvite({ ...invited, published: false }, invited)).toBe(true);
+  });
+  it('is false for a sign up that was not an invite, for an edit, and once it was told', () => {
+    expect(firstPublishFromInvite(undefined, { published: true })).toBe(false);
+    expect(firstPublishFromInvite(invited, invited)).toBe(false);
+    expect(firstPublishFromInvite(undefined, { ...invited, published: false })).toBe(false);
+    expect(
+      firstPublishFromInvite(
+        { ...invited, published: false },
+        { ...invited, publishedNotified: true },
+      ),
+    ).toBe(false);
   });
 });

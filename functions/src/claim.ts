@@ -161,6 +161,15 @@ export const profileFromDraft = (
   };
 };
 
+// A profile that came from an invite goes public for the first time (at the claim, when the admin filled it completely, or when the
+// professional saves it later): the admins are told once (`publishedNotified` marks it)
+export const firstPublishFromInvite = (before: Data | undefined, after: Data | undefined) =>
+  !!after &&
+  typeof after['claimedFromDraft'] === 'string' &&
+  after['published'] === true &&
+  before?.['published'] !== true &&
+  after['publishedNotified'] !== true;
+
 // The CPF the admin typed (only a valid one is saved in the draft, with the dots and the dash)
 export const cpfOf = (draft: Data) =>
   typeof draft['cpf'] === 'string' && /^\d{3}\.\d{3}\.\d{3}-\d{2}$/.test(draft['cpf'])

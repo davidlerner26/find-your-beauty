@@ -6591,6 +6591,18 @@
         <source>CPF ou CNPJ</source>
         <target>CPF o CNPJ</target>
       </trans-unit>
+      <trans-unit id="6174812513717591627" datatype="html">
+        <source>Link copiado</source>
+        <target>Enlace copiado</target>
+      </trans-unit>
+      <trans-unit id="6027479278261699110" datatype="html">
+        <source>Copiar link</source>
+        <target>Copiar enlace</target>
+      </trans-unit>
+      <trans-unit id="4920689500339830097" datatype="html">
+        <source>Não foi possível copiar o link</source>
+        <target>No se pudo copiar el enlace</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

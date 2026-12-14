@@ -2,6 +2,7 @@
 // them when they depend on the state of the screen, so they are written here
 export const T = {
   favorite: (on: boolean) => (on ? $localize`Remover dos favoritos` : $localize`Favoritar`),
+  copyLink: (copied: boolean) => (copied ? $localize`Link copiado` : $localize`Copiar link`),
   copyAddress: (copied: boolean) =>
     copied ? $localize`Endereço copiado` : $localize`Copiar endereço`,
   opensAt: (day: string) => $localize`Abertura: ${day}:day:`,

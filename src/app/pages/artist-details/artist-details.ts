@@ -184,6 +184,19 @@ export class ArtistDetails {
     }, 2000);
   }
 
+  // The link of the page was just copied
+  protected readonly linkCopied = signal(false);
+
+  protected async copyLink(id: string) {
+    const copied = await copyText(`${window.location.origin}${PATHS.professional(id)}`);
+    this.linkCopied.set(true);
+    this.feedback.show(
+      copied ? $localize`Link copiado` : $localize`Não foi possível copiar o link`,
+      2000,
+    );
+    setTimeout(() => this.linkCopied.set(false), 2000);
+  }
+
   // Photo being shown in the card of each service (for the dots)
   protected readonly serviceSlide = signal<Record<string, number | undefined>>({});
 

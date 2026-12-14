@@ -1,3 +1,4 @@
+import { VisitorNotice } from '../../components/visitor-notice/visitor-notice';
 import { MatIconModule } from '@angular/material/icon';
 import { Component, computed, input, inject } from '@angular/core';
 import { FocusPipe } from '../../utils/focus.pipe';
@@ -33,7 +34,16 @@ type Row = Conversation & {
 
 @Component({
   selector: 'app-inbox',
-  imports: [Chat, FocusPipe, Spinner, RouterLink, FormsModule, NgTemplateOutlet, MatIconModule],
+  imports: [
+    VisitorNotice,
+    Chat,
+    FocusPipe,
+    Spinner,
+    RouterLink,
+    FormsModule,
+    NgTemplateOutlet,
+    MatIconModule,
+  ],
   templateUrl: './inbox.html',
   styleUrl: './inbox.scss',
 })

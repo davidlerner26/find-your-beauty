@@ -1,3 +1,4 @@
+import { VisitorNotice } from '../../components/visitor-notice/visitor-notice';
 import { AddressPipe } from '../../utils/address';
 import { MatIconModule } from '@angular/material/icon';
 import { Component, computed, signal, inject } from '@angular/core';
@@ -31,6 +32,7 @@ const STATUS_LABEL: Record<BookingStatus, string> = {
 @Component({
   selector: 'app-my-bookings',
   imports: [
+    VisitorNotice,
     AddressPipe,
     FocusPipe,
     CatalogPipe,

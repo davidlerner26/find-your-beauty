@@ -1,3 +1,4 @@
+import { VisitorNotice } from '../../components/visitor-notice/visitor-notice';
 import { AddressPipe } from '../../utils/address';
 import { MatIconModule } from '@angular/material/icon';
 import { Component, inject, resource, signal } from '@angular/core';
@@ -19,7 +20,7 @@ import { PATHS } from '../../utils/paths';
 
 @Component({
   selector: 'app-profile',
-  imports: [AddressPipe, Spinner, RouterLink, MatIconModule, PlaceSuggestions],
+  imports: [VisitorNotice, AddressPipe, Spinner, RouterLink, MatIconModule, PlaceSuggestions],
   templateUrl: './profile.html',
   styleUrl: './profile.scss',
 })

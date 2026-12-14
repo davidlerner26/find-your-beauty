@@ -6603,6 +6603,22 @@
         <source>Não foi possível copiar o link</source>
         <target>No se pudo copiar el enlace</target>
       </trans-unit>
+      <trans-unit id="6008470619567821832" datatype="html">
+        <source>Entre na sua conta para ver suas mensagens.</source>
+        <target>Inicia sesión para ver tus mensajes.</target>
+      </trans-unit>
+      <trans-unit id="6448423162008287249" datatype="html">
+        <source>Entre na sua conta para ver suas notificações.</source>
+        <target>Inicia sesión para ver tus notificaciones.</target>
+      </trans-unit>
+      <trans-unit id="697774806019156695" datatype="html">
+        <source>Entre na sua conta para ver o seu perfil.</source>
+        <target>Inicia sesión para ver tu perfil.</target>
+      </trans-unit>
+      <trans-unit id="7537822456591127503" datatype="html">
+        <source>Digite o nome da cidade</source>
+        <target>Escribe el nombre de la ciudad</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

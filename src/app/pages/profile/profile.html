@@ -1,7 +1,9 @@
 <div class="profile">
-  <div class="title-row">
-    <h1 i18n>Perfil</h1>
-  </div>
+  @if (auth.user() || !auth.ready()) {
+    <div class="title-row">
+      <h1 i18n>Perfil</h1>
+    </div>
+  }
 
   @if (!auth.ready()) {
     <app-spinner />
@@ -208,9 +210,6 @@
 
     <button i18n type="button" class="signout" (click)="signOut()">Sair</button>
   } @else {
-    <section class="card empty">
-      <p i18n>Você não está logado.</p>
-      <a i18n class="signin" routerLink="/entrar">Entrar</a>
-    </section>
+    <app-visitor-notice i18n>Entre na sua conta para ver o seu perfil.</app-visitor-notice>
   }
 </div>

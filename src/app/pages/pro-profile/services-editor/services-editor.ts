@@ -43,7 +43,7 @@ export class ServicesEditor {
   // Where the photos go: a profile an admin makes keeps them in professionalDrafts until it is claimed
   readonly root = input<'professionals' | 'professionalDrafts'>('professionals');
 
-  // Only the basics of a service (category, name, price, duration): no prices by day and time, photos or description
+  // Only the basics of a service (category, name, price, duration): no prices by day and time or photos
   readonly simple = input(false);
 
   // Something worth saving changed (the form saves a draft)

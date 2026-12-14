@@ -48,19 +48,21 @@
       }
     </select>
 
-    <h2 i18n>Bairro</h2>
-    <select
-      i18n-aria-label
-      class="neighborhood"
-      name="neighborhood"
-      aria-label="Bairro"
-      [(ngModel)]="draft.neighborhood"
-    >
-      <option i18n [ngValue]="null">Todos os bairros do Rio de Janeiro</option>
-      @for (name of neighborhoods(); track name) {
-        <option [ngValue]="name">{{ name }}</option>
-      }
-    </select>
+    @if (!draft.area || draft.area === rioKey) {
+      <h2 i18n>Bairro</h2>
+      <select
+        i18n-aria-label
+        class="neighborhood"
+        name="neighborhood"
+        aria-label="Bairro"
+        [(ngModel)]="draft.neighborhood"
+      >
+        <option i18n [ngValue]="null">Todos os bairros do Rio de Janeiro</option>
+        @for (name of neighborhoods(); track name) {
+          <option [ngValue]="name">{{ name }}</option>
+        }
+      </select>
+    }
 
     <h2 i18n>Disponível em</h2>
     <div class="month">

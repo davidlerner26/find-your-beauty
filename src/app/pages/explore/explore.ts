@@ -175,6 +175,7 @@ export class Explore implements OnInit {
   }
 
   private restored = false;
+  private centeredFallback = false;
   private chipShown = false;
   // The professional the map already went to (the effects below run again when the position of the user arrives or
   // changes, and they must not take the map back from the user)
@@ -260,6 +261,15 @@ export class Explore implements OnInit {
     effect(() => {
       const position = this.userLocation.position();
       if (position && !this.restored) this.center.set(position);
+    });
+
+    // Without the client's position the map is not left in Rio: it goes to the first professional that has a place
+    effect(() => {
+      if (this.userLocation.position() || this.restored || this.centeredFallback) return;
+      const first = this.visibleSalons.find((salon) => salon.located);
+      if (!first) return;
+      this.centeredFallback = true;
+      this.center.set({ ...first.position });
     });
 
     // Coming back from a professional's page: selects that card again

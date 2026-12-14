@@ -10,7 +10,7 @@ import {
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
-import { areaKey, areaLabel, ServiceArea } from '../../models/service-areas';
+import { areaKey, areaLabel, DEFAULT_AREA, ServiceArea } from '../../models/service-areas';
 import { Filters, MAX_KM, noFilters, Point, SortKey } from '../../pages/search/search-filter';
 import { CalendarDay as Day, monthDays, startOfDay, startOfMonth } from '../../utils/calendar';
 import { CatalogPipe } from '../../utils/catalog.pipe';
@@ -47,6 +47,8 @@ export class FilterSheet {
 
   protected readonly t = T;
   protected readonly areaKey = areaKey;
+  // The neighborhoods that are listed are the ones of Rio de Janeiro
+  protected readonly rioKey = areaKey(DEFAULT_AREA);
   protected readonly areaLabel = areaLabel;
   protected readonly maxKm = MAX_KM;
   protected readonly stars = [1, 2, 3, 4, 5];
@@ -87,7 +89,10 @@ export class FilterSheet {
   }
 
   protected showResults() {
-    this.applied.emit({ ...this.draft, tags: [...this.draft.tags] });
+    // A neighborhood of Rio means nothing in another city
+    const neighborhood =
+      this.draft.area && this.draft.area !== this.rioKey ? null : this.draft.neighborhood;
+    this.applied.emit({ ...this.draft, neighborhood, tags: [...this.draft.tags] });
   }
 
   protected changeMonth(delta: number) {

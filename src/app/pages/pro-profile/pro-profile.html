@@ -41,11 +41,11 @@
         <h2 i18n>Dados</h2>
         <label i18n>Nome<input name="name" [(ngModel)]="name" /></label>
         <label i18n>
-          CPF
+          CPF ou CNPJ
           <input
             name="cpf"
             inputmode="numeric"
-            maxlength="14"
+            maxlength="18"
             autocomplete="off"
             placeholder="000.000.000-00"
             [value]="cpf"
@@ -53,7 +53,7 @@
           />
         </label>
         @if (cpf && !cpfValid) {
-          <p i18n class="hint error">Digite um CPF válido.</p>
+          <p i18n class="hint error">Digite um CPF ou CNPJ válido.</p>
         }
         <label i18n>
           Celular

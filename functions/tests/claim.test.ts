@@ -91,6 +91,7 @@ describe('photos', () => {
 describe('cpfOf', () => {
   it('only takes a CPF written the way the form saves it', () => {
     expect(cpfOf({ cpf: '529.982.247-25' })).toBe('529.982.247-25');
+    expect(cpfOf({ cpf: '11.222.333/0001-81' })).toBe('11.222.333/0001-81');
     expect(cpfOf({ cpf: '52998224725' })).toBe('');
     expect(cpfOf({})).toBe('');
   });

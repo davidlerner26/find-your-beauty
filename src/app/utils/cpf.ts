@@ -19,3 +19,32 @@ export const isValidCpf = (value: string) => {
   };
   return check(9) === Number(digits[9]) && check(10) === Number(digits[10]);
 };
+
+// Formats as a CPF up to 11 digits and as a CNPJ (12.345.678/0001-95) after that, while typing (at most 14 digits)
+export const formatCpfCnpj = (value: string) => {
+  const digits = value.replace(/\D/g, '').slice(0, 14);
+  if (digits.length <= 11) return formatCpf(digits);
+  const head = [digits.slice(0, 2), digits.slice(2, 5), digits.slice(5, 8)].join('.');
+  const tail = digits.slice(8, 12);
+  return `${head}/${tail}${digits.length > 12 ? `-${digits.slice(12)}` : ''}`;
+};
+
+// 14 digits that pass the two check digits (and aren't all the same digit)
+export const isValidCnpj = (value: string) => {
+  const digits = value.replace(/\D/g, '');
+  if (digits.length !== 14 || /^(\d)\1{13}$/.test(digits)) return false;
+
+  const check = (length: number) => {
+    const weights =
+      length === 12
+        ? [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2]
+        : [6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2];
+    const sum = weights.reduce((total, weight, i) => total + weight * Number(digits[i]), 0);
+    const rest = sum % 11;
+    return rest < 2 ? 0 : 11 - rest;
+  };
+  return check(12) === Number(digits[12]) && check(13) === Number(digits[13]);
+};
+
+// A professional can give a CPF or a CNPJ (a company)
+export const isValidCpfCnpj = (value: string) => isValidCpf(value) || isValidCnpj(value);

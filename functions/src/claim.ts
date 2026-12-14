@@ -170,9 +170,10 @@ export const firstPublishFromInvite = (before: Data | undefined, after: Data | u
   before?.['published'] !== true &&
   after['publishedNotified'] !== true;
 
-// The CPF the admin typed (only a valid one is saved in the draft, with the dots and the dash)
+// The CPF or CNPJ the admin typed (only a valid one is saved in the draft, formatted)
 export const cpfOf = (draft: Data) =>
-  typeof draft['cpf'] === 'string' && /^\d{3}\.\d{3}\.\d{3}-\d{2}$/.test(draft['cpf'])
+  typeof draft['cpf'] === 'string' &&
+  /^(\d{3}\.\d{3}\.\d{3}-\d{2}|\d{2}\.\d{3}\.\d{3}\/\d{4}-\d{2})$/.test(draft['cpf'])
     ? draft['cpf']
     : '';
 

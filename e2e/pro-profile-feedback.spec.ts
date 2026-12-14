@@ -17,7 +17,7 @@ test.describe('what is missing on the profile', () => {
     // The seeded professional has everything but the CPF
     const toasts = page.locator('app-toast');
     await expect(toasts).toHaveCount(1);
-    await expect(toasts.first()).toContainText('Para publicar falta: CPF.');
+    await expect(toasts.first()).toContainText('Para publicar falta: CPF ou CNPJ.');
     // Give it time to show a second one, if there is a bug
     await page.waitForTimeout(1500);
     await expect(toasts).toHaveCount(1);

@@ -1,5 +1,5 @@
 import { AbstractControl, ValidationErrors, ValidatorFn } from '@angular/forms';
-import { isValidCpf } from './cpf';
+import { isValidCpf, isValidCpfCnpj } from './cpf';
 import { isValidEmail, isValidPassword } from './validators';
 
 // Validators for reactive forms. Each one says why a value is wrong with an error key, and leaves an empty
@@ -16,6 +16,8 @@ export const emailValidator = unlessEmpty('email', isValidEmail);
 export const passwordValidator = unlessEmpty('password', isValidPassword);
 
 export const cpfValidator = unlessEmpty('cpf', isValidCpf);
+
+export const cpfCnpjValidator = unlessEmpty('cpf', isValidCpfCnpj);
 
 // Mobile numbers have 11 digits: area code + 9 + 8 digits
 export const mobileValidator = unlessEmpty(

@@ -12,7 +12,7 @@ import {
 import { Spinner } from '../../components/spinner/spinner';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { formatCpf, isValidCpf } from '../../utils/cpf';
+import { formatCpfCnpj, isValidCpfCnpj } from '../../utils/cpf';
 import { PhotoPositioner } from '../../components/photo-positioner/photo-positioner';
 import { DialogFocus } from '../../utils/dialog.directive';
 import { FocusPipe } from '../../utils/focus.pipe';
@@ -408,7 +408,7 @@ export class ProProfile implements DoCheck {
     try {
       this.savedCpf = await this.accounts.getCpf(this.uid());
       // What was typed before the answer came is kept
-      if (!this.cpf) this.cpf = formatCpf(this.savedCpf);
+      if (!this.cpf) this.cpf = formatCpfCnpj(this.savedCpf);
     } catch (error) {
       log.error('Failed to load the CPF', error);
     } finally {
@@ -419,7 +419,7 @@ export class ProProfile implements DoCheck {
   }
 
   protected get cpfValid() {
-    return isValidCpf(this.cpf);
+    return isValidCpfCnpj(this.cpf);
   }
 
   protected onPhoneInput(event: Event) {
@@ -430,13 +430,13 @@ export class ProProfile implements DoCheck {
 
   protected onCpfInput(event: Event) {
     const input = event.target as HTMLInputElement;
-    this.cpf = formatCpf(input.value);
+    this.cpf = formatCpfCnpj(input.value);
     input.value = this.cpf;
   }
 
-  // Only a valid CPF is saved, and only when it changed
+  // Only a valid CPF or CNPJ is saved, and only when it changed
   private async saveCpf() {
-    if (!isValidCpf(this.cpf) || this.cpf === this.savedCpf) return;
+    if (!isValidCpfCnpj(this.cpf) || this.cpf === this.savedCpf) return;
     await this.accounts.saveCpf(this.uid(), this.cpf);
     this.savedCpf = this.cpf;
   }

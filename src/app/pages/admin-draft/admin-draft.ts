@@ -8,7 +8,7 @@ import { Spinner } from '../../components/spinner/spinner';
 import { SERVICE_PLACES } from '../../models/professional';
 import { ProfessionalDraft, ProfessionalDrafts } from '../../services/professional-drafts';
 import { copyText } from '../../utils/clipboard';
-import { formatCpf } from '../../utils/cpf';
+import { formatCpfCnpj } from '../../utils/cpf';
 import {
   DraftForm,
   draftMissing,
@@ -126,7 +126,7 @@ export class AdminDraft {
 
   protected onCpfInput(event: Event) {
     const input = event.target as HTMLInputElement;
-    this.form.cpf = formatCpf(input.value);
+    this.form.cpf = formatCpfCnpj(input.value);
     input.value = this.form.cpf;
   }
 

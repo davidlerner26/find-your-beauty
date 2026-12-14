@@ -20,7 +20,7 @@ import {
   toServiceDraft,
 } from '../pages/pro-profile/service-draft';
 import { ServiceArea } from '../models/service-areas';
-import { formatCpf, isValidCpf } from './cpf';
+import { formatCpfCnpj, isValidCpfCnpj } from './cpf';
 import { isValidEmail } from './validators';
 
 export type DraftPosition = { lat: number; lng: number };
@@ -106,7 +106,7 @@ export const draftProblems = (form: DraftForm) => {
   if (form.name.trim().length < 3) problems.push('name');
   // Optional: with one only that account can claim the profile, without one whoever has the link can
   if (form.email.trim() && !isValidEmail(form.email.trim())) problems.push('email');
-  if (form.cpf.trim() && !isValidCpf(form.cpf)) problems.push('cpf');
+  if (form.cpf.trim() && !isValidCpfCnpj(form.cpf)) problems.push('cpf');
   if (!form.services.every(isServiceComplete)) problems.push('services');
   return problems;
 };
@@ -127,7 +127,7 @@ export const draftFields = (form: DraftForm) => {
     name: form.name.trim(),
     claimEmail: form.email.trim().toLowerCase(),
     // Private: the claim moves it to professionals/{uid}/private/identity. Only a valid one is kept.
-    cpf: isValidCpf(form.cpf) ? form.cpf : '',
+    cpf: isValidCpfCnpj(form.cpf) ? form.cpf : '',
     phone: form.phone.trim(),
     lang: form.lang,
     instagram: instagramUsername(form.instagram),
@@ -164,7 +164,7 @@ export const draftToForm = (data: Record<string, unknown>): DraftForm => {
   return {
     name: text('name'),
     email: text('claimEmail'),
-    cpf: formatCpf(text('cpf')),
+    cpf: formatCpfCnpj(text('cpf')),
     phone: text('phone'),
     lang: asLang(data['lang']),
     instagram: text('instagram'),

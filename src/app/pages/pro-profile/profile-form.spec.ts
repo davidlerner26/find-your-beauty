@@ -159,7 +159,7 @@ describe('missingFields', () => {
       }),
     ).toEqual([
       'nome',
-      'CPF',
+      'CPF ou CNPJ',
       'foto',
       'onde você atende',
       'estado e cidade onde atende',
@@ -169,7 +169,7 @@ describe('missingFields', () => {
 
   it('wants a name of at least 3 letters, a valid CPF and a photo', () => {
     expect(missingFields({ ...ready, name: ' Al ' })).toEqual(['nome']);
-    expect(missingFields({ ...ready, cpf: '111.111.111-11' })).toEqual(['CPF']);
+    expect(missingFields({ ...ready, cpf: '111.111.111-11' })).toEqual(['CPF ou CNPJ']);
     expect(missingFields({ ...ready, image: '  ' })).toEqual(['foto']);
   });
 

@@ -13,9 +13,10 @@ import { Auth } from '../../services/auth';
 import { GoogleMapsLoader } from '../../services/google-maps-loader';
 import { PlaceSuggestions } from '../../components/place-suggestions/place-suggestions';
 import { PlaceSearch } from '../../utils/place-search';
-import { formatCpf } from '../../utils/cpf';
+import { formatCpf, formatCpfCnpj } from '../../utils/cpf';
 import { formatPhone } from '../../utils/phone';
 import {
+  cpfCnpjValidator,
   cpfValidator,
   emailValidator,
   minTrimmedLength,
@@ -57,7 +58,14 @@ export class Signup {
     lastName: ['', [Validators.required, minTrimmedLength(2)]],
     email: ['', [Validators.required, emailValidator]],
     phone: ['', [Validators.required, mobileValidator]],
-    cpf: ['', [Validators.required, cpfValidator]],
+    // A professional can give a CNPJ too
+    cpf: [
+      '',
+      [
+        Validators.required,
+        (control: AbstractControl) => (this.pro() ? cpfCnpjValidator : cpfValidator)(control),
+      ],
+    ],
     password: ['', [Validators.required, passwordValidator]],
   });
   // Clients only: it has to be chosen from the suggestions
@@ -76,6 +84,7 @@ export class Signup {
   }
 
   protected readonly passwordRule = PASSWORD_RULE;
+  protected readonly cpfPlaceholder = $localize`CPF ou CNPJ`;
 
   // The masks write the formatted text back, so an extra digit that they drop also leaves the field
   protected maskPhone() {
@@ -85,7 +94,7 @@ export class Signup {
 
   protected maskCpf() {
     const { cpf } = this.form.controls;
-    cpf.setValue(formatCpf(cpf.value));
+    cpf.setValue(this.pro() ? formatCpfCnpj(cpf.value) : formatCpf(cpf.value));
   }
 
   protected touchAddress() {

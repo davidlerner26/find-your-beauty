@@ -110,7 +110,7 @@ describe('draftToForm', () => {
       addressConfirmed: false,
       services: [],
     });
-    expect(draftMissing(draftToForm({ name: 'Ana' }))).toContain('CPF');
+    expect(draftMissing(draftToForm({ name: 'Ana' }))).toContain('CPF ou CNPJ');
   });
 });
 

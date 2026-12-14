@@ -991,11 +991,11 @@
           <context context-type="linenumber">30,31</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="5580003785049485743" datatype="html">
-        <source> CPF <x id="TAG_INPUT" ctype="x-input" equiv-text="&lt;input
+      <trans-unit id="8842882122509339390" datatype="html">
+        <source> CPF ou CNPJ <x id="TAG_INPUT" ctype="x-input" equiv-text="&lt;input
             name=&quot;cpf&quot;
             inputmode=&quot;numeric&quot;
-            maxlength=&quot;14&quot;
+            maxlength=&quot;18&quot;
             autocomplete=&quot;off&quot;
             placeholder=&quot;000.000.000-00&quot;
             [value]=&quot;form.cpf&quot;
@@ -1009,13 +1009,9 @@
           <context context-type="sourcefile">src/app/pages/pro-profile/pro-profile.html</context>
           <context context-type="linenumber">44,54</context>
         </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/pages/profile/profile.html</context>
-          <context context-type="linenumber">97,107</context>
-        </context-group>
       </trans-unit>
-      <trans-unit id="1073157922967873572" datatype="html">
-        <source>Digite um CPF válido.</source>
+      <trans-unit id="4328422858352410385" datatype="html">
+        <source>Digite um CPF ou CNPJ válido.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/admin-draft/admin-draft.html</context>
           <context context-type="linenumber">47,48</context>
@@ -1025,12 +1021,8 @@
           <context context-type="linenumber">56,57</context>
         </context-group>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/pages/profile/profile.html</context>
-          <context context-type="linenumber">109,110</context>
-        </context-group>
-        <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/signup/signup.html</context>
-          <context context-type="linenumber">119,121</context>
+          <context context-type="linenumber">119,120</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2228283679268173855" datatype="html">
@@ -1619,10 +1611,6 @@
           <context context-type="sourcefile">src/app/pages/profile/profile.html</context>
           <context context-type="linenumber">186</context>
         </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/pages/signup/signup.html</context>
-          <context context-type="linenumber">112</context>
-        </context-group>
       </trans-unit>
       <trans-unit id="3080109816219994129" datatype="html">
         <source>Instagram</source>
@@ -1654,7 +1642,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/signup/signup.html</context>
-          <context context-type="linenumber">129,130</context>
+          <context context-type="linenumber">132,133</context>
         </context-group>
       </trans-unit>
       <trans-unit id="5489968893403305908" datatype="html">
@@ -3150,7 +3138,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/signup/signup.html</context>
-          <context context-type="linenumber">170,171</context>
+          <context context-type="linenumber">173,174</context>
         </context-group>
       </trans-unit>
       <trans-unit id="5048121378055173491" datatype="html">
@@ -3172,7 +3160,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/signup/signup.html</context>
-          <context context-type="linenumber">194</context>
+          <context context-type="linenumber">197</context>
         </context-group>
       </trans-unit>
       <trans-unit id="3845525539698108893" datatype="html">
@@ -3582,7 +3570,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/signup/signup.html</context>
-          <context context-type="linenumber">163</context>
+          <context context-type="linenumber">166</context>
         </context-group>
       </trans-unit>
       <trans-unit id="1201146719078115387" datatype="html">
@@ -3682,7 +3670,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/signup/signup.ts</context>
-          <context context-type="linenumber">143</context>
+          <context context-type="linenumber">152</context>
         </context-group>
       </trans-unit>
       <trans-unit id="7287277182686930372" datatype="html">
@@ -3866,11 +3854,11 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/signup/signup.html</context>
-          <context context-type="linenumber">225,226</context>
+          <context context-type="linenumber">228,229</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/signup/signup.html</context>
-          <context context-type="linenumber">227,229</context>
+          <context context-type="linenumber">230,232</context>
         </context-group>
       </trans-unit>
       <trans-unit id="488426866886794504" datatype="html">
@@ -4569,6 +4557,17 @@
           <context context-type="linenumber">158</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="3431714703707806123" datatype="html">
+        <source>CPF ou CNPJ</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/pro-profile/profile-form.ts</context>
+          <context context-type="linenumber">80</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/signup/signup.ts</context>
+          <context context-type="linenumber">87</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="592450125292624654" datatype="html">
         <source>onde você atende</source>
         <context-group purpose="location">
@@ -4835,7 +4834,7 @@
         <source>Descrição</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/pro-profile/services-editor/services-editor.html</context>
-          <context context-type="linenumber">229,230</context>
+          <context context-type="linenumber">230,231</context>
         </context-group>
       </trans-unit>
       <trans-unit id="7029441028578868691" datatype="html">
@@ -5094,14 +5093,14 @@
         <source>Não foi possível carregar a assinatura. Tente de novo.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/pro-subscription/pro-subscription.ts</context>
-          <context context-type="linenumber">72</context>
+          <context context-type="linenumber">73</context>
         </context-group>
       </trans-unit>
       <trans-unit id="9110157515192732238" datatype="html">
         <source>Não foi possível abrir a página de pagamento. Tente de novo.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/pro-subscription/pro-subscription.ts</context>
-          <context context-type="linenumber">94</context>
+          <context context-type="linenumber">95</context>
         </context-group>
       </trans-unit>
       <trans-unit id="6380253085042920727" datatype="html">
@@ -5198,6 +5197,32 @@
           <context context-type="linenumber">103,105</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="5580003785049485743" datatype="html">
+        <source> CPF <x id="TAG_INPUT" ctype="x-input" equiv-text="&lt;input
+              name=&quot;cpf&quot;
+              inputmode=&quot;numeric&quot;
+              maxlength=&quot;14&quot;
+              autocomplete=&quot;off&quot;
+              placeholder=&quot;000.000.000-00&quot;
+              [value]=&quot;cpf&quot;
+              (input)=&quot;onCpfInput($event)&quot;
+            /&gt;"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/profile/profile.html</context>
+          <context context-type="linenumber">97,107</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="1073157922967873572" datatype="html">
+        <source>Digite um CPF válido.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/profile/profile.html</context>
+          <context context-type="linenumber">109,110</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/signup/signup.html</context>
+          <context context-type="linenumber">121,122</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="9220417775608893363" datatype="html">
         <source>Busque o endereço e escolha uma das sugestões.</source>
         <context-group purpose="location">
@@ -5206,7 +5231,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/signup/signup.html</context>
-          <context context-type="linenumber">153,154</context>
+          <context context-type="linenumber">156,157</context>
         </context-group>
       </trans-unit>
       <trans-unit id="3527602731975699559" datatype="html">
@@ -5473,7 +5498,7 @@
         <source><x id="START_BLOCK_IF" equiv-text="@if (submitting()) {"/> Aguarde... <x id="CLOSE_BLOCK_IF" equiv-text="}"/><x id="START_BLOCK_ELSE" equiv-text="@else {"/> Cadastrar <x id="CLOSE_BLOCK_ELSE" equiv-text="}"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/signup/signup.html</context>
-          <context context-type="linenumber">185,192</context>
+          <context context-type="linenumber">188,195</context>
         </context-group>
       </trans-unit>
       <trans-unit id="7322523360265413453" datatype="html">
@@ -5504,14 +5529,14 @@
         /&gt;"/><x id="CLOSE_TAG__SVG_SVG" ctype="x-_svg_svg" equiv-text="&lt;/svg&gt;"/> Cadastrar com Google </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/signup/signup.html</context>
-          <context context-type="linenumber">195,215</context>
+          <context context-type="linenumber">198,218</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8120282675391541837" datatype="html">
         <source> Ao criar a conta você concorda com os <x id="START_LINK" ctype="x-a" equiv-text="&lt;a routerLink=&quot;/termos&quot;&gt;"/>Termos de Uso<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/> e a <x id="START_LINK_1" equiv-text="&lt;a routerLink=&quot;/privacidade&quot;&gt;"/>Política de Privacidade<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/signup/signup.html</context>
-          <context context-type="linenumber">220,224</context>
+          <context context-type="linenumber">223,227</context>
         </context-group>
       </trans-unit>
       <trans-unit id="1351072076302892875" datatype="html">

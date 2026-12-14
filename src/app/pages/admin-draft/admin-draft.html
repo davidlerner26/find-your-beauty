@@ -32,11 +32,11 @@
         </p>
 
         <label i18n>
-          CPF
+          CPF ou CNPJ
           <input
             name="cpf"
             inputmode="numeric"
-            maxlength="14"
+            maxlength="18"
             autocomplete="off"
             placeholder="000.000.000-00"
             [value]="form.cpf"
@@ -44,7 +44,7 @@
           />
         </label>
         @if (problems.includes('cpf')) {
-          <p i18n class="error" role="alert">Digite um CPF válido.</p>
+          <p i18n class="error" role="alert">Digite um CPF ou CNPJ válido.</p>
         }
 
         <label i18n>

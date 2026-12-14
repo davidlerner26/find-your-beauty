@@ -6563,6 +6563,34 @@
         <source>trocar</source>
         <target>cambiar</target>
       </trans-unit>
+      <trans-unit id="8842882122509339390" datatype="html">
+        <source> CPF ou CNPJ <x id="TAG_INPUT" ctype="x-input" equiv-text="&lt;input
+            name=&quot;cpf&quot;
+            inputmode=&quot;numeric&quot;
+            maxlength=&quot;18&quot;
+            autocomplete=&quot;off&quot;
+            placeholder=&quot;000.000.000-00&quot;
+            [value]=&quot;form.cpf&quot;
+            (input)=&quot;onCpfInput($event)&quot;
+          /&gt;"/></source>
+        <target>CPF o CNPJ <x id="TAG_INPUT" ctype="x-input" equiv-text="&lt;input
+            name=&quot;cpf&quot;
+            inputmode=&quot;numeric&quot;
+            maxlength=&quot;18&quot;
+            autocomplete=&quot;off&quot;
+            placeholder=&quot;000.000.000-00&quot;
+            [value]=&quot;form.cpf&quot;
+            (input)=&quot;onCpfInput($event)&quot;
+          /&gt;"/></target>
+      </trans-unit>
+      <trans-unit id="4328422858352410385" datatype="html">
+        <source>Digite um CPF ou CNPJ válido.</source>
+        <target>Escribe un CPF o CNPJ válido.</target>
+      </trans-unit>
+      <trans-unit id="3431714703707806123" datatype="html">
+        <source>CPF ou CNPJ</source>
+        <target>CPF o CNPJ</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

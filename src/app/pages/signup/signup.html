@@ -106,17 +106,20 @@
     <label class="field" [class.invalid]="showError(form.controls.cpf)">
       <mat-icon class="filled">badge</mat-icon>
       <input
-        i18n-placeholder
         formControlName="cpf"
-        placeholder="CPF"
+        [placeholder]="pro() ? cpfPlaceholder : 'CPF'"
         inputmode="numeric"
-        maxlength="14"
+        [attr.maxlength]="pro() ? 18 : 14"
         autocomplete="off"
         (input)="maskCpf()"
       />
     </label>
     @if (showError(form.controls.cpf)) {
-      <p i18n class="error">Digite um CPF válido.</p>
+      @if (pro()) {
+        <p i18n class="error">Digite um CPF ou CNPJ válido.</p>
+      } @else {
+        <p i18n class="error">Digite um CPF válido.</p>
+      }
     }
 
     @if (!pro()) {

@@ -1,4 +1,5 @@
 import { ArtistDetails } from '../artist-details/artist-details';
+import { ClientCity } from '../../services/client-city';
 import { areasWith } from '../../models/service-areas';
 import { ChipsRow } from '../../components/chips-row/chips-row';
 import { FilterSheet } from '../../components/filter-sheet/filter-sheet';
@@ -95,6 +96,7 @@ export class Explore implements OnInit {
   protected readonly favorites = inject(Favorites);
   private readonly router = inject(Router);
   private readonly feedback = inject(Feedback);
+  private readonly city = inject(ClientCity);
 
   protected readonly t = T;
   protected readonly dotsOf = dotsWindow;
@@ -161,15 +163,18 @@ export class Explore implements OnInit {
   protected readonly term = signal('');
   protected readonly filterCount = computed(() => countFilters(this.applied()));
   protected readonly allTags = computed(() => [
-    ...new Set(this.professionals.published().flatMap((professional) => professional.tags)),
+    ...new Set(this.city.published().flatMap((professional) => professional.tags)),
   ]);
   protected readonly areas = computed(() => areasWith(this.professionals.published()));
+  protected readonly areaKey = this.city.key;
   protected readonly neighborhoods = computed(() =>
-    neighborhoodsWith(this.professionals.published().map((professional) => professional.address)),
+    neighborhoodsWith(this.city.published().map((professional) => professional.address)),
   );
 
   protected applyFilters(filters: Filters) {
-    this.applied.set(filters);
+    // The city is not a filter: it is the city of the client, and it is remembered
+    if (filters.area) this.city.choose(filters.area);
+    this.applied.set({ ...filters, area: null });
     this.selected.set(-1);
     this.filterOpen.set(false);
   }
@@ -299,7 +304,7 @@ export class Explore implements OnInit {
   protected readonly serviceTags = computed(() => {
     const categories = this.activeFilters();
     const names = new Set<string>();
-    for (const salon of this.professionals.published()) {
+    for (const salon of this.city.published()) {
       for (const service of salon.services) {
         if (categories.includes(service.category)) names.add(service.name);
         // The halves of a combo are services of makeup and of hair too
@@ -326,7 +331,7 @@ export class Explore implements OnInit {
     const user = this.userPosition();
 
     // The chips are for phones (on a wide screen the filters are the ones of the card)
-    const chosen = this.professionals
+    const chosen = this.city
       .published()
       // With every chip selected nothing is filtered out, even professionals with other tags
       .filter(

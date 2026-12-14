@@ -176,7 +176,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/photo-positioner/photo-positioner.html</context>
-          <context context-type="linenumber">48,49</context>
+          <context context-type="linenumber">44,45</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/inbox/inbox.html</context>
@@ -188,7 +188,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/pro-profile/pro-profile.html</context>
-          <context context-type="linenumber">125,126</context>
+          <context context-type="linenumber">149,150</context>
         </context-group>
       </trans-unit>
       <trans-unit id="1744447689214641829" datatype="html">
@@ -414,7 +414,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/filter-sheet/filter-sheet.html</context>
-          <context context-type="linenumber">56,57</context>
+          <context context-type="linenumber">71,72</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/booking/booking.html</context>
@@ -429,7 +429,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/filter-sheet/filter-sheet.html</context>
-          <context context-type="linenumber">63</context>
+          <context context-type="linenumber">78</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/booking/booking.html</context>
@@ -506,8 +506,8 @@
           <context context-type="linenumber">34,36</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="6965714060054082080" datatype="html">
-        <source>Bairro</source>
+      <trans-unit id="1368387173409336978" datatype="html">
+        <source>Cidade</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/filter-sheet/filter-sheet.html</context>
           <context context-type="linenumber">37,38</context>
@@ -516,33 +516,48 @@
           <context context-type="sourcefile">src/app/components/filter-sheet/filter-sheet.html</context>
           <context context-type="linenumber">43</context>
         </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/pro-profile/service-areas-field/service-areas-field.html</context>
+          <context context-type="linenumber">30,31</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6965714060054082080" datatype="html">
+        <source>Bairro</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/filter-sheet/filter-sheet.html</context>
+          <context context-type="linenumber">51,52</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/filter-sheet/filter-sheet.html</context>
+          <context context-type="linenumber">57</context>
+        </context-group>
       </trans-unit>
       <trans-unit id="4001364699388512733" datatype="html">
         <source>Todos os bairros do Rio de Janeiro</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/filter-sheet/filter-sheet.html</context>
-          <context context-type="linenumber">45,46</context>
+          <context context-type="linenumber">59,60</context>
         </context-group>
       </trans-unit>
       <trans-unit id="7627691716853329276" datatype="html">
         <source>Disponível em</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/filter-sheet/filter-sheet.html</context>
-          <context context-type="linenumber">51,52</context>
+          <context context-type="linenumber">66,67</context>
         </context-group>
       </trans-unit>
       <trans-unit id="7389321923537059236" datatype="html">
         <source>Serviço</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/filter-sheet/filter-sheet.html</context>
-          <context context-type="linenumber">83,84</context>
+          <context context-type="linenumber">98,99</context>
         </context-group>
       </trans-unit>
       <trans-unit id="7997233086609357682" datatype="html">
         <source>Atendimento</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/filter-sheet/filter-sheet.html</context>
-          <context context-type="linenumber">97,98</context>
+          <context context-type="linenumber">112,113</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/admin-professional/admin-professional.html</context>
@@ -553,77 +568,77 @@
         <source> A domicílio </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/filter-sheet/filter-sheet.html</context>
-          <context context-type="linenumber">107,108</context>
+          <context context-type="linenumber">122,123</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8711587342518151399" datatype="html">
         <source> No estúdio </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/filter-sheet/filter-sheet.html</context>
-          <context context-type="linenumber">117,118</context>
+          <context context-type="linenumber">132,133</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8010033439324555430" datatype="html">
         <source>Avaliação</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/filter-sheet/filter-sheet.html</context>
-          <context context-type="linenumber">121,122</context>
+          <context context-type="linenumber">136,137</context>
         </context-group>
       </trans-unit>
       <trans-unit id="3389231234165401661" datatype="html">
         <source><x id="START_BLOCK_IF" equiv-text="@if (draft.minRating) {"/> <x id="INTERPOLATION" equiv-text="{{ draft.minRating }}"/> estrelas ou mais <x id="CLOSE_BLOCK_IF" equiv-text="}"/><x id="START_BLOCK_ELSE" equiv-text="@else {"/> Qualquer nota <x id="CLOSE_BLOCK_ELSE" equiv-text="}"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/filter-sheet/filter-sheet.html</context>
-          <context context-type="linenumber">136,142</context>
+          <context context-type="linenumber">151,157</context>
         </context-group>
       </trans-unit>
       <trans-unit id="5544336891669808432" datatype="html">
         <source>Distância</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/filter-sheet/filter-sheet.html</context>
-          <context context-type="linenumber">144,145</context>
+          <context context-type="linenumber">159,160</context>
         </context-group>
       </trans-unit>
       <trans-unit id="7047867908750513008" datatype="html">
         <source><x id="START_BLOCK_IF" equiv-text="@if (!userPosition()) {"/> Permita a localização para filtrar por distância. <x id="CLOSE_BLOCK_IF" equiv-text="}"/><x id="START_BLOCK_ELSE" equiv-text="@else {"/><x id="START_BLOCK_IF_1" equiv-text="@if (draft.maxKm &gt;= maxKm) {"/> Sem limite <x id="CLOSE_BLOCK_IF" equiv-text="}"/><x id="START_BLOCK_ELSE" equiv-text="@else {"/> Até <x id="INTERPOLATION" equiv-text="{{ draft.maxKm }}"/> km <x id="CLOSE_BLOCK_ELSE" equiv-text="}"/><x id="CLOSE_BLOCK_ELSE" equiv-text="}"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/filter-sheet/filter-sheet.html</context>
-          <context context-type="linenumber">155,167</context>
+          <context context-type="linenumber">170,182</context>
         </context-group>
       </trans-unit>
       <trans-unit id="3806605441606824616" datatype="html">
         <source>Mostrar resultados</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/filter-sheet/filter-sheet.html</context>
-          <context context-type="linenumber">167,168</context>
+          <context context-type="linenumber">182,183</context>
         </context-group>
       </trans-unit>
       <trans-unit id="3003942307958583176" datatype="html">
         <source>Menor preço</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/filter-sheet/filter-sheet.ts</context>
-          <context context-type="linenumber">49</context>
+          <context context-type="linenumber">58</context>
         </context-group>
       </trans-unit>
       <trans-unit id="6322321840987457740" datatype="html">
         <source>Melhor avaliação</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/filter-sheet/filter-sheet.ts</context>
-          <context context-type="linenumber">50</context>
+          <context context-type="linenumber">59</context>
         </context-group>
       </trans-unit>
       <trans-unit id="3086873208636534118" datatype="html">
         <source>Mais próximo</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/filter-sheet/filter-sheet.ts</context>
-          <context context-type="linenumber">51</context>
+          <context context-type="linenumber">60</context>
         </context-group>
       </trans-unit>
       <trans-unit id="846180615754773275" datatype="html">
         <source>Maior preço</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/filter-sheet/filter-sheet.ts</context>
-          <context context-type="linenumber">52</context>
+          <context context-type="linenumber">61</context>
         </context-group>
       </trans-unit>
       <trans-unit id="4759782637341942403" datatype="html">
@@ -682,10 +697,6 @@
           <context context-type="sourcefile">src/app/components/photo-positioner/photo-positioner.html</context>
           <context context-type="linenumber">23,24</context>
         </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/photo-positioner/photo-positioner.html</context>
-          <context context-type="linenumber">40,43</context>
-        </context-group>
       </trans-unit>
       <trans-unit id="6950047564632147819" datatype="html">
         <source>Centralizar foto</source>
@@ -705,14 +716,14 @@
         <source>Card</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/photo-positioner/photo-positioner.html</context>
-          <context context-type="linenumber">54,55</context>
+          <context context-type="linenumber">50,51</context>
         </context-group>
       </trans-unit>
       <trans-unit id="5292234097995725849" datatype="html">
         <source>Topo da página</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/photo-positioner/photo-positioner.html</context>
-          <context context-type="linenumber">60,61</context>
+          <context context-type="linenumber">56,57</context>
         </context-group>
       </trans-unit>
       <trans-unit id="1333450866373555458" datatype="html">
@@ -728,6 +739,10 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/toast/toast.ts</context>
           <context context-type="linenumber">17</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/pro-profile/pro-profile.html</context>
+          <context context-type="linenumber">142</context>
         </context-group>
       </trans-unit>
       <trans-unit id="1505510577611163956" datatype="html">
@@ -819,14 +834,14 @@
         <source>No meu endereço</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/models/professional.ts</context>
-          <context context-type="linenumber">168</context>
+          <context context-type="linenumber">169</context>
         </context-group>
       </trans-unit>
       <trans-unit id="3340923143333302378" datatype="html">
         <source>A domicílio</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/models/professional.ts</context>
-          <context context-type="linenumber">169</context>
+          <context context-type="linenumber">170</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/booking/booking.html</context>
@@ -841,11 +856,11 @@
         <source>Atendimento a domicílio</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/models/professional.ts</context>
-          <context context-type="linenumber">262</context>
+          <context context-type="linenumber">265</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/models/professional.ts</context>
-          <context context-type="linenumber">268</context>
+          <context context-type="linenumber">271</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/booking/booking.html</context>
@@ -857,7 +872,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/pro-profile/pro-profile.html</context>
-          <context context-type="linenumber">157</context>
+          <context context-type="linenumber">181</context>
         </context-group>
       </trans-unit>
       <trans-unit id="1864455516161873335" datatype="html">
@@ -889,7 +904,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/pro-profile/profile-form.ts</context>
-          <context context-type="linenumber">81</context>
+          <context context-type="linenumber">84</context>
         </context-group>
       </trans-unit>
       <trans-unit id="3510033440570126083" datatype="html">
@@ -1131,7 +1146,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/pro-profile/pro-profile.html</context>
-          <context context-type="linenumber">283,284</context>
+          <context context-type="linenumber">310,311</context>
         </context-group>
       </trans-unit>
       <trans-unit id="7330977645622999456" datatype="html">
@@ -1157,7 +1172,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/pro-profile/pro-profile.html</context>
-          <context context-type="linenumber">323</context>
+          <context context-type="linenumber">350</context>
         </context-group>
       </trans-unit>
       <trans-unit id="3055732570631544336" datatype="html">
@@ -1168,7 +1183,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/pro-profile/pro-profile.html</context>
-          <context context-type="linenumber">330,331</context>
+          <context context-type="linenumber">357,358</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/pro-profile/services-editor/services-editor.html</context>
@@ -1190,7 +1205,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/pro-profile/pro-profile.html</context>
-          <context context-type="linenumber">371,372</context>
+          <context context-type="linenumber">398,399</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2131600027547680972" datatype="html">
@@ -1211,56 +1226,56 @@
         <source> Preencha todos os campos obrigatórios dos serviços ou remova os que estiverem vazios. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/admin-draft/admin-draft.html</context>
-          <context context-type="linenumber">206,207</context>
+          <context context-type="linenumber">209,210</context>
         </context-group>
       </trans-unit>
       <trans-unit id="588120541985109768" datatype="html">
         <source> Falta para o perfil aparecer aos clientes assim que ela assumir: <x id="INTERPOLATION" equiv-text="{{ missingText }}"/>. Ela também pode completar depois. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/admin-draft/admin-draft.html</context>
-          <context context-type="linenumber">212,214</context>
+          <context context-type="linenumber">215,217</context>
         </context-group>
       </trans-unit>
       <trans-unit id="1479122141764920947" datatype="html">
         <source>O perfil está completo: aparece aos clientes assim que ela assumir.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/admin-draft/admin-draft.html</context>
-          <context context-type="linenumber">216,217</context>
+          <context context-type="linenumber">219,220</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8256446474662906376" datatype="html">
         <source>Há um link gerado e ainda válido.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/admin-draft/admin-draft.html</context>
-          <context context-type="linenumber">222,223</context>
+          <context context-type="linenumber">225,226</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2638610758351397492" datatype="html">
         <source>O link expirou. Gere outro.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/admin-draft/admin-draft.html</context>
-          <context context-type="linenumber">225,226</context>
+          <context context-type="linenumber">228,229</context>
         </context-group>
       </trans-unit>
       <trans-unit id="3278342918188537212" datatype="html">
         <source>Link copiado. Cole na conversa para enviar.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/admin-draft/admin-draft.html</context>
-          <context context-type="linenumber">236,237</context>
+          <context context-type="linenumber">239,240</context>
         </context-group>
       </trans-unit>
       <trans-unit id="3607919587165019156" datatype="html">
         <source>Copie o link e envie.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/admin-draft/admin-draft.html</context>
-          <context context-type="linenumber">238,239</context>
+          <context context-type="linenumber">241,242</context>
         </context-group>
       </trans-unit>
       <trans-unit id="4820691823779820481" datatype="html">
         <source>Link do convite</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/admin-draft/admin-draft.html</context>
-          <context context-type="linenumber">242,243</context>
+          <context context-type="linenumber">245,246</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/admin-drafts/admin-drafts.html</context>
@@ -1271,7 +1286,7 @@
         <source> Este link aparece só agora. Se precisar de outro, gere um novo: o anterior deixa de funcionar. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/admin-draft/admin-draft.html</context>
-          <context context-type="linenumber">248,249</context>
+          <context context-type="linenumber">251,252</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/admin-drafts/admin-drafts.html</context>
@@ -1282,7 +1297,7 @@
         <source><x id="START_BLOCK_IF" equiv-text="@if (saving()) {"/> Salvando... <x id="CLOSE_BLOCK_IF" equiv-text="}"/><x id="START_BLOCK_ELSE" equiv-text="@else {"/> Salvar <x id="CLOSE_BLOCK_ELSE" equiv-text="}"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/admin-draft/admin-draft.html</context>
-          <context context-type="linenumber">256,262</context>
+          <context context-type="linenumber">259,265</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/profile/profile.html</context>
@@ -1293,28 +1308,28 @@
         <source><x id="START_BLOCK_IF" equiv-text="@if (isNew) {"/> Salvar e gerar link <x id="CLOSE_BLOCK_IF" equiv-text="}"/><x id="START_BLOCK_ELSE" equiv-text="@else {"/> Salvar e gerar novo link <x id="CLOSE_BLOCK_ELSE" equiv-text="}"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/admin-draft/admin-draft.html</context>
-          <context context-type="linenumber">269,275</context>
+          <context context-type="linenumber">272,278</context>
         </context-group>
       </trans-unit>
       <trans-unit id="5583747069342865717" datatype="html">
         <source>Cancelar link</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/admin-draft/admin-draft.html</context>
-          <context context-type="linenumber">277,278</context>
+          <context context-type="linenumber">280,281</context>
         </context-group>
       </trans-unit>
       <trans-unit id="1223576102128275419" datatype="html">
         <source>Apagar perfil</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/admin-draft/admin-draft.html</context>
-          <context context-type="linenumber">279,280</context>
+          <context context-type="linenumber">282,283</context>
         </context-group>
       </trans-unit>
       <trans-unit id="7474584737523289183" datatype="html">
         <source>Não foi possível carregar o perfil.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/admin-draft/admin-draft.ts</context>
-          <context context-type="linenumber">87</context>
+          <context context-type="linenumber">90</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/admin-professional/admin-professional.html</context>
@@ -1325,33 +1340,33 @@
         <source>Não foi possível enviar a foto. Use uma imagem e tente novamente.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/admin-draft/admin-draft.ts</context>
-          <context context-type="linenumber">136</context>
+          <context context-type="linenumber">145</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/pro-profile/pro-profile.ts</context>
-          <context context-type="linenumber">376</context>
+          <context context-type="linenumber">397</context>
         </context-group>
       </trans-unit>
       <trans-unit id="6330898140570845872" datatype="html">
         <source>A galeria tem um limite de fotos. Remova alguma para adicionar outras.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/admin-draft/admin-draft.ts</context>
-          <context context-type="linenumber">170</context>
+          <context context-type="linenumber">179</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/pro-profile/pro-profile.ts</context>
-          <context context-type="linenumber">309</context>
+          <context context-type="linenumber">330</context>
         </context-group>
       </trans-unit>
       <trans-unit id="6122773539640954774" datatype="html">
         <source>Não foi possível salvar. Tente novamente.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/admin-draft/admin-draft.ts</context>
-          <context context-type="linenumber">217</context>
+          <context context-type="linenumber">226</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/pro-profile/pro-profile.ts</context>
-          <context context-type="linenumber">558</context>
+          <context context-type="linenumber">580</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/profile/profile.ts</context>
@@ -1362,28 +1377,28 @@
         <source>Cancelar o link? O link enviado deixa de funcionar.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/admin-draft/admin-draft.ts</context>
-          <context context-type="linenumber">228</context>
+          <context context-type="linenumber">237</context>
         </context-group>
       </trans-unit>
       <trans-unit id="5997030254014101464" datatype="html">
         <source>Não foi possível cancelar o link.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/admin-draft/admin-draft.ts</context>
-          <context context-type="linenumber">236</context>
+          <context context-type="linenumber">245</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2460349946594309459" datatype="html">
         <source>Apagar o perfil de <x id="name" equiv-text="this.form.name"/>? Isso não pode ser desfeito.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/admin-draft/admin-draft.ts</context>
-          <context context-type="linenumber">242</context>
+          <context context-type="linenumber">251</context>
         </context-group>
       </trans-unit>
       <trans-unit id="287719696798849420" datatype="html">
         <source>Não foi possível apagar o perfil.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/admin-draft/admin-draft.ts</context>
-          <context context-type="linenumber">255</context>
+          <context context-type="linenumber">264</context>
         </context-group>
       </trans-unit>
       <trans-unit id="9209061653617582002" datatype="html">
@@ -1676,7 +1691,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/pro-profile/pro-profile.html</context>
-          <context context-type="linenumber">162</context>
+          <context context-type="linenumber">186</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/pro-profile/services-editor/services-editor.html</context>
@@ -2795,7 +2810,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/pro-profile/pro-profile.html</context>
-          <context context-type="linenumber">164,165</context>
+          <context context-type="linenumber">188,189</context>
         </context-group>
       </trans-unit>
       <trans-unit id="4286459967004275147" datatype="html">
@@ -2922,7 +2937,7 @@
         <source>Não foi possível obter a sua localização. Permita o acesso no navegador.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/explore/explore.ts</context>
-          <context context-type="linenumber">600</context>
+          <context context-type="linenumber">617</context>
         </context-group>
       </trans-unit>
       <trans-unit id="7895406230410226456" datatype="html">
@@ -3021,7 +3036,7 @@
         <source>visitante</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/home/home.ts</context>
-          <context context-type="linenumber">95</context>
+          <context context-type="linenumber">97</context>
         </context-group>
       </trans-unit>
       <trans-unit id="3477276292482988120" datatype="html">
@@ -3438,7 +3453,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/pro-profile/pro-profile.html</context>
-          <context context-type="linenumber">142,143</context>
+          <context context-type="linenumber">166,167</context>
         </context-group>
       </trans-unit>
       <trans-unit id="7845457578131657987" datatype="html">
@@ -3736,7 +3751,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/pro-profile/pro-profile.html</context>
-          <context context-type="linenumber">160,161</context>
+          <context context-type="linenumber">184,185</context>
         </context-group>
       </trans-unit>
       <trans-unit id="5934312566053596056" datatype="html">
@@ -4238,81 +4253,95 @@
           <context context-type="linenumber">88,89</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="5150251418005070450" datatype="html">
+        <source>Ver como a foto aparece no app</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/pro-profile/pro-profile.html</context>
+          <context context-type="linenumber">123</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2222403144744882778" datatype="html">
+        <source>Como a foto aparece</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/pro-profile/pro-profile.html</context>
+          <context context-type="linenumber">146,147</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="1293704125289477393" datatype="html">
         <source>Gostei muito do seu perfil!</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/pro-profile/pro-profile.html</context>
-          <context context-type="linenumber">136,137</context>
+          <context context-type="linenumber">160,161</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8307013293442796509" datatype="html">
         <source>Favoritos</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/pro-profile/pro-profile.html</context>
-          <context context-type="linenumber">174,175</context>
+          <context context-type="linenumber">198,199</context>
         </context-group>
       </trans-unit>
       <trans-unit id="3268561445062977546" datatype="html">
         <source> Conectado como @<x id="INTERPOLATION" equiv-text="{{ profile()?.instagram }}"/>. <x id="INTERPOLATION_1" equiv-text="{{ profile()?.instagramPhotos?.length ?? 0 }}"/> fotos aparecem no seu perfil. Elas são atualizadas todas as noites. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/pro-profile/pro-profile.html</context>
-          <context context-type="linenumber">195,198</context>
+          <context context-type="linenumber">222,225</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8616973428367164428" datatype="html">
         <source>Abrir no Instagram</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/pro-profile/pro-profile.html</context>
-          <context context-type="linenumber">205,206</context>
+          <context context-type="linenumber">232,233</context>
         </context-group>
       </trans-unit>
       <trans-unit id="3406851173589560276" datatype="html">
         <source><x id="START_BLOCK_IF" equiv-text="@if (instagramBusy()) {"/> Aguarde... <x id="CLOSE_BLOCK_IF" equiv-text="}"/><x id="START_BLOCK_ELSE" equiv-text="@else {"/> Atualizar fotos <x id="CLOSE_BLOCK_ELSE" equiv-text="}"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/pro-profile/pro-profile.html</context>
-          <context context-type="linenumber">223,228</context>
+          <context context-type="linenumber">250,255</context>
         </context-group>
       </trans-unit>
       <trans-unit id="3174907561922167227" datatype="html">
         <source> Desconectar </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/pro-profile/pro-profile.html</context>
-          <context context-type="linenumber">236</context>
+          <context context-type="linenumber">263</context>
         </context-group>
       </trans-unit>
       <trans-unit id="7199264225311660046" datatype="html">
         <source> Conecte a sua conta para mostrar as 12 fotos mais recentes do seu Instagram no perfil. A conta precisa ser profissional (Criador ou Empresa): conta pessoal não funciona. Para mudar, no Instagram vá em Configurações &gt; Tipo de conta e ferramentas &gt; Mudar para conta profissional. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/pro-profile/pro-profile.html</context>
-          <context context-type="linenumber">241,243</context>
+          <context context-type="linenumber">268,270</context>
         </context-group>
       </trans-unit>
       <trans-unit id="6141840675802838325" datatype="html">
         <source>Conectando o seu Instagram...</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/pro-profile/pro-profile.html</context>
-          <context context-type="linenumber">249,250</context>
+          <context context-type="linenumber">276,277</context>
         </context-group>
       </trans-unit>
       <trans-unit id="1920476557158552932" datatype="html">
         <source>Conectar Instagram</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/pro-profile/pro-profile.html</context>
-          <context context-type="linenumber">270,271</context>
+          <context context-type="linenumber">297,298</context>
         </context-group>
       </trans-unit>
       <trans-unit id="1092196382465170488" datatype="html">
         <source>A conexão com o Instagram ainda não foi configurada.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/pro-profile/pro-profile.html</context>
-          <context context-type="linenumber">274,275</context>
+          <context context-type="linenumber">301,302</context>
         </context-group>
       </trans-unit>
       <trans-unit id="4032257389966109939" datatype="html">
         <source> As fotos aparecem nos cards e no topo da sua página. Arraste para ordenar. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/pro-profile/pro-profile.html</context>
-          <context context-type="linenumber">287</context>
+          <context context-type="linenumber">314</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2750540041639410138" datatype="html">
@@ -4327,57 +4356,57 @@
               /&gt;"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/pro-profile/pro-profile.html</context>
-          <context context-type="linenumber">293,309</context>
+          <context context-type="linenumber">320,336</context>
         </context-group>
       </trans-unit>
       <trans-unit id="1813809101356289927" datatype="html">
         <source>Capa</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/pro-profile/pro-profile.html</context>
-          <context context-type="linenumber">325,326</context>
+          <context context-type="linenumber">352,353</context>
         </context-group>
       </trans-unit>
       <trans-unit id="4424806357360455187" datatype="html">
         <source>Mover para antes</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/pro-profile/pro-profile.html</context>
-          <context context-type="linenumber">341,342</context>
+          <context context-type="linenumber">368,369</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/pro-profile/pro-profile.html</context>
-          <context context-type="linenumber">342,343</context>
+          <context context-type="linenumber">369,370</context>
         </context-group>
       </trans-unit>
       <trans-unit id="5248746333660247433" datatype="html">
         <source>Mover para depois</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/pro-profile/pro-profile.html</context>
-          <context context-type="linenumber">353,354</context>
+          <context context-type="linenumber">380,381</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/pro-profile/pro-profile.html</context>
-          <context context-type="linenumber">354,355</context>
+          <context context-type="linenumber">381,382</context>
         </context-group>
       </trans-unit>
       <trans-unit id="6536427318885609947" datatype="html">
         <source> Mostre o seu trabalho: as fotos aparecem na galeria do seu perfil. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/pro-profile/pro-profile.html</context>
-          <context context-type="linenumber">363</context>
+          <context context-type="linenumber">390</context>
         </context-group>
       </trans-unit>
       <trans-unit id="90675819843149635" datatype="html">
         <source>Onde você atende? Pode escolher os dois.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/pro-profile/pro-profile.html</context>
-          <context context-type="linenumber">372,373</context>
+          <context context-type="linenumber">399,400</context>
         </context-group>
       </trans-unit>
       <trans-unit id="6904413027561682360" datatype="html">
         <source>Onde você atende</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/pro-profile/pro-profile.html</context>
-          <context context-type="linenumber">373,374</context>
+          <context context-type="linenumber">400,401</context>
         </context-group>
       </trans-unit>
       <trans-unit id="6396813498052575544" datatype="html">
@@ -4389,28 +4418,28 @@
             /&gt;"/> Mostrar meu perfil para os clientes </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/pro-profile/pro-profile.html</context>
-          <context context-type="linenumber">412,418</context>
+          <context context-type="linenumber">446,452</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8135257608545154681" datatype="html">
         <source>Seu perfil está completo, mas oculto para os clientes.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/pro-profile/pro-profile.html</context>
-          <context context-type="linenumber">421,422</context>
+          <context context-type="linenumber">455,456</context>
         </context-group>
       </trans-unit>
       <trans-unit id="1530539700735837000" datatype="html">
         <source><x id="START_BLOCK_IF" equiv-text="@if (saving() &amp;&amp; signup()) {"/> Enviando... <x id="CLOSE_BLOCK_IF" equiv-text="}"/><x id="START_BLOCK_ELSE_IF" equiv-text="@else if (saving()) {"/> Salvando... <x id="CLOSE_BLOCK_ELSE_IF" equiv-text="}"/><x id="START_BLOCK_ELSE_IF_1" equiv-text="@else if (signup()) {"/> Enviar cadastro <x id="CLOSE_BLOCK_ELSE_IF" equiv-text="}"/><x id="START_BLOCK_ELSE" equiv-text="@else {"/> Salvar perfil <x id="CLOSE_BLOCK_ELSE" equiv-text="}"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/pro-profile/pro-profile.html</context>
-          <context context-type="linenumber">427,437</context>
+          <context context-type="linenumber">461,471</context>
         </context-group>
       </trans-unit>
       <trans-unit id="4711539933884989412" datatype="html">
         <source>Sair</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/pro-profile/pro-profile.html</context>
-          <context context-type="linenumber">437,438</context>
+          <context context-type="linenumber">471,472</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/profile/profile.html</context>
@@ -4421,119 +4450,119 @@
         <source>Seu nome</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/pro-profile/pro-profile.ts</context>
-          <context context-type="linenumber">106</context>
+          <context context-type="linenumber">116</context>
         </context-group>
       </trans-unit>
       <trans-unit id="4495922671712018205" datatype="html">
         <source>Alterações salvas</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/pro-profile/pro-profile.ts</context>
-          <context context-type="linenumber">494</context>
+          <context context-type="linenumber">516</context>
         </context-group>
       </trans-unit>
       <trans-unit id="3196289827039678406" datatype="html">
         <source>O horário de fechamento precisa ser depois do de abertura.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/pro-profile/pro-profile.ts</context>
-          <context context-type="linenumber">503</context>
+          <context context-type="linenumber">525</context>
         </context-group>
       </trans-unit>
       <trans-unit id="5883100616914724429" datatype="html">
         <source>Preencha todos os campos obrigatórios dos serviços ou remova os que estiverem vazios.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/pro-profile/pro-profile.ts</context>
-          <context context-type="linenumber">516</context>
+          <context context-type="linenumber">538</context>
         </context-group>
       </trans-unit>
       <trans-unit id="7885556857110789877" datatype="html">
         <source>Perfil salvo e publicado! Os clientes já podem encontrar você.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/pro-profile/pro-profile.ts</context>
-          <context context-type="linenumber">551</context>
+          <context context-type="linenumber">573</context>
         </context-group>
       </trans-unit>
       <trans-unit id="1108548409948214572" datatype="html">
         <source>Perfil salvo, mas oculto. Marque &quot;Mostrar meu perfil para os clientes&quot; para publicar.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/pro-profile/pro-profile.ts</context>
-          <context context-type="linenumber">553</context>
+          <context context-type="linenumber">575</context>
         </context-group>
       </trans-unit>
       <trans-unit id="6354780736820198284" datatype="html">
         <source>Perfil salvo, mas ainda não publicado. Falta: <x id="missing" equiv-text="this.missing.join(&apos;, &apos;)"/>.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/pro-profile/pro-profile.ts</context>
-          <context context-type="linenumber">554</context>
+          <context context-type="linenumber">576</context>
         </context-group>
       </trans-unit>
       <trans-unit id="3751782890587894351" datatype="html">
         <source>O acesso não foi autorizado.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/pro-profile/pro-profile.ts</context>
-          <context context-type="linenumber">576</context>
+          <context context-type="linenumber">598</context>
         </context-group>
       </trans-unit>
       <trans-unit id="1126826790392326925" datatype="html">
         <source>Instagram conectado: @<x id="username" equiv-text="username"/>.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/pro-profile/pro-profile.ts</context>
-          <context context-type="linenumber">581</context>
+          <context context-type="linenumber">603</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8401779175959108585" datatype="html">
         <source>A conexão expirou. Tente conectar de novo.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/pro-profile/pro-profile.ts</context>
-          <context context-type="linenumber">587</context>
+          <context context-type="linenumber">609</context>
         </context-group>
       </trans-unit>
       <trans-unit id="4944842021906479210" datatype="html">
         <source>Tente novamente em instantes.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/pro-profile/pro-profile.ts</context>
-          <context context-type="linenumber">589</context>
+          <context context-type="linenumber">611</context>
         </context-group>
       </trans-unit>
       <trans-unit id="874164559473987643" datatype="html">
         <source>Fotos do Instagram atualizadas (<x id="photos" equiv-text="photos"/>).</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/pro-profile/pro-profile.ts</context>
-          <context context-type="linenumber">608</context>
+          <context context-type="linenumber">630</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8631977451140373700" datatype="html">
         <source>Não foi possível atualizar as fotos do Instagram. Tente novamente.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/pro-profile/pro-profile.ts</context>
-          <context context-type="linenumber">611</context>
+          <context context-type="linenumber">633</context>
         </context-group>
       </trans-unit>
       <trans-unit id="4314473457784935681" datatype="html">
         <source>Desconectar o Instagram? As fotos importadas deixam de aparecer no seu perfil.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/pro-profile/pro-profile.ts</context>
-          <context context-type="linenumber">620</context>
+          <context context-type="linenumber">642</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8674635572779802359" datatype="html">
         <source>Instagram desconectado.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/pro-profile/pro-profile.ts</context>
-          <context context-type="linenumber">629</context>
+          <context context-type="linenumber">651</context>
         </context-group>
       </trans-unit>
       <trans-unit id="4549358426228706083" datatype="html">
         <source>Não foi possível desconectar. Tente novamente.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/pro-profile/pro-profile.ts</context>
-          <context context-type="linenumber">632</context>
+          <context context-type="linenumber">654</context>
         </context-group>
       </trans-unit>
       <trans-unit id="7153108233437462001" datatype="html">
         <source>Você saiu da conta</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/pro-profile/pro-profile.ts</context>
-          <context context-type="linenumber">645</context>
+          <context context-type="linenumber">667</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/profile/profile.ts</context>
@@ -4544,21 +4573,85 @@
         <source>onde você atende</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/pro-profile/profile-form.ts</context>
-          <context context-type="linenumber">79</context>
+          <context context-type="linenumber">82</context>
         </context-group>
       </trans-unit>
       <trans-unit id="4546472114692802417" datatype="html">
         <source>escolher o endereço na lista de sugestões</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/pro-profile/profile-form.ts</context>
-          <context context-type="linenumber">83</context>
+          <context context-type="linenumber">86</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="1511720134365867572" datatype="html">
+        <source>estado e cidade onde atende</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/pro-profile/profile-form.ts</context>
+          <context context-type="linenumber">88</context>
         </context-group>
       </trans-unit>
       <trans-unit id="5790795992600728013" datatype="html">
         <source>pelo menos 1 serviço completo</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/pro-profile/profile-form.ts</context>
-          <context context-type="linenumber">86</context>
+          <context context-type="linenumber">90</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="775145203718514753" datatype="html">
+        <source>Em quais estados e cidades você atende? Escolha pelo menos uma.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/pro-profile/service-areas-field/service-areas-field.html</context>
+          <context context-type="linenumber">1,3</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="7919570224954298689" datatype="html">
+        <source>Cidades onde você atende</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/pro-profile/service-areas-field/service-areas-field.html</context>
+          <context context-type="linenumber">4,5</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="3725139863134215160" datatype="html">
+        <source>Escolha pelo menos um estado e uma cidade.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/pro-profile/service-areas-field/service-areas-field.html</context>
+          <context context-type="linenumber">15,18</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4963172891871550734" datatype="html">
+        <source>Estado</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/pro-profile/service-areas-field/service-areas-field.html</context>
+          <context context-type="linenumber">19,20</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6410499185783836311" datatype="html">
+        <source>Escolha o estado</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/pro-profile/service-areas-field/service-areas-field.html</context>
+          <context context-type="linenumber">21,22</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="7537822456591127503" datatype="html">
+        <source>Digite o nome da cidade</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/pro-profile/service-areas-field/service-areas-field.html</context>
+          <context context-type="linenumber">35,36</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="8456700009398645015" datatype="html">
+        <source>Sugestões de cidade</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/pro-profile/service-areas-field/service-areas-field.html</context>
+          <context context-type="linenumber">55,56</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4669629101907763484" datatype="html">
+        <source> Escolha a cidade na lista para adicioná-la. Você pode adicionar quantas quiser.
+</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/pro-profile/service-areas-field/service-areas-field.html</context>
+          <context context-type="linenumber">75,77</context>
         </context-group>
       </trans-unit>
       <trans-unit id="1892562044221299711" datatype="html">
@@ -5257,74 +5350,88 @@
           <context context-type="linenumber">47</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="1756138613803698609" datatype="html">
+        <source>Profissionais em <x id="INTERPOLATION" equiv-text="{{ cityLabel() }}"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/search/search.html</context>
+          <context context-type="linenumber">24,25</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2006836139109824536" datatype="html">
+        <source>trocar</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/search/search.html</context>
+          <context context-type="linenumber">25,26</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="1340119584951495206" datatype="html">
         <source>Busque profissional ou serviço..</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/search/search.html</context>
-          <context context-type="linenumber">27,28</context>
+          <context context-type="linenumber">34,35</context>
         </context-group>
       </trans-unit>
       <trans-unit id="7793893377849274835" datatype="html">
         <source>Limpar</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/search/search.html</context>
-          <context context-type="linenumber">38</context>
+          <context context-type="linenumber">45</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8788883226849065859" datatype="html">
         <source> <x id="INTERPOLATION" equiv-text="{{ results().length }}"/> <x id="START_BLOCK_IF" equiv-text="@if (results().length === 1) {"/> resultado <x id="CLOSE_BLOCK_IF" equiv-text="}"/><x id="START_BLOCK_ELSE" equiv-text="@else {"/> resultados <x id="CLOSE_BLOCK_ELSE" equiv-text="}"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/search/search.html</context>
-          <context context-type="linenumber">47,54</context>
+          <context context-type="linenumber">54,61</context>
         </context-group>
       </trans-unit>
       <trans-unit id="3981407707340454586" datatype="html">
         <source> Nenhum profissional encontrado. Tente outra busca ou mude os filtros. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/search/search.html</context>
-          <context context-type="linenumber">59,60</context>
+          <context context-type="linenumber">66,67</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8676308989145110097" datatype="html">
         <source>Recentes</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/search/search.html</context>
-          <context context-type="linenumber">66,67</context>
+          <context context-type="linenumber">73,74</context>
         </context-group>
       </trans-unit>
       <trans-unit id="3895328455381647024" datatype="html">
         <source>Limpar tudo</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/search/search.html</context>
-          <context context-type="linenumber">67,68</context>
+          <context context-type="linenumber">74,75</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8094220148990879199" datatype="html">
         <source>Buscas populares</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/search/search.html</context>
-          <context context-type="linenumber">87,88</context>
+          <context context-type="linenumber">94,95</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2722256100683565789" datatype="html">
         <source>Profissionais</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/search/search.html</context>
-          <context context-type="linenumber">95,96</context>
+          <context context-type="linenumber">102,103</context>
         </context-group>
       </trans-unit>
       <trans-unit id="985445350899537123" datatype="html">
         <source>Ainda não há profissionais.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/search/search.html</context>
-          <context context-type="linenumber">100,101</context>
+          <context context-type="linenumber">107,108</context>
         </context-group>
       </trans-unit>
       <trans-unit id="4155851880658098747" datatype="html">
         <source>A partir de <x id="INTERPOLATION" equiv-text="{{ item.minPrice | price }}"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/search/search.html</context>
-          <context context-type="linenumber">155,157</context>
+          <context context-type="linenumber">162,164</context>
         </context-group>
       </trans-unit>
       <trans-unit id="1746956770907132446" datatype="html">
@@ -5813,6 +5920,10 @@
           <context context-type="sourcefile">src/app/utils/texts.ts</context>
           <context context-type="linenumber">11</context>
         </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/utils/texts.ts</context>
+          <context context-type="linenumber">16</context>
+        </context-group>
       </trans-unit>
       <trans-unit id="8491024268510817192" datatype="html">
         <source>Adicionar <x id="name" equiv-text="name"/></source>
@@ -5853,49 +5964,49 @@
         <source>Remover <x id="text" equiv-text="text"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/utils/texts.ts</context>
-          <context context-type="linenumber">16</context>
+          <context context-type="linenumber">17</context>
         </context-group>
       </trans-unit>
       <trans-unit id="7196575332363987929" datatype="html">
         <source>Foto de <x id="name" equiv-text="name"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/utils/texts.ts</context>
-          <context context-type="linenumber">17</context>
+          <context context-type="linenumber">18</context>
         </context-group>
       </trans-unit>
       <trans-unit id="4866736748072631949" datatype="html">
         <source>Trabalho de <x id="name" equiv-text="name"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/utils/texts.ts</context>
-          <context context-type="linenumber">18</context>
+          <context context-type="linenumber">19</context>
         </context-group>
       </trans-unit>
       <trans-unit id="7262551488087050962" datatype="html">
         <source>Foto do Instagram de <x id="name" equiv-text="name"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/utils/texts.ts</context>
-          <context context-type="linenumber">19</context>
+          <context context-type="linenumber">20</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2552773643790504098" datatype="html">
         <source>Foto do perfil</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/utils/texts.ts</context>
-          <context context-type="linenumber">20</context>
+          <context context-type="linenumber">21</context>
         </context-group>
       </trans-unit>
       <trans-unit id="1946984857027633096" datatype="html">
         <source>Buscar mensagens ou cliente</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/utils/texts.ts</context>
-          <context context-type="linenumber">23</context>
+          <context context-type="linenumber">24</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2092808890933625344" datatype="html">
         <source>Buscar mensagens ou profissional</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/utils/texts.ts</context>
-          <context context-type="linenumber">24</context>
+          <context context-type="linenumber">25</context>
         </context-group>
       </trans-unit>
       <trans-unit id="6569246345319126608" datatype="html">

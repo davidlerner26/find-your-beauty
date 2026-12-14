@@ -1,5 +1,6 @@
 import { computed, inject } from '@angular/core';
 import { patchState, signalStore, withComputed, withMethods, withState } from '@ngrx/signals';
+import { ClientCity } from '../../services/client-city';
 import { Professionals } from '../../services/professionals';
 import { UserLocation } from '../../services/user-location';
 import { areasWith } from '../../models/service-areas';
@@ -46,10 +47,17 @@ type SearchState = {
 export const SearchStore = signalStore(
   withState<SearchState>(() => ({ term: '', applied: noFilters(), recents: readRecents() })),
   withComputed(
-    ({ term, applied }, professionals = inject(Professionals), location = inject(UserLocation)) => {
+    (
+      { term, applied },
+      professionals = inject(Professionals),
+      location = inject(UserLocation),
+      city = inject(ClientCity),
+    ) => {
+      // Only the professionals of the city of the client
+      const local = city.published;
       const userPosition = computed(() => location.position());
       const allTags = computed(() => [
-        ...new Set(professionals.published().flatMap((professional) => professional.tags)),
+        ...new Set(local().flatMap((professional) => professional.tags)),
       ]);
       const activeFilterCount = computed(() => countFilters(applied()));
 
@@ -60,26 +68,22 @@ export const SearchStore = signalStore(
         popular: computed(() => allTags().slice(0, 6)),
         // Only the neighborhoods where there is a professional
         neighborhoods: computed(() =>
-          neighborhoodsWith(professionals.published().map((professional) => professional.address)),
+          neighborhoodsWith(local().map((professional) => professional.address)),
         ),
         // Only the cities where there is a professional
         areas: computed(() => areasWith(professionals.published())),
+        // The city that is shown
+        areaKey: city.key,
         activeFilterCount,
         searching: computed(() => !!term().trim() || activeFilterCount() > 0),
         results: computed(() =>
-          search(
-            professionals.published(),
-            term(),
-            applied(),
-            userPosition(),
-            proSubscriptionEnabled(),
-          ),
+          search(local(), term(), applied(), userPosition(), proSubscriptionEnabled()),
         ),
-        suggestions: computed(() => suggestions(professionals.published(), userPosition())),
+        suggestions: computed(() => suggestions(local(), userPosition())),
       };
     },
   ),
-  withMethods((store) => ({
+  withMethods((store, city = inject(ClientCity)) => ({
     setTerm(term: string) {
       patchState(store, { term });
     },
@@ -110,7 +114,9 @@ export const SearchStore = signalStore(
     },
 
     applyFilters(filters: Filters) {
-      patchState(store, { applied: { ...filters, tags: [...filters.tags] } });
+      // The city is not a filter: it is the city of the client, and it is remembered
+      if (filters.area) city.choose(filters.area);
+      patchState(store, { applied: { ...filters, area: null, tags: [...filters.tags] } });
     },
   })),
 );

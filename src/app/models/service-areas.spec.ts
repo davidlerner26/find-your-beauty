@@ -1,5 +1,7 @@
 import {
   addArea,
+  areaFromGeocode,
+  clientAreaKey,
   areaFromAddress,
   areaKey,
   areasWith,
@@ -98,5 +100,34 @@ describe('areasWith', () => {
     expect(worksIn({}, areaKey(DEFAULT_AREA))).toBe(true);
     expect(worksIn({ areas: [{ state: 'SP', city: 'São Paulo' }] }, 'SP|Sao Paulo')).toBe(true);
     expect(worksIn({ areas: [{ state: 'SP', city: 'São Paulo' }] }, 'RJ|São Paulo')).toBe(false);
+  });
+});
+
+describe('clientAreaKey', () => {
+  const sp = { areas: [{ state: 'SP', city: 'São Paulo' }] };
+  it('takes the first wanted city where someone works', () => {
+    expect(clientAreaKey([{}, sp], [null, 'SP|Sao Paulo'])).toBe('SP|São Paulo');
+  });
+  it('falls back to the city with the most professionals', () => {
+    expect(clientAreaKey([{}, {}, sp], ['MG|Belo Horizonte'])).toBe('RJ|Rio de Janeiro');
+    expect(clientAreaKey([], ['MG|Belo Horizonte'])).toBeNull();
+  });
+});
+
+describe('areaFromGeocode', () => {
+  it('reads the city and the state of a reverse geocoding', () => {
+    const part = (long_name: string, short_name: string, type: string) => ({
+      long_name,
+      short_name,
+      types: [type],
+    });
+    expect(
+      areaFromGeocode([
+        part('Pinheiros', 'Pinheiros', 'sublocality'),
+        part('São Paulo', 'São Paulo', 'administrative_area_level_2'),
+        part('São Paulo', 'SP', 'administrative_area_level_1'),
+      ]),
+    ).toEqual({ state: 'SP', city: 'São Paulo' });
+    expect(areaFromGeocode([part('Lisboa', 'Lisboa', 'administrative_area_level_2')])).toBeNull();
   });
 });

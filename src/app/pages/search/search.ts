@@ -1,5 +1,6 @@
 import { MatIconModule } from '@angular/material/icon';
-import { Component, effect, input, signal, inject } from '@angular/core';
+import { Component, computed, effect, input, signal, inject } from '@angular/core';
+import { areaLabel, areaOfKey } from '../../models/service-areas';
 import { FocusPipe } from '../../utils/focus.pipe';
 import { RouterLink } from '@angular/router';
 import { ReviewsLabelPipe } from '../../utils/reviews-label.pipe';
@@ -55,6 +56,11 @@ export class Search {
   protected readonly popular = this.store.popular;
   protected readonly neighborhoods = this.store.neighborhoods;
   protected readonly areas = this.store.areas;
+  protected readonly areaKey = this.store.areaKey;
+  protected readonly cityLabel = computed(() => {
+    const key = this.areaKey();
+    return key ? areaLabel(areaOfKey(key)) : '';
+  });
   protected readonly activeFilterCount = this.store.activeFilterCount;
   protected readonly searching = this.store.searching;
   protected readonly results = this.store.results;

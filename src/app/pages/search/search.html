@@ -18,6 +18,13 @@
 </header>
 
 <div class="content">
+  @if (cityLabel()) {
+    <button type="button" class="city" (click)="openSheet()">
+      <mat-icon>place</mat-icon>
+      <span i18n>Profissionais em {{ cityLabel() }}</span>
+      <span i18n class="change">trocar</span>
+    </button>
+  }
   <form class="search" (ngSubmit)="submit()">
     <mat-icon>search</mat-icon>
     <input
@@ -173,6 +180,7 @@
     [tags]="allTags()"
     [neighborhoods]="neighborhoods()"
     [areas]="areas()"
+    [area]="areaKey()"
     [userPosition]="userPosition()"
     (applied)="applyFilters($event)"
     (cancelled)="cancelSheet()"

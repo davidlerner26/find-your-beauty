@@ -6555,13 +6555,13 @@
           <context context-type="linenumber">88</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="6372560422932829057" datatype="html">
-        <source>Todas as cidades</source>
-        <target>All cities</target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/filter-sheet/filter-sheet.html</context>
-          <context context-type="linenumber">45,46</context>
-        </context-group>
+      <trans-unit id="1756138613803698609" datatype="html">
+        <source>Profissionais em <x id="INTERPOLATION" equiv-text="{{ cityLabel() }}"/></source>
+        <target>Professionals in <x id="INTERPOLATION" equiv-text="{{ cityLabel() }}"/></target>
+      </trans-unit>
+      <trans-unit id="2006836139109824536" datatype="html">
+        <source>trocar</source>
+        <target>change</target>
       </trans-unit>
     </body>
   </file>

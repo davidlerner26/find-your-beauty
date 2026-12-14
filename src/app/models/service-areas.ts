@@ -95,3 +95,41 @@ export const worksIn = (professional: { areas?: ServiceArea[] }, key: string) =>
   const [state, ...city] = key.split('|');
   return areasOf(professional).some((area) => sameArea(area, { state, city: city.join('|') }));
 };
+
+// The key of the city whose professionals the client sees: the first of the wanted keys where someone works, or else the city
+// with the most professionals. null when there are no professionals.
+export const clientAreaKey = (
+  professionals: { areas?: ServiceArea[] }[],
+  wanted: (string | null)[],
+): string | null => {
+  const counts = new Map<string, number>();
+  for (const professional of professionals) {
+    for (const area of areasOf(professional)) {
+      counts.set(areaKey(area), (counts.get(areaKey(area)) ?? 0) + 1);
+    }
+  }
+  for (const key of wanted) {
+    if (!key) continue;
+    const known = [...counts.keys()].find((k) => sameKey(k, key));
+    if (known) return known;
+  }
+  const busiest = [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+  return busiest[0]?.[0] ?? null;
+};
+
+export const areaOfKey = (key: string): ServiceArea => {
+  const [state, ...city] = key.split('|');
+  return { state, city: city.join('|') };
+};
+const sameKey = (a: string, b: string) => sameArea(areaOfKey(a), areaOfKey(b));
+
+// The area that a reverse geocoding of Google answers: the city is the "administrative_area_level_2" and the state the
+// "administrative_area_level_1" (its short name is the code). null when it is not in Brazil's list.
+export const areaFromGeocode = (
+  components: { long_name: string; short_name: string; types: string[] }[],
+): ServiceArea | null => {
+  const city = components.find((c) => c.types.includes('administrative_area_level_2'));
+  const state = components.find((c) => c.types.includes('administrative_area_level_1'));
+  if (!city || !state || !STATES.some((s) => s.code === state.short_name)) return null;
+  return { state: state.short_name, city: city.long_name };
+};

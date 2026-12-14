@@ -37,6 +37,8 @@ export class FilterSheet {
   readonly neighborhoods = input.required<string[]>();
   // The cities where the professionals of the catalog work
   readonly areas = input<ServiceArea[]>([]);
+  // The city that is shown now (there is always one: the client sees one city at a time)
+  readonly area = input<string | null>(null);
   // Where the client is (null: it was not allowed): the distance and the order by distance need it
   readonly userPosition = input<Point | null>(null);
   // On the right of a wide screen, as a card over the map
@@ -78,7 +80,7 @@ export class FilterSheet {
     // The component is only there while the sheet is open: it starts from the filters that are applied
     effect(() => {
       const applied = this.filters();
-      this.draft = { ...applied, tags: [...applied.tags] };
+      this.draft = { ...applied, area: this.area(), tags: [...applied.tags] };
       this.month.set(startOfMonth(this.draft.date ?? this.today));
       this.showDay();
     });

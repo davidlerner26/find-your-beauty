@@ -19,6 +19,7 @@ import {
   SERVICE_NAMES,
   ServiceCategory,
 } from '../../models/professional';
+import { ClientCity } from '../../services/client-city';
 import { Professionals } from '../../services/professionals';
 import { distanceKm, formatDistance } from '../../utils/geo';
 import { dotsWindow } from '../../utils/photo-dots';
@@ -77,6 +78,7 @@ type Salon = {
 export class Home {
   private readonly auth = inject(Auth);
   protected readonly professionals = inject(Professionals);
+  private readonly city = inject(ClientCity);
   private readonly userLocation = inject(UserLocation);
   protected readonly favorites = inject(Favorites);
 
@@ -96,7 +98,7 @@ export class Home {
   );
 
   private readonly salons = computed<Salon[]>(() =>
-    this.professionals.published().map((professional) => this.toSalon(professional)),
+    this.city.published().map((professional) => this.toSalon(professional)),
   );
 
   protected readonly featuredSalons = computed(() =>
@@ -188,7 +190,7 @@ export class Home {
   private readonly offeredServices = computed(
     () =>
       new Set(
-        this.professionals
+        this.city
           .published()
           .flatMap((professional) => professional.services.map((service) => service.name)),
       ),

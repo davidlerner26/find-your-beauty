@@ -1,3 +1,4 @@
+import { nearestPlace, placesOf } from '../../utils/work-places';
 import { ArtistDetails } from '../artist-details/artist-details';
 import { ClientCity } from '../../services/client-city';
 import { areasWith } from '../../models/service-areas';
@@ -168,7 +169,12 @@ export class Explore implements OnInit {
   protected readonly areas = computed(() => areasWith(this.professionals.published()));
   protected readonly areaKey = this.city.key;
   protected readonly neighborhoods = computed(() =>
-    neighborhoodsWith(this.city.published().map((professional) => professional.address)),
+    neighborhoodsWith(
+      this.city
+        .published()
+        .flatMap(placesOf)
+        .map((place) => place.address),
+    ),
   );
 
   protected applyFilters(filters: Filters) {
@@ -359,15 +365,18 @@ export class Explore implements OnInit {
     return ordered.map((card) => {
       const salon = this.professionals.byId(card.id)!;
       const located = hasLocation(salon);
+      // With more than one address, the pin and the card are the closest one
+      const place = nearestPlace(salon, user);
       return {
         ...salon,
         located,
-        address: shortLocationLabel(salon),
+        position: place.position,
+        address: shortLocationLabel({ ...salon, address: place.address }),
         // Work photos (the profile photo when there is no gallery)
         photos: salon.gallery.length ? salon.gallery : [salon.image],
         positions: photoPositions(salon),
-        distance: user && located ? formatDistance(distanceKm(user, salon.position)) : null,
-        km: user && located ? distanceKm(user, salon.position) : null,
+        distance: user && located ? formatDistance(distanceKm(user, place.position)) : null,
+        km: user && located ? distanceKm(user, place.position) : null,
       };
     });
   }

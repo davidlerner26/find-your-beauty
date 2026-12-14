@@ -40,6 +40,13 @@ import { Instagram } from '../../services/instagram';
 import { Professionals } from '../../services/professionals';
 import { APP_LANGUAGE, INTL_LOCALE } from '../../utils/locale';
 import { AddressField, NO_POSITION, Position } from './address-field/address-field';
+import { MoreAddressesField } from './more-addresses-field/more-addresses-field';
+import {
+  hasUnfinishedPlace,
+  PlaceDraft,
+  toPlaceDrafts,
+  toWorkPlaces,
+} from '../../utils/work-places';
 import { ServiceAreasField } from './service-areas-field/service-areas-field';
 import { addArea, areaFromAddress, areasOf, ServiceArea } from '../../models/service-areas';
 import { AvailabilityEditor } from './availability-editor/availability-editor';
@@ -65,6 +72,7 @@ import { proSignupEnabled } from '../../utils/features';
     FocusPipe,
     DialogFocus,
     AddressField,
+    MoreAddressesField,
     ServiceAreasField,
     AvailabilityEditor,
     ServicesEditor,
@@ -124,6 +132,7 @@ export class ProProfile implements DoCheck {
   protected gallery: string[] = [];
   private removedPhotos: string[] = [];
   protected readonly address = signal('');
+  protected readonly moreAddresses = signal<PlaceDraft[]>([]);
   protected readonly areas = signal<ServiceArea[]>([]);
   protected readonly servicePlaces = SERVICE_PLACES;
   // Nothing is chosen on a new sign up: the professional has to pick one
@@ -216,6 +225,7 @@ export class ProProfile implements DoCheck {
       this.gallery = [...profile.gallery];
       this.galleryPositions.set(photoPositions(profile).map((position) => position ?? CENTER));
       this.address.set(profile.address);
+      this.moreAddresses.set(toPlaceDrafts(profile.moreAddresses));
       // Profiles from before the areas existed work in Rio de Janeiro
       this.areas.set([...areasOf(profile)]);
       // Profiles from before this choice existed work at their address
@@ -242,6 +252,13 @@ export class ProProfile implements DoCheck {
   // A confirmed address brings its state and city along (more can be added by hand)
   protected onAddressConfirmed(confirmed: boolean) {
     const area = confirmed ? areaFromAddress(this.address()) : null;
+    if (area) this.areas.update((areas) => addArea(areas, area));
+    this.autoSave();
+  }
+
+  // Another address was chosen: it brings its state and city too
+  protected onMoreAddress(address: string) {
+    const area = areaFromAddress(address);
     if (area) this.areas.update((areas) => addArea(areas, area));
     this.autoSave();
   }
@@ -451,6 +468,8 @@ export class ProProfile implements DoCheck {
     // A draft keeps the previous address until a suggestion is chosen, and the previous hours while they are invalid
     const keepAddress = draft && this.needsAddress && !this.addressConfirmed();
     const keepHours = draft && this.invalidDays.length > 0;
+    // A draft also keeps the other addresses while one of them is being typed
+    const keepMore = draft && this.needsAddress && hasUnfinishedPlace(this.moreAddresses());
     return {
       name: this.name.trim(),
       phone: this.phone.trim(),
@@ -467,6 +486,9 @@ export class ProProfile implements DoCheck {
             address: this.needsAddress ? this.address().trim() : '',
             position: this.needsAddress ? this.position() : NO_POSITION,
           }),
+      ...(keepMore
+        ? {}
+        : { moreAddresses: this.needsAddress ? toWorkPlaces(this.moreAddresses()) : [] }),
       about: aboutToParagraphs(this.about),
       services,
       tags: tagsOf(services),

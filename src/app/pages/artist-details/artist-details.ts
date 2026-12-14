@@ -1,3 +1,4 @@
+import { placesOf } from '../../utils/work-places';
 import { AddressPipe } from '../../utils/address';
 import { MatIconModule } from '@angular/material/icon';
 import {
@@ -172,15 +173,20 @@ export class ArtistDetails {
     roundMoney(this.selectedServices().reduce((sum, service) => sum + service.price, 0)),
   );
 
-  // The address was just copied (the button shows a check for a moment)
-  protected readonly copied = signal(false);
+  protected readonly places = computed(() => {
+    const artist = this.artist();
+    return artist ? placesOf(artist) : [];
+  });
+
+  // The address that was just copied (its button shows a check for a moment)
+  protected readonly copied = signal('');
 
   protected async copyAddress(address: string) {
     await copyText(address);
-    this.copied.set(true);
+    this.copied.set(address);
     this.feedback.show($localize`Endereço copiado`, 2000);
     setTimeout(() => {
-      this.copied.set(false);
+      this.copied.set('');
     }, 2000);
   }
 

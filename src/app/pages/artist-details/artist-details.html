@@ -94,25 +94,24 @@
           <mat-icon>{{ linkCopied() ? 'check' : 'link' }}</mat-icon>
         </button>
       </div>
-      <p i18n class="muted address">
-        @if (artist.serviceMode === 'home') {
-          Atendimento a domicílio
-        } @else {
-          {{ artist.address | address }}
-        }
-        @if (artist.serviceMode !== 'home' && artist.address) {
+      @if (artist.serviceMode === 'home') {
+        <p i18n class="muted address">Atendimento a domicílio</p>
+      }
+      @for (place of places(); track $index) {
+        <p class="muted address">
+          {{ place.address | address }}
           <!-- Right after the last word of the address, even when the address breaks into lines -->
           <button
             type="button"
             class="copy"
-            [attr.aria-label]="t.copyAddress(copied())"
-            [title]="t.copyAddress(copied())"
-            (click)="copyAddress(artist.address)"
+            [attr.aria-label]="t.copyAddress(copied() === place.address)"
+            [title]="t.copyAddress(copied() === place.address)"
+            (click)="copyAddress(place.address)"
           >
-            <mat-icon>{{ copied() ? 'check' : 'content_copy' }}</mat-icon>
+            <mat-icon>{{ copied() === place.address ? 'check' : 'content_copy' }}</mat-icon>
           </button>
-        }
-      </p>
+        </p>
+      }
       @if (artist.serviceMode === 'both') {
         <p i18n class="muted">Também atende a domicílio</p>
       }

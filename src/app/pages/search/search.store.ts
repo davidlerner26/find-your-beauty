@@ -1,3 +1,4 @@
+import { placesOf } from '../../utils/work-places';
 import { computed, inject } from '@angular/core';
 import { patchState, signalStore, withComputed, withMethods, withState } from '@ngrx/signals';
 import { ClientCity } from '../../services/client-city';
@@ -68,7 +69,11 @@ export const SearchStore = signalStore(
         popular: computed(() => allTags().slice(0, 6)),
         // Only the neighborhoods where there is a professional
         neighborhoods: computed(() =>
-          neighborhoodsWith(local().map((professional) => professional.address)),
+          neighborhoodsWith(
+            local()
+              .flatMap(placesOf)
+              .map((place) => place.address),
+          ),
         ),
         // Only the cities where there is a professional
         areas: computed(() => areasWith(professionals.published())),

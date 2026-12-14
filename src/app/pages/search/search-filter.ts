@@ -11,6 +11,7 @@ import { areaLabel, areasOf, worksIn } from '../../models/service-areas';
 import { catalogLabel } from '../../utils/catalog.pipe';
 import { distanceKm, formatDistance } from '../../utils/geo';
 import { lowestPrice } from '../../utils/pricing';
+import { nearestPlace, placesOf } from '../../utils/work-places';
 import { isWorkingDay } from '../../utils/slots';
 
 export type SortKey = 'price-asc' | 'rating' | 'distance' | 'price-desc';
@@ -62,6 +63,7 @@ export const matchesText = (professional: Professional, term: string) => {
   const haystack = [
     professional.name,
     professional.address,
+    ...(professional.moreAddresses ?? []).map((place) => place.address),
     ...areasOf(professional).map(areaLabel),
     ...professional.tags,
     ...professional.services.flatMap((service) => [service.name, catalogLabel(service.name)]),
@@ -104,14 +106,16 @@ export const countFilters = ({
 // What a card of the list shows (the same for the results and for the suggestions)
 export const toCard = (professional: Professional, user: Point | null) => {
   const located = user && hasLocation(professional);
-  const km = located ? distanceKm(user, professional.position) : null;
+  // With more than one address, the card shows the closest one
+  const place = nearestPlace(professional, user);
+  const km = located ? distanceKm(user, place.position) : null;
   return {
     ...professional,
     // The part of each photo that shows (see photoPositions)
     positions: photoPositions(professional),
     // The photos of the work (the profile photo when there is no gallery), like the cards of the home
     photos: professional.gallery.length ? professional.gallery : [professional.image],
-    address: locationLabel(professional),
+    address: locationLabel({ ...professional, address: place.address }),
     distance: km === null ? null : formatDistance(km),
     km,
     // An active Pro subscription (the badge and the priority; the badge shows only where the subscription exists)
@@ -146,7 +150,11 @@ export const search = (
     .filter((professional) => {
       if (text && !matchesText(professional, text)) return false;
       if (area && !worksIn(professional, area)) return false;
-      if (neighborhood && !inNeighborhood(professional.address, neighborhood)) return false;
+      if (
+        neighborhood &&
+        !placesOf(professional).some((place) => inNeighborhood(place.address, neighborhood))
+      )
+        return false;
       if (home && !goesToClient(professional)) return false;
       if (studio && !hasStudio(professional)) return false;
       if (tags.length && !professional.tags.some((tag) => tags.includes(tag))) return false;
@@ -156,7 +164,8 @@ export const search = (
       if (
         user &&
         maxKm < MAX_KM &&
-        (!hasLocation(professional) || distanceKm(user, professional.position) > maxKm)
+        (!hasLocation(professional) ||
+          distanceKm(user, nearestPlace(professional, user).position) > maxKm)
       )
         return false;
       return true;

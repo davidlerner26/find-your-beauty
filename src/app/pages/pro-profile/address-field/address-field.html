@@ -3,12 +3,12 @@
     Endereço
     <input
       i18n-placeholder
-      name="place-search"
+      [name]="id"
       autocomplete="off"
       placeholder="Comece a digitar o endereço"
       role="combobox"
       aria-autocomplete="list"
-      aria-controls="address-field-list"
+      [attr.aria-controls]="id + '-list'"
       [attr.aria-expanded]="open() && suggestions().length > 0"
       [ngModel]="address()"
       (ngModelChange)="onInput($event)"
@@ -24,7 +24,7 @@
       class="suggestions"
       role="listbox"
       aria-label="Sugestões de endereço"
-      id="address-field-list"
+      [id]="id + '-list'"
     >
       @for (suggestion of suggestions(); track suggestion.text) {
         <!-- mousedown is prevented so the input keeps focus and the click still lands -->

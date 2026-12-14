@@ -81,6 +81,8 @@ else the city with the most professionals) and `ClientCity.published`, which the
 `Professionals.published`. The city is not a filter (there is no "all cities"): choosing one in the filter sheet is remembered
 in `localStorage`. The mobile app has the same field and city (`contexts/client-city.tsx`).
 
+**More than one address.** Who works at an address has the first one in `address`/`position` (nothing was migrated) and the others in `moreAddresses` (`utils/work-places`: only addresses chosen from the suggestions are saved). The page of the professional and the booking list all of them; the card, the pin of the map, the distance and the neighborhood filter use the closest or any of them. A booking does not record which address it is for.
+
 **Errors.** Log with `log.error(message, error)` (`utils/log.ts`), never `console`. `AppErrorHandler` logs what
 nobody caught and tells the user once every 10 seconds. A sink can be plugged in with `setLogSink` for an error
 tracker.

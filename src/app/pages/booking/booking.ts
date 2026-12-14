@@ -1,3 +1,4 @@
+import { placesOf } from '../../utils/work-places';
 import { AddressPipe } from '../../utils/address';
 import { MatIconModule } from '@angular/material/icon';
 import { Component, computed, effect, ElementRef, input, signal, inject } from '@angular/core';
@@ -32,6 +33,7 @@ import { bookingErrorMessage, buildBookingRequest } from './booking-request';
   providers: [BookingFlowStore],
 })
 export class Booking {
+  protected readonly placesOf = placesOf;
   private readonly location = inject(Location);
   private readonly router = inject(Router);
   protected readonly professionals = inject(Professionals);

@@ -6619,6 +6619,14 @@
         <source>Digite o nome da cidade</source>
         <target>Type the name of the city</target>
       </trans-unit>
+      <trans-unit id="4460572784474589262" datatype="html">
+        <source>Remover endereço</source>
+        <target>Remove address</target>
+      </trans-unit>
+      <trans-unit id="8337121394849075086" datatype="html">
+        <source>Adicionar outro endereço</source>
+        <target>Add another address</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

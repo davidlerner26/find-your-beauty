@@ -1,3 +1,4 @@
+import { MoreAddressesField } from '../pro-profile/more-addresses-field/more-addresses-field';
 import { MAX_GALLERY_PHOTOS, withinGalleryLimit } from '../../utils/gallery-limit';
 import { MatIconModule } from '@angular/material/icon';
 import { Component, computed, inject, signal } from '@angular/core';
@@ -37,6 +38,7 @@ import { ServicesEditor } from '../pro-profile/services-editor/services-editor';
     MatIconModule,
     PhotoPositioner,
     AddressField,
+    MoreAddressesField,
     ServiceAreasField,
     ServicesEditor,
   ],
@@ -117,6 +119,11 @@ export class AdminDraft {
   // A confirmed address brings its state and city along
   protected onAddressConfirmed(confirmed: boolean) {
     const area = confirmed ? areaFromAddress(this.form.address) : null;
+    if (area) this.form.areas = addArea(this.form.areas, area);
+  }
+
+  protected onMoreAddress(address: string) {
+    const area = areaFromAddress(address);
     if (area) this.form.areas = addArea(this.form.areas, area);
   }
 

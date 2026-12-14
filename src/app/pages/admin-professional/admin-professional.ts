@@ -1,3 +1,4 @@
+import { placesOf } from '../../utils/work-places';
 import { AddressPipe } from '../../utils/address';
 import { MatIconModule } from '@angular/material/icon';
 import { Component, computed, input, resource, signal, inject } from '@angular/core';
@@ -36,6 +37,7 @@ const WEEKDAYS = [
   styleUrl: './admin-professional.scss',
 })
 export class AdminProfessional {
+  protected readonly placesOf = placesOf;
   private readonly admin = inject(Admin);
   private readonly location = inject(Location);
   private readonly router = inject(Router);

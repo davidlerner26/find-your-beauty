@@ -1,0 +1,14 @@
+@for (place of places(); track $index) {
+  <div class="place">
+    <app-address-field
+      [address]="place.address"
+      (addressChange)="change($index, { address: $event })"
+      [position]="place.position"
+      (positionChange)="change($index, { position: $event })"
+      [confirmed]="place.confirmed"
+      (confirmedChange)="confirm($index, $event)"
+    />
+    <button i18n type="button" class="remove" (click)="remove($index)">Remover endereço</button>
+  </div>
+}
+<button i18n type="button" class="add" (click)="add()">Adicionar outro endereço</button>

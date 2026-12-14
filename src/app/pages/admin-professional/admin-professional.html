@@ -100,7 +100,11 @@
         @if (p.serviceMode !== 'home') {
           <div>
             <dt i18n>Endereço</dt>
-            <dd>{{ (p.address | address) || '-' }}</dd>
+            @for (place of placesOf(p); track $index) {
+              <dd>{{ place.address | address }}</dd>
+            } @empty {
+              <dd>-</dd>
+            }
           </div>
         }
       </dl>

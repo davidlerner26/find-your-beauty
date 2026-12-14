@@ -418,6 +418,11 @@
             [(confirmed)]="addressConfirmed"
             (confirmedChange)="onAddressConfirmed($event)"
           />
+          <app-more-addresses-field
+            [(places)]="moreAddresses"
+            (chosen)="onMoreAddress($event)"
+            (removed)="autoSave()"
+          />
         }
 
         <app-service-areas-field

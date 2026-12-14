@@ -10,6 +10,9 @@ export type Position = { lat: number; lng: number };
 
 export const NO_POSITION: Position = { lat: 0, lng: 0 };
 
+// Each field of the screen has its own ids and control name
+let fields = 0;
+
 // An address typed with the help of Google Places. It only counts once a suggestion was chosen: that is
 // what gives it a place on the map. Typing again breaks that link.
 @Component({
@@ -20,6 +23,8 @@ export const NO_POSITION: Position = { lat: 0, lng: 0 };
 })
 export class AddressField {
   private readonly maps = inject(GoogleMapsLoader);
+
+  protected readonly id = `address-field-${++fields}`;
 
   readonly address = model('');
   readonly position = model<Position>(NO_POSITION);

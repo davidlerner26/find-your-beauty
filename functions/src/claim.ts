@@ -71,6 +71,7 @@ const PROFILE_FIELDS = [
   'image',
   'imagePosition',
   'address',
+  'moreAddresses',
   'areas',
   'serviceMode',
   'tags',

@@ -1,5 +1,5 @@
 import { INTL_LOCALE } from './locale';
-type Point = { lat: number; lng: number };
+export type Point = { lat: number; lng: number };
 
 // Distance in km between two coordinates (haversine)
 export const distanceKm = (a: Point, b: Point) => {

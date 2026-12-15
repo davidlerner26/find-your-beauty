@@ -1,5 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { confirmationMatches, hasOpenPayment, matchesQuery } from '../src/accounts';
+import {
+  anonymizedBooking,
+  confirmationMatches,
+  DELETED_NAME,
+  DELETED_UID,
+  hasOpenPayment,
+  isRecentLogin,
+  matchesQuery,
+  statusAfterDeletion,
+} from '../src/accounts';
 
 describe('matchesQuery', () => {
   const account = { uid: 'abc123', email: 'Ana@Example.com', displayName: 'Ana Souza' };
@@ -54,5 +63,70 @@ describe('hasOpenPayment', () => {
   it('reads a Firestore timestamp too', () => {
     const startsAt = { toMillis: () => future };
     expect(hasOpenPayment({ paymentIntentId: 'pi_1', status: 'pending', startsAt })).toBe(true);
+  });
+});
+
+describe('anonymizedBooking', () => {
+  const booking = {
+    clientUid: 'c1',
+    clientName: 'Ana Souza',
+    clientAddress: 'Rua A, 10',
+    professionalId: 'p1',
+    professionalUid: 'p1',
+    professionalName: 'Bia Lima',
+    notes: 'Portão azul',
+    total: 200,
+    paymentIntentId: 'pi_1',
+  };
+
+  it('takes the name, the address and the notes of the client, and keeps the money', () => {
+    const update = anonymizedBooking(booking, 'c1')!;
+    expect(update['clientName']).toBe(DELETED_NAME);
+    expect(update['clientUid']).toBe(DELETED_UID);
+    expect(update['notes']).toBe('');
+    expect(update).toHaveProperty('clientAddress');
+    expect(update).toHaveProperty('anonymizedAt');
+    // what the other side and the payment records need is not touched
+    expect(update).not.toHaveProperty('total');
+    expect(update).not.toHaveProperty('paymentIntentId');
+    expect(update).not.toHaveProperty('professionalName');
+  });
+
+  it('takes the name of the professional when the professional leaves', () => {
+    const update = anonymizedBooking(booking, 'p1')!;
+    expect(update['professionalName']).toBe(DELETED_NAME);
+    expect(update['professionalUid']).toBeNull();
+    expect(update).not.toHaveProperty('clientName');
+  });
+
+  it('is null for a booking of someone else', () => {
+    expect(anonymizedBooking(booking, 'other')).toBeNull();
+  });
+});
+
+describe('statusAfterDeletion', () => {
+  it('cancels a booking that was still going to happen, as the side that left', () => {
+    expect(statusAfterDeletion({ status: 'pending', clientUid: 'c1' }, 'c1')).toBe('cancelled');
+    expect(statusAfterDeletion({ status: 'confirmed', clientUid: 'c1' }, 'p1')).toBe(
+      'cancelledByProfessional',
+    );
+  });
+
+  it('leaves a closed booking as it is', () => {
+    expect(statusAfterDeletion({ status: 'completed', clientUid: 'c1' }, 'c1')).toBeNull();
+    expect(statusAfterDeletion({ status: 'cancelled', clientUid: 'c1' }, 'c1')).toBeNull();
+  });
+});
+
+describe('isRecentLogin', () => {
+  const now = 1_000_000_000_000;
+  it('accepts a login of the last minutes only', () => {
+    expect(isRecentLogin(now / 1000 - 60, now)).toBe(true);
+    expect(isRecentLogin(now / 1000 - 301, now)).toBe(false);
+  });
+
+  it('rejects a token without the time of the login', () => {
+    expect(isRecentLogin(undefined, now)).toBe(false);
+    expect(isRecentLogin('123', now)).toBe(false);
   });
 });

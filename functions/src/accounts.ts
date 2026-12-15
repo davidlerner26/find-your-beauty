@@ -1,14 +1,19 @@
 import { getAuth } from 'firebase-admin/auth';
-import { getFirestore } from 'firebase-admin/firestore';
+import { FieldValue, getFirestore } from 'firebase-admin/firestore';
 import { getStorage } from 'firebase-admin/storage';
 import * as logger from 'firebase-functions/logger';
 import { HttpsError, onCall } from 'firebase-functions/v2/https';
 import { payments, paymentsOn, stripeKey } from './payments-api';
+import { hit } from './rate-limit';
 import { subscriptions, subscriptionsOn } from './subscription-api';
 
-// Accounts, for the admins: a search over the accounts of Firebase Authentication (the clients' data is closed by the
-// Firestore rules, so the admin page cannot read it) and the deletion of an account with everything it has: Firestore,
-// Storage and Authentication.
+// Accounts: a search for the admins over the accounts of Firebase Authentication (the clients' data is closed by the
+// Firestore rules, so the admin page cannot read it) and the deletion of an account, by an admin or by its own owner
+// (`deleteMyAccount`, which the stores require): Firestore, Storage and Authentication.
+//
+// What stays after a deletion: the bookings and the reviews, without the personal data (name, address, notes), because the
+// other side keeps its history and the payments have to be kept for the law. Messages, profile, favorites and the
+// Stripe customer go.
 
 // Said here, not left to setGlobalOptions of index.ts: that call runs after this file is loaded
 const PUBLIC = { region: 'southamerica-east1', invoker: 'public' } as const;
@@ -49,6 +54,43 @@ export const hasOpenPayment = (booking: Data, now = Date.now()) => {
   const millis = typeof startsAt === 'number' ? startsAt : (startsAt?.toMillis?.() ?? 0);
   return millis > now;
 };
+
+// What an account shows in the bookings and reviews that stay after it is deleted
+export const DELETED_NAME = 'Conta excluída';
+export const DELETED_UID = 'deleted';
+
+// The booking without the personal data of the account being deleted: what to write in it, or null when the account
+// is not part of the booking. The professional's id stays (it is only the id of a document that goes away), the rest that
+// identifies a person does not.
+export const anonymizedBooking = (booking: Data, uid: string): Data | null => {
+  const asClient = booking['clientUid'] === uid;
+  const asProfessional = booking['professionalUid'] === uid || booking['professionalId'] === uid;
+  if (!asClient && !asProfessional) return null;
+  return {
+    ...(asClient
+      ? {
+          clientUid: DELETED_UID,
+          clientName: DELETED_NAME,
+          clientAddress: FieldValue.delete(),
+        }
+      : { professionalUid: null, professionalName: DELETED_NAME }),
+    notes: '',
+    anonymizedAt: FieldValue.serverTimestamp(),
+  };
+};
+
+// What the booking becomes when the account leaves while it is still going to happen: the other side is told by
+// onBookingUpdated, like any cancellation
+export const statusAfterDeletion = (booking: Data, uid: string) => {
+  if (booking['status'] !== 'pending' && booking['status'] !== 'confirmed') return null;
+  return booking['clientUid'] === uid ? 'cancelled' : 'cancelledByProfessional';
+};
+
+// Deleting the account is a sensitive action: the login has to be recent (seconds since the epoch, `auth_time` of the
+// token), so that someone using a phone left open cannot do it
+export const RECENT_LOGIN_SECONDS = 5 * 60;
+export const isRecentLogin = (authTime: unknown, now = Date.now()) =>
+  typeof authTime === 'number' && now / 1000 - authTime <= RECENT_LOGIN_SECONDS;
 
 // --- Callables ---
 
@@ -136,11 +178,7 @@ const docsOf = async (queries: FirebaseFirestore.Query[]) => {
 
 // Deletes an account and everything that belongs to it. Firestore and Storage first, Authentication last: when
 // something fails halfway, the account is still in the search and the deletion can be tried again.
-export const deleteAccount = onCall({ ...PUBLIC, secrets: [stripeKey] }, async (request) => {
-  const adminUid = await requireAdmin(request.auth?.uid);
-  const uid = uidOf(request.data?.uid);
-
-  if (uid === adminUid) throw new HttpsError('failed-precondition', 'You cannot delete yourself');
+const eraseAccount = async (uid: string, by: string) => {
   if ((await db().doc(`users/${uid}`).get()).data()?.['admin'] === true) {
     throw new HttpsError(
       'failed-precondition',
@@ -153,9 +191,6 @@ export const deleteAccount = onCall({ ...PUBLIC, secrets: [stripeKey] }, async (
     account = await getAuth().getUser(uid);
   } catch (error) {
     if ((error as { code?: string }).code !== 'auth/user-not-found') throw error;
-  }
-  if (!confirmationMatches(account ?? { uid }, request.data?.confirm)) {
-    throw new HttpsError('failed-precondition', 'The confirmation does not match the account');
   }
 
   const bookings = await docsOf([
@@ -179,38 +214,48 @@ export const deleteAccount = onCall({ ...PUBLIC, secrets: [stripeKey] }, async (
     db().collection('conversations').where('professionalId', '==', uid),
   ]);
 
-  // The customer of Stripe goes first: when Stripe fails nothing was deleted yet, and the admin can try again
+  // The customer of Stripe goes first: when Stripe fails nothing was deleted yet, and the account can try again
   if (paymentsOn()) await payments().deleteCustomer(uid);
   // The Pro subscription of a professional goes too (it would keep charging an account that no longer exists)
   if (subscriptionsOn()) await subscriptions().deleteAccount(uid);
 
-  // The slots this account took on the agenda of other professionals (its own agenda goes with its document)
-  const slots = bookingData.flatMap((booking) =>
-    ((booking['busyIds'] as string[] | undefined) ?? []).map((id) =>
-      db().doc(`professionals/${booking['professionalId']}/busy/${id}`),
-    ),
-  );
+  // The bookings stay for the other side, without the personal data. One that was still going to happen is cancelled
+  // after that (a second write, so that the notice to the other side already has no name in it) and frees its slots.
+  const slots: FirebaseFirestore.DocumentReference[] = [];
+  for (const [index, ref] of bookings.entries()) {
+    const booking = bookingData[index];
+    const anonymous = anonymizedBooking(booking, uid);
+    if (!anonymous) continue;
+    await ref.update(anonymous);
+    const status = statusAfterDeletion(booking, uid);
+    if (status) await ref.update({ status, updatedAt: FieldValue.serverTimestamp() });
+    for (const id of (booking['busyIds'] as string[] | undefined) ?? []) {
+      slots.push(db().doc(`professionals/${booking['professionalId']}/busy/${id}`));
+    }
+  }
 
-  // Reviews it wrote, and hearts it received, are in the documents of other accounts: they are found by their id
+  // The reviews it wrote stay, signed as a deleted account; the hearts it received go (they are in the documents of other
+  // accounts, found by its id)
   const professionals = await db().collection('professionals').listDocuments();
   const users = await db().collection('users').listDocuments();
   const reviews = professionals.map((ref) => ref.collection('reviews').doc(uid));
   const hearts = users.map((ref) => ref.collection('favorites').doc(uid));
-  const others = [...reviews, ...hearts];
-  const existing = others.length ? (await db().getAll(...others)).filter((s) => s.exists) : [];
+  const written = reviews.length ? (await db().getAll(...reviews)).filter((s) => s.exists) : [];
+  const received = hearts.length ? (await db().getAll(...hearts)).filter((s) => s.exists) : [];
+  for (const review of written) await review.ref.update({ author: DELETED_NAME });
 
   const writer = db().bulkWriter();
-  for (const ref of [...slots, ...existing.map((snapshot) => snapshot.ref)]) {
+  for (const ref of [...slots, ...received.map((snapshot) => snapshot.ref)]) {
     void writer.delete(ref).catch(() => undefined);
   }
   await writer.close();
 
-  // The account's own data, with every subcollection (reviews, hours, CPF, Instagram token, messages, favorites...)
+  // The account's own data, with every subcollection (reviews, hours, CPF, Instagram token, messages, favorites...). The
+  // bookings are not here: they stay.
   const own = [
     db().doc(`users/${uid}`),
     db().doc(`professionals/${uid}`),
     db().doc(`emailCodes/${uid}`),
-    ...bookings,
     ...conversations,
   ];
   for (const ref of own) await db().recursiveDelete(ref);
@@ -222,15 +267,53 @@ export const deleteAccount = onCall({ ...PUBLIC, secrets: [stripeKey] }, async (
   if (account) await getAuth().deleteUser(uid);
 
   logger.info('Account deleted', {
-    by: adminUid,
+    by,
     uid,
     bookings: bookings.length,
     conversations: conversations.length,
-    reviews: existing.length,
+    reviews: written.length,
   });
   return {
     ok: true,
     bookings: bookings.length,
     conversations: conversations.length,
   };
+};
+
+// An admin deletes an account, confirming with its e-mail
+export const deleteAccount = onCall({ ...PUBLIC, secrets: [stripeKey] }, async (request) => {
+  const adminUid = await requireAdmin(request.auth?.uid);
+  const uid = uidOf(request.data?.uid);
+  if (uid === adminUid) throw new HttpsError('failed-precondition', 'You cannot delete yourself');
+
+  let account: { uid: string; email?: string } = { uid };
+  try {
+    account = await getAuth().getUser(uid);
+  } catch (error) {
+    if ((error as { code?: string }).code !== 'auth/user-not-found') throw error;
+  }
+  if (!confirmationMatches(account, request.data?.confirm)) {
+    throw new HttpsError('failed-precondition', 'The confirmation does not match the account');
+  }
+  return eraseAccount(uid, adminUid);
+});
+
+// Someone deletes their own account (the stores require it, in the app and on the site). The account comes from the
+// login, never from the request. The login has to be recent: when it is not, the app asks for the password (or Google)
+// again and tries once more; the error says so.
+export const deleteMyAccount = onCall({ ...PUBLIC, secrets: [stripeKey] }, async (request) => {
+  const uid = request.auth?.uid;
+  if (!uid) throw new HttpsError('unauthenticated', 'Sign in first');
+  if (!isRecentLogin(request.auth?.token?.['auth_time'])) {
+    throw new HttpsError('unauthenticated', 'recent-login-required');
+  }
+  if (!(await hit(db(), { scope: 'delete-account', key: uid, max: 5, windowSeconds: 3600 }))) {
+    throw new HttpsError('resource-exhausted', 'Too many attempts, try again later');
+  }
+
+  const account = await getAuth().getUser(uid);
+  if (!confirmationMatches(account, request.data?.confirm)) {
+    throw new HttpsError('failed-precondition', 'The confirmation does not match the account');
+  }
+  return eraseAccount(uid, uid);
 });

@@ -56,6 +56,15 @@ in `utils/texts.ts` (`T`): an interpolated `aria-label="... {{ x }}"` on an `<a>
 Translations are added by hand to `src/locale/messages.en.xlf` and `messages.es.xlf`; the build prints the id of a
 message that has none, and the placeholder names in the translation must match the source.
 
+**Deleting an account.** The stores require that people can delete their own account, in the app and on a page of the site. The
+callable `deleteMyAccount` (`functions/src/accounts.ts`) does it: the account is the one of the login, the login has to be recent
+(`auth_time` under 5 minutes, else it answers `unauthenticated` / `recent-login-required` and the client asks for the password
+again), the person confirms by typing their e-mail, and it is limited to 5 tries an hour. An admin account is not deleted, and a
+booking with a payment still open blocks it. `deleteAccount` (admin) uses the same `eraseAccount`. What goes: the profile, the
+messages and their files, favorites, the Stripe customer, the Pro subscription and the login. What stays, without personal data
+(name, address and notes become "Conta excluída"): the bookings (the ones still going to happen are cancelled, which tells the
+other side) and the reviews, so the other side keeps its history and the payments are kept for the law.
+
 **Profiles made by an admin.** `/admin/perfis` lists the drafts an admin made for professionals who have no account, and
 `/admin/perfis/:id` edits one (`services/professional-drafts.ts`). A draft is `professionalDrafts/{id}`, which only admins
 read (`firestore.rules`; its photos are in `professionalDrafts/{id}/` of Storage, also admin only), so it is never in the

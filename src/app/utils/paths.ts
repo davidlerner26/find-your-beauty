@@ -26,8 +26,6 @@ export const PATHS = {
   // The page of a professional (on the map screen), and its booking screen
   professional: (id: string) => `/explorar/${id}`,
   booking: (id: string) => `/profissionais/${id}/agendar`,
-  // Deleting the own account (the stores ask for a page for it)
-  deleteAccount: '/excluir-conta',
   // The cards of the client (test environment)
   cards: '/cartoes',
   // The payment that comes before a booking in the test environment

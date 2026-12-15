@@ -64,7 +64,7 @@ booking with a payment still open blocks it. `deleteAccount` (admin) uses the sa
 messages and their files, favorites, the Stripe customer, the Pro subscription and the login. What stays, without personal data
 (name, address and notes become "Conta excluída"): the bookings (the ones still going to happen are cancelled, which tells the
 other side) and the reviews, so the other side keeps its history and the payments are kept for the law. The public page `/excluir-conta` (which the stores ask
-for; it is also linked in the footer) explains it and, signed in, does it: `pages/delete-account` asks for the e-mail and for the
+for; nothing on the site links to it, on purpose: the button is only in the app) explains it and, signed in, does it: `pages/delete-account` asks for the e-mail and for the
 password (or the Google window) again, then calls `deleteMyAccount`. It is rendered in the browser, not at build time, because it
 depends on the user. The mobile app has the same screen.
 

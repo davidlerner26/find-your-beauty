@@ -86,8 +86,8 @@ import { SiteFooter } from '../../components/site-footer/site-footer';
     <p i18n>
       Você pode acessar, corrigir e excluir os seus dados, e revogar permissões. Edite os dados no
       seu perfil. Para excluir a conta, use <strong>Excluir minha conta</strong> no perfil do
-      aplicativo ou <a routerLink="/excluir-conta">esta página</a>, ou escreva para
-      <strong>contato@findyourbeauty.com.br</strong>. Respondemos em até 15 dias.
+      aplicativo, ou escreva para <strong>contato@findyourbeauty.com.br</strong>. Respondemos em até
+      15 dias.
     </p>
 
     <h2 i18n>Contato</h2>

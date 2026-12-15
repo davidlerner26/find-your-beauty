@@ -11,6 +11,7 @@ import { COMPANY } from '../../company';
       <nav>
         <a i18n routerLink="/termos">Termos de Uso</a>
         <a i18n routerLink="/privacidade">Política de Privacidade</a>
+        <a i18n routerLink="/excluir-conta">Excluir minha conta</a>
         <a href="mailto:contato@findyourbeauty.com.br">contato@findyourbeauty.com.br</a>
       </nav>
       <p class="company">{{ company.name }} · CNPJ {{ company.cnpj }}</p>

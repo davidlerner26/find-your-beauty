@@ -71,6 +71,13 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/legal/privacy').then((m) => m.Privacy),
   },
   {
+    // Public: the stores ask for a page where an account can be deleted. Signed in, the person does it here.
+    path: 'excluir-conta',
+    data: seo({ title: $localize`Excluir minha conta`, path: '/excluir-conta' }),
+    loadComponent: () =>
+      import('./pages/delete-account/delete-account').then((m) => m.DeleteAccount),
+  },
+  {
     path: 'termos',
     data: seo({ title: $localize`Termos de Uso`, path: '/termos' }),
     loadComponent: () => import('./pages/legal/terms').then((m) => m.Terms),

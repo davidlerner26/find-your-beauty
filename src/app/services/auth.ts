@@ -5,8 +5,11 @@ import {
   confirmPasswordReset,
   createUserWithEmailAndPassword,
   deleteUser,
+  EmailAuthProvider,
   GoogleAuthProvider,
   onAuthStateChanged,
+  reauthenticateWithCredential,
+  reauthenticateWithPopup,
   setPersistence,
   signInWithEmailAndPassword,
   signInWithPopup,
@@ -407,6 +410,22 @@ export class Auth {
 
   signOut() {
     return signOut(this.auth);
+  }
+
+  // Proves again that it is the owner of the account, before something that cannot be undone: with the password, or
+  // (`null`) with the Google account. The token is renewed, so the server sees a recent login.
+  async reauthenticate(password: string | null) {
+    const user = this.auth.currentUser;
+    if (!user) throw { code: 'auth/user-not-found' };
+    if (password !== null) {
+      await reauthenticateWithCredential(
+        user,
+        EmailAuthProvider.credential(user.email ?? '', password),
+      );
+    } else {
+      await reauthenticateWithPopup(user, this.googleProvider);
+    }
+    await user.getIdToken(true);
   }
 
   // Returns true when the account is a professional still waiting for approval

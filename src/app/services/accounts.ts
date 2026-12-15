@@ -27,4 +27,17 @@ export class Accounts {
     )({ uid, confirm });
     return data;
   }
+
+  // The person deletes their own account (the stores require it). The account is the one of the login; `confirm` is the
+  // e-mail they typed. The login has to be recent: the server answers `recent-login-required` otherwise.
+  async removeMine(confirm: string) {
+    const { data } = await httpsCallable<
+      { confirm: string },
+      { ok: boolean; bookings: number; conversations: number }
+    >(
+      functions,
+      'deleteMyAccount',
+    )({ confirm });
+    return data;
+  }
 }

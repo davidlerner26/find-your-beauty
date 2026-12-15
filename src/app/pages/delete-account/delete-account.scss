@@ -1,0 +1,66 @@
+@use '../legal/legal.scss';
+
+.muted {
+  color: var(--muted);
+}
+
+.success {
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius);
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+.confirm {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 600;
+
+  input {
+    padding: 0.85rem 1.1rem;
+    border: 1.5px solid transparent;
+    border-radius: 14px;
+    background: var(--surface);
+    font-size: 1rem;
+    outline: 0;
+
+    &:focus {
+      border-color: var(--primary);
+      background: #fff;
+    }
+  }
+}
+
+.word {
+  word-break: break-all;
+}
+
+.error {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius);
+  background: var(--danger-bg);
+  color: var(--error-fg, var(--danger));
+}
+
+.danger {
+  justify-self: start;
+  padding: 0.7rem 1.4rem;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--danger-strong);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+}

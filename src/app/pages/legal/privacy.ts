@@ -9,7 +9,7 @@ import { SiteFooter } from '../../components/site-footer/site-footer';
   template: `
     <a i18n class="back" routerLink="/">← Voltar</a>
     <h1 i18n>Política de Privacidade</h1>
-    <p i18n class="updated">Última atualização: 22 de outubro de 2026</p>
+    <p i18n class="updated">Última atualização: 15 de dezembro de 2026</p>
 
     <p i18n>
       O Find Your Beauty conecta clientes a profissionais de maquiagem e cabelo. Esta política
@@ -76,15 +76,18 @@ import { SiteFooter } from '../../components/site-footer/site-footer';
 
     <h2 i18n>Por quanto tempo guardamos</h2>
     <p i18n>
-      Guardamos os dados enquanto a conta existir. Você pode pedir a exclusão a qualquer momento;
-      depois disso, apagamos os dados, exceto os que precisamos manter por obrigação legal.
+      Guardamos os dados enquanto a conta existir. Quando você exclui a conta, apagamos o seu
+      perfil, as fotos, as conversas, os favoritos e o seu login. Os agendamentos e as avaliações
+      continuam para o outro lado, sem o seu nome nem os seus dados pessoais, e os registros de
+      pagamento são guardados pelo prazo que a lei exige.
     </p>
 
     <h2 i18n>Seus direitos e exclusão de dados</h2>
     <p i18n>
-      Você pode acessar, corrigir e pedir a exclusão dos seus dados, e revogar permissões. Edite os
-      dados no seu perfil ou escreva para <strong>contato@findyourbeauty.com.br</strong> pedindo a
-      exclusão. Respondemos em até 15 dias.
+      Você pode acessar, corrigir e excluir os seus dados, e revogar permissões. Edite os dados no
+      seu perfil. Para excluir a conta, use <strong>Excluir minha conta</strong> no perfil do
+      aplicativo ou <a routerLink="/excluir-conta">esta página</a>, ou escreva para
+      <strong>contato@findyourbeauty.com.br</strong>. Respondemos em até 15 dias.
     </p>
 
     <h2 i18n>Contato</h2>

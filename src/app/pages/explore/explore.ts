@@ -271,6 +271,9 @@ export class Explore implements OnInit {
       }
     });
 
+    // Fits the map to the pins of a professional that has more than one address, as soon as the map exists
+    effect(() => this.fitWhenReady());
+
     // Centers the map on the user as soon as the position is known
     effect(() => {
       const position = this.userLocation.position();
@@ -563,16 +566,32 @@ export class Explore implements OnInit {
     else void this.locateMe();
   }
 
-  // The map shows all the pins of a professional: one pin is centered, more than one are fitted in the screen
+  // The map shows all the pins of a professional: one pin is centered, more than one are fitted in the screen. The map may not
+  // exist yet (a refresh, or coming from another screen): the pins wait in `fitPins` until it does.
+  private readonly fitPins = signal<google.maps.LatLngLiteral[] | null>(null);
+
   private showPins(pins: google.maps.LatLngLiteral[]) {
-    const map = this.map();
-    if (pins.length < 2 || !map) {
+    if (pins.length < 2) {
+      this.fitPins.set(null);
       this.center.set({ ...pins[0] });
+      return;
+    }
+    // A new array every time, so asking again fits again
+    this.fitPins.set([...pins]);
+  }
+
+  private fitWhenReady() {
+    const pins = this.fitPins();
+    const map = this.map();
+    if (!pins || !map) return;
+    // The map of Google is made a moment after the component: wait for it
+    if (!map.googleMap) {
+      setTimeout(() => this.fitPins.set([...pins]), 50);
       return;
     }
     const bounds = new google.maps.LatLngBounds();
     pins.forEach((pin) => bounds.extend(pin));
-    this.center.set(bounds.getCenter().toJSON());
+    this.fitPins.set(null);
     map.fitBounds(bounds, 90);
   }
 

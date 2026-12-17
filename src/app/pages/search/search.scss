@@ -413,3 +413,10 @@ h2 {
     scroll-padding: 0;
   }
 }
+
+// Tablet, seen as a list: two cards per line
+@media (min-width: 600px) and (max-width: 1023.98px) {
+  .list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

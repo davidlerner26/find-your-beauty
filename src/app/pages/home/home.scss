@@ -499,29 +499,35 @@ a {
   }
 }
 
-// The switch beside "Profissionais próximos": the two ways to see the cards
+// The list/carousel switch is for tablets and phones: on a wide screen the cards are always a grid
 .view-switch {
   @include view-switch;
-}
 
-// Carousel of the nearby professionals: the next card peeks in from the right edge of the screen
-.offers.carousel {
-  display: flex;
-  gap: 1rem;
-  overflow-x: auto;
-  margin: 0 -1.5rem;
-  padding: 0 1.5rem 1rem;
-  scroll-snap-type: x mandatory;
-  scroll-padding: 0 1.5rem;
-  scrollbar-width: none;
-
-  &::-webkit-scrollbar {
+  @include desktop {
     display: none;
   }
+}
 
-  .offer {
-    flex: 0 0 min(19rem, calc(100vw - 5rem));
-    scroll-snap-align: start;
+@media (max-width: 1023.98px) {
+  // Carousel of the nearby professionals: the next card peeks in from the right edge of the screen
+  .offers.carousel {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    margin: 0 -1.5rem;
+    padding: 0 1.5rem 1rem;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 1.5rem;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    .offer {
+      flex: 0 0 min(19rem, calc(100vw - 5rem));
+      scroll-snap-align: start;
+    }
   }
 }
 

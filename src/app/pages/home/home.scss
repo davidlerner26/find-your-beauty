@@ -255,13 +255,15 @@ a {
 
 .offers {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(22rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(22rem, 100%), 1fr));
   gap: 1.5rem;
 }
 
 .offer {
   cursor: pointer;
   display: flex;
+  // The photo on the first line, the rest of the card on the second
+  flex-direction: column;
   border-radius: var(--radius);
   overflow: hidden;
   box-shadow: var(--shadow-card);
@@ -269,7 +271,8 @@ a {
 
 .offer-image {
   background-color: var(--primary-light);
-  width: 9rem;
+  width: 100%;
+  height: 13rem;
   flex: none;
   background-size: cover;
   background-position: center;
@@ -432,23 +435,16 @@ a {
   }
 
   .offers {
-    grid-template-columns: repeat(auto-fill, minmax(22rem, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(22rem, 100%), 1fr));
     gap: 1.5rem;
   }
 
   .offer {
-    // The photo on the first line, the rest of the card on the second
-    flex-direction: column;
     transition: box-shadow 0.2s;
 
     &:hover {
       box-shadow: 0 6px 22px rgba(0, 0, 0, 0.14);
     }
-  }
-
-  .offer-image {
-    width: 100%;
-    height: 13rem;
   }
 
   .followed {

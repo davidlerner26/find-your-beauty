@@ -46,68 +46,35 @@
     </google-map>
   }
 
-  @if (!wide()) {
-    <div class="filters">
-      <div class="filter-row">
-        @for (filter of filters; track filter) {
-          <button
-            type="button"
-            class="filter"
-            [class.active]="activeFilters().includes(filter)"
-            (click)="toggleFilter(filter)"
-          >
-            {{ filter | catalog }}
-          </button>
-        }
-      </div>
-      <!-- Under the chips: the services of the professionals on the map. On wide screens the row has a limit of
-         width and arrows to the sides. -->
-      @if (serviceTags().length) {
-        <app-chips-row class="tags-box">
-          @for (name of serviceTags(); track name) {
-            <button
-              type="button"
-              class="filter small"
-              [class.active]="activeServices().includes(name)"
-              (click)="toggleService(name)"
-            >
-              {{ name | catalog }}
-            </button>
-          }
-        </app-chips-row>
+  <!-- One button opens the filters of the search: as a card on the right on wide screens, as a sheet on phones -->
+  <div class="filter-corner">
+    <button
+      i18n-aria-label
+      type="button"
+      class="filter-open"
+      aria-label="Filtros"
+      aria-haspopup="dialog"
+      (click)="filterOpen.set(true)"
+    >
+      <mat-icon>filter_list</mat-icon>
+      <span i18n>Filtros</span>
+      @if (filterCount() > 0) {
+        <span class="count">{{ filterCount() }}</span>
       }
-    </div>
-  } @else {
-    <!-- Wide screens: one button opens the filters of the search, as a card on the right -->
-    <div class="filter-corner">
+    </button>
+    @if (term(); as service) {
+      <!-- A service that came from the home page: shown, so it can be dismissed -->
       <button
         i18n-aria-label
         type="button"
-        class="filter-open"
-        aria-label="Filtros"
-        aria-haspopup="dialog"
-        (click)="filterOpen.set(true)"
+        class="term"
+        aria-label="Remover o filtro de serviço"
+        (click)="term.set('')"
       >
-        <mat-icon>filter_list</mat-icon>
-        <span i18n>Filtros</span>
-        @if (filterCount() > 0) {
-          <span class="count">{{ filterCount() }}</span>
-        }
+        {{ service | catalog }} ✕
       </button>
-      @if (term(); as service) {
-        <!-- A service that came from the home page: shown, so it can be dismissed -->
-        <button
-          i18n-aria-label
-          type="button"
-          class="term"
-          aria-label="Remover o filtro de serviço"
-          (click)="term.set('')"
-        >
-          {{ service | catalog }} ✕
-        </button>
-      }
-    </div>
-  }
+    }
+  </div>
 
   <!-- Above the cards: the round buttons of the map and the carousel -->
   <div class="bottom">
@@ -179,18 +146,6 @@
         <span class="handle"></span>
       </div>
       <h2 i18n>Profissionais próximos</h2>
-      <div class="sheet-filters">
-        @for (filter of filters; track filter) {
-          <button
-            type="button"
-            class="filter"
-            [class.active]="activeFilters().includes(filter)"
-            (click)="toggleFilter(filter)"
-          >
-            {{ filter | catalog }}
-          </button>
-        }
-      </div>
       <div class="sheet-list">
         @for (salon of nearbySalons; track salon.id) {
           <ng-container *ngTemplateOutlet="offerCard; context: { $implicit: salon, index: -1 }" />
@@ -290,7 +245,7 @@
 
 @if (filterOpen()) {
   <app-filter-sheet
-    [side]="true"
+    [side]="wide()"
     [filters]="applied()"
     [tags]="allTags()"
     [neighborhoods]="neighborhoods()"

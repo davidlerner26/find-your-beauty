@@ -2,7 +2,6 @@ import { mapPlaces, nearestPlace, placesOf } from '../../utils/work-places';
 import { ArtistDetails } from '../artist-details/artist-details';
 import { ClientCity } from '../../services/client-city';
 import { areasWith } from '../../models/service-areas';
-import { ChipsRow } from '../../components/chips-row/chips-row';
 import { FilterSheet } from '../../components/filter-sheet/filter-sheet';
 import {
   countFilters,
@@ -40,16 +39,13 @@ import { UserLocation } from '../../services/user-location';
 import {
   photoPositions,
   hasLocation,
-  categoryOfService,
   SERVICE_NAMES,
   ServiceCategory,
-  servicePartsOf,
   shortLocationLabel,
 } from '../../models/professional';
 import { distanceKm, formatDistance } from '../../utils/geo';
 import { nearbyOrder } from '../../utils/nearby';
 import { environment } from '../../../environments/environment';
-import { INTL_LOCALE } from '../../utils/locale';
 import { dotsWindow } from '../../utils/photo-dots';
 import { T } from '../../utils/texts';
 import { CatalogPipe } from '../../utils/catalog.pipe';
@@ -76,7 +72,6 @@ let lastSelectedId: string | null = null;
     ProBadge,
     ArtistDetails,
     CarouselArrows,
-    ChipsRow,
     CatalogPipe,
     ReviewsLabelPipe,
     NgTemplateOutlet,
@@ -151,14 +146,9 @@ export class Explore implements OnInit {
   readonly service = input<string>();
   // Categories that were selected on the home page (?categories=Maquiagem,Cabelo)
   readonly categories = input<string>();
-  // Every chip starts selected, unless a tag came from the home page
-  protected readonly activeFilters = signal<string[]>([...this.filters]);
-  // The services under the chips of the categories: none chosen means every service
-  protected readonly activeServices = signal<string[]>([]);
   protected readonly selected = signal(-1);
 
-  // ----- Wide screens: the filters are in a card on the right (the same as the search), opened by a button. On phones the chips
-  // above the list stay.
+  // ----- The filters are in a card (a side card on wide screens, a sheet on phones), the same as the search, opened by a button.
   protected readonly wide = wideScreen();
   protected readonly filterOpen = signal(false);
   protected readonly applied = signal<Filters>(noFilters());
@@ -190,7 +180,6 @@ export class Explore implements OnInit {
 
   private restored = false;
   private centeredFallback = false;
-  private chipShown = false;
   // The professional the map already went to (the effects below run again when the position of the user arrives or
   // changes, and they must not take the map back from the user)
   private centeredFor: string | null = null;
@@ -208,32 +197,14 @@ export class Explore implements OnInit {
       const category = (Object.keys(SERVICE_NAMES) as ServiceCategory[]).find((key) =>
         SERVICE_NAMES[key].includes(service),
       );
-      if (chosen.length) this.activeFilters.set(chosen);
-      else if (category) this.activeFilters.set([category]);
-      this.activeServices.set([service]);
-      // On a wide screen there are no chips: the same choice goes to the filters
       this.term.set(service);
       const tags = chosen.length ? chosen : category ? [category] : [];
       if (tags.length < this.filters.length) this.applied.update((all) => ({ ...all, tags }));
     });
 
-    // The chip of the service that came from the home page is brought into view, once the chips are there
-    effect(() => {
-      if (!this.service() || !this.serviceTags().length || this.chipShown) return;
-      this.chipShown = true;
-      setTimeout(
-        () =>
-          this.host.nativeElement
-            .querySelector('.filter.small.active')
-            ?.scrollIntoView({ inline: 'center', block: 'nearest' }),
-        0,
-      );
-    });
-
     effect(() => {
       const tag = this.tag();
       if (tag && this.filters.includes(tag)) {
-        this.activeFilters.set([tag]);
         this.applied.update((all) => ({ ...all, tags: [tag] }));
       }
     });
@@ -311,60 +282,13 @@ export class Explore implements OnInit {
     this.loader.load().then(() => this.loaded.set(true));
   }
 
-  // The services offered by the professionals of the list (the ones with an address and the ones that go to the home), in the
-  // chosen categories
-  protected readonly serviceTags = computed(() => {
-    const categories = this.activeFilters();
-    const names = new Set<string>();
-    for (const salon of this.city.published()) {
-      for (const service of salon.services) {
-        if (categories.includes(service.category)) names.add(service.name);
-        // The halves of a combo are services of makeup and of hair too
-        for (const part of servicePartsOf(service.name)) {
-          if (part !== service.name && categories.includes(categoryOfService(part)))
-            names.add(part);
-        }
-      }
-    }
-    return [...names].sort((a, b) => a.localeCompare(b, INTL_LOCALE));
-  });
-
-  protected toggleService(name: string) {
-    this.activeServices.update((all) =>
-      all.includes(name) ? all.filter((n) => n !== name) : [...all, name],
-    );
-    this.selected.set(-1);
-  }
-
   protected get visibleSalons() {
-    const wide = this.wide();
-    const active = this.activeFilters();
-    const services = this.activeServices().filter((name) => this.serviceTags().includes(name));
     const user = this.userPosition();
-
-    // The chips are for phones (on a wide screen the filters are the ones of the card)
-    const chosen = this.city
-      .published()
-      // With every chip selected nothing is filtered out, even professionals with other tags
-      .filter(
-        (salon) =>
-          wide ||
-          active.length === this.filters.length ||
-          salon.tags.some((tag) => active.includes(tag)),
-      )
-      // A service chosen under the chips: only who offers one of them
-      .filter(
-        (salon) =>
-          wide ||
-          !services.length ||
-          salon.services.some((service) =>
-            servicePartsOf(service.name).some((part) => services.includes(part)),
-          ),
-      );
+    const chosen = this.city.published();
 
     // The filters of the search (day, neighborhood, place, rating, distance, order...). Without an order chosen: the best rating.
-    const filters = wide ? this.applied() : noFilters();
-    const found = search(chosen, wide ? this.term() : '', filters, user);
+    const filters = this.applied();
+    const found = search(chosen, this.term(), filters, user);
     const ordered = filters.sort ? found : [...found].sort((a, b) => b.rating - a.rating);
 
     // Everybody that passes is in the list. The ones that only go to the home have no place: no pin on the map, no distance.
@@ -478,15 +402,6 @@ export class Explore implements OnInit {
 
   protected photoLoaded(url: string) {
     this.loadedPhotos.update((urls) => (urls.includes(url) ? urls : [...urls, url]));
-  }
-
-  // At least one chip always stays selected
-  protected toggleFilter(filter: string) {
-    this.activeFilters.update((filters) => {
-      if (!filters.includes(filter)) return [...filters, filter];
-      return filters.length > 1 ? filters.filter((f) => f !== filter) : filters;
-    });
-    this.selected.set(-1);
   }
 
   // The pin on the map: wide screens open the page of the professional (the card); phones select the card in the carousel

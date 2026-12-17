@@ -38,42 +38,6 @@
   cursor: pointer;
 }
 
-.filters {
-  position: absolute;
-  // Same row as before the round buttons moved above the cards
-  top: 1.9rem;
-  left: 1.5rem;
-  right: 1.5rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-}
-
-.filter-row {
-  display: flex;
-  gap: 0.75rem;
-  overflow-x: auto;
-}
-
-.filter.small {
-  padding: 0.4rem 1rem;
-  font-size: 0.85rem;
-}
-
-.filter {
-  flex: none;
-  padding: 0.6rem 2rem;
-  border: 1.5px solid var(--border);
-  border-radius: var(--radius-pill);
-  background: #fff;
-  font-size: 1rem;
-  cursor: pointer;
-
-  &.active {
-    @include selected;
-  }
-}
-
 .bottom {
   position: absolute;
   left: 0;
@@ -305,13 +269,6 @@
   background: var(--border);
 }
 
-.sheet-filters {
-  display: flex;
-  gap: 0.75rem;
-  overflow-x: auto;
-  padding: 0 1.5rem 1.25rem;
-}
-
 .sheet-list {
   flex: 1;
   overflow-y: auto;
@@ -367,18 +324,6 @@
     box-shadow: 4px 0 18px rgba(0, 0, 0, 0.08);
     pointer-events: auto;
     z-index: 2;
-  }
-
-  // The row of services takes the width of the map (up to the margin on the right): the rest is reached with the arrows
-  .tags-box {
-    max-width: none;
-  }
-
-  // The filters float over the map
-  .filters {
-    left: calc(#{$panel} + 1.5rem);
-    top: 1.5rem;
-    z-index: 1;
   }
 
   // The button of the list is not needed: the list is always there. The button of the location stays on the map.

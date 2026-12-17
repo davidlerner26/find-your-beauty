@@ -6,7 +6,7 @@ test.beforeEach(async () => {
   await seed();
 });
 
-// Wide screens (the desktop project): "Buscar profissionais" leads to the map, which has a button with the filters of the search
+// "Buscar profissionais" leads to the map, which has a button with the filters of the search
 test.describe('the filters of the screen of the map (wide screens)', () => {
   test('"Buscar profissionais" leads to the map, without the chips of the filters', async ({
     page,
@@ -72,5 +72,19 @@ test.describe('the filters of the screen of the map (wide screens)', () => {
     await pill.click();
     await expect(pill).toHaveCount(0);
     await expect(page.locator('.results .offer')).toContainText([PRO.name, PRO_HOME.name]);
+  });
+});
+
+// Phones: the same button of the filters, and no chips of categories
+test.describe('the filters of the screen of the map (phones)', () => {
+  test.use({ viewport: { width: 390, height: 800 } });
+
+  test('shows the button of the filters, without chips', async ({ page }) => {
+    await page.goto('/explorar');
+    await page.getByRole('button', { name: 'Agora não' }).click();
+
+    await expect(page.getByRole('button', { name: 'Filtros' })).toBeVisible();
+    await expect(page.locator('.filters')).toHaveCount(0);
+    await expect(page.locator('.filter')).toHaveCount(0);
   });
 });

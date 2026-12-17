@@ -28,12 +28,42 @@ h2 {
   gap: 0.75rem;
 }
 
+// ----- Entrance: the backdrop fades in and the sheet comes up from the bottom (the same as the list of the map screen)
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes slide-up {
+  from {
+    transform: translate(-50%, 100%);
+  }
+}
+
+// The window of a wide screen comes up a little while it fades in
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 1.5rem);
+  }
+}
+
+// The side card of the map screen comes in from the right
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(2rem);
+  }
+}
+
 // ----- filter sheet
 .backdrop {
   position: fixed;
   inset: 0;
   z-index: 20;
   background: rgba(0, 0, 0, 0.4);
+  animation: fade-in 0.3s ease-out;
 }
 
 .sheet {
@@ -50,6 +80,7 @@ h2 {
   padding: 0.75rem 1.5rem 1.5rem;
   border-radius: 28px 28px 0 0;
   background: #fff;
+  animation: slide-up 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .handle {
@@ -232,6 +263,7 @@ h2 {
     padding: 1.5rem 2rem 2rem;
     border-radius: 24px;
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    animation: pop-in 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
 
   // On the screen of the map: a card on the right, over the map (the map stays visible on its side)
@@ -247,6 +279,7 @@ h2 {
     transform: none;
     border-radius: 20px;
     box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+    animation: slide-in-right 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
 
   .sheet.side + .backdrop,
@@ -256,5 +289,12 @@ h2 {
 
   .sheet.side .handle {
     display: none;
+  }
+}
+
+@include reduced-motion {
+  .sheet,
+  .backdrop {
+    animation: none;
   }
 }

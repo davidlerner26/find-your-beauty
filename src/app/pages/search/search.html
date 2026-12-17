@@ -65,9 +65,13 @@
       @for (item of results(); track item.id) {
         <ng-container *ngTemplateOutlet="card; context: { $implicit: item }" />
       } @empty {
-        <p i18n class="empty muted">
-          Nenhum profissional encontrado. Tente outra busca ou mude os filtros.
-        </p>
+        @if (professionals.status() === 'loading') {
+          <app-spinner />
+        } @else {
+          <p i18n class="empty muted">
+            Nenhum profissional encontrado. Tente outra busca ou mude os filtros.
+          </p>
+        }
       }
     </div>
   } @else {
@@ -110,7 +114,11 @@
       @for (item of suggestions(); track item.id) {
         <ng-container *ngTemplateOutlet="card; context: { $implicit: item }" />
       } @empty {
-        <p i18n class="empty muted">Ainda não há profissionais.</p>
+        @if (professionals.status() === 'loading') {
+          <app-spinner />
+        } @else {
+          <p i18n class="empty muted">Ainda não há profissionais.</p>
+        }
       }
     </div>
   }

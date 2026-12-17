@@ -178,76 +178,79 @@
         </button>
       </div>
     </div>
-    <div class="offers" [class.carousel]="nearbyView.mode() === 'carousel'">
-      @for (offer of nearbyOffers(); track offer.id) {
-        <article class="offer" [routerLink]="['/explorar', offer.id]">
-          <div class="offer-image">
-            <div
-              #photosEl
-              class="photos"
-              tabindex="0"
-              role="group"
-              [attr.aria-label]="offer.name"
-              (scroll)="onPhotosScroll($event, 'near-' + offer.id)"
-            >
-              @for (photo of offer.photos; track photo; let i = $index) {
-                <div class="slide">
-                  @if (!loadedPhotos().includes(photo)) {
-                    <app-spinner class="loading" [small]="true" />
-                  }
-                  <img
-                    [src]="photo"
-                    [alt]="offer.name"
-                    loading="lazy"
-                    [style.object-position]="offer.positions[i] | focus"
-                    (load)="photoLoaded(photo)"
-                    (error)="photoLoaded(photo)"
-                  />
-                </div>
-              }
-            </div>
-            @if (offer.photos.length > 1) {
-              <app-carousel-arrows [target]="photosEl" />
-              <div class="dots" aria-hidden="true">
-                @for (
-                  dot of dotsOf(offer.photos.length, photoIndex()['near-' + offer.id] ?? 0);
-                  track dot.index
-                ) {
-                  <span [class.on]="dot.on" [class.small]="dot.small"></span>
+    @if (professionals.status() === 'loading' && !nearbyOffers().length) {
+      <app-spinner />
+    } @else {
+      <div class="offers" [class.carousel]="nearbyView.mode() === 'carousel'">
+        @for (offer of nearbyOffers(); track offer.id) {
+          <article class="offer" [routerLink]="['/explorar', offer.id]">
+            <div class="offer-image">
+              <div
+                #photosEl
+                class="photos"
+                tabindex="0"
+                role="group"
+                [attr.aria-label]="offer.name"
+                (scroll)="onPhotosScroll($event, 'near-' + offer.id)"
+              >
+                @for (photo of offer.photos; track photo; let i = $index) {
+                  <div class="slide">
+                    @if (!loadedPhotos().includes(photo)) {
+                      <app-spinner class="loading" [small]="true" />
+                    }
+                    <img
+                      [src]="photo"
+                      [alt]="offer.name"
+                      loading="lazy"
+                      [style.object-position]="offer.positions[i] | focus"
+                      (load)="photoLoaded(photo)"
+                      (error)="photoLoaded(photo)"
+                    />
+                  </div>
                 }
               </div>
-            }
-            @if (favorites.available()) {
-              <button
-                type="button"
-                class="heart"
-                [attr.aria-label]="t.favorite(favorites.has(offer.id))"
-                (click)="toggleFavorite($event, offer.id)"
-              >
-                <mat-icon [class.filled]="favorites.has(offer.id)">favorite</mat-icon>
-              </button>
-            }
-            @if (offer.distance) {
-              <span class="distance">{{ offer.distance }}</span>
-            }
-          </div>
-          <div class="offer-info">
-            <p class="tags">{{ offer.tagList | catalog }}</p>
-            <h3>
-              <a class="name" [routerLink]="['/explorar', offer.id]">{{ offer.name }}</a>
-              <app-pro-badge [pro]="offer.pro" />
-            </h3>
-            <p class="muted">{{ offer.address }}</p>
-            <p class="rating">
-              <mat-icon class="star filled">star</mat-icon> <strong>{{ offer.rating }}</strong> ({{
-                offer.reviews
-              }}
-              {{ offer.reviews | reviewsLabel }})
-            </p>
-          </div>
-        </article>
-      }
-    </div>
+              @if (offer.photos.length > 1) {
+                <app-carousel-arrows [target]="photosEl" />
+                <div class="dots" aria-hidden="true">
+                  @for (
+                    dot of dotsOf(offer.photos.length, photoIndex()['near-' + offer.id] ?? 0);
+                    track dot.index
+                  ) {
+                    <span [class.on]="dot.on" [class.small]="dot.small"></span>
+                  }
+                </div>
+              }
+              @if (favorites.available()) {
+                <button
+                  type="button"
+                  class="heart"
+                  [attr.aria-label]="t.favorite(favorites.has(offer.id))"
+                  (click)="toggleFavorite($event, offer.id)"
+                >
+                  <mat-icon [class.filled]="favorites.has(offer.id)">favorite</mat-icon>
+                </button>
+              }
+              @if (offer.distance) {
+                <span class="distance">{{ offer.distance }}</span>
+              }
+            </div>
+            <div class="offer-info">
+              <p class="tags">{{ offer.tagList | catalog }}</p>
+              <h3>
+                <a class="name" [routerLink]="['/explorar', offer.id]">{{ offer.name }}</a>
+                <app-pro-badge [pro]="offer.pro" />
+              </h3>
+              <p class="muted">{{ offer.address }}</p>
+              <p class="rating">
+                <mat-icon class="star filled">star</mat-icon>
+                <strong>{{ offer.rating }}</strong> ({{ offer.reviews }}
+                {{ offer.reviews | reviewsLabel }})
+              </p>
+            </div>
+          </article>
+        }
+      </div>
+    }
   </section>
 </main>
 

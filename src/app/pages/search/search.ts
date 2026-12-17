@@ -1,3 +1,4 @@
+import { Spinner } from '../../components/spinner/spinner';
 import { MatIconModule } from '@angular/material/icon';
 import { Component, computed, effect, input, signal, inject } from '@angular/core';
 import { areaLabel, areaOfKey } from '../../models/service-areas';
@@ -34,6 +35,7 @@ import { SearchStore } from './search.store';
     RouterLink,
     NgTemplateOutlet,
     MatIconModule,
+    Spinner,
   ],
   templateUrl: './search.html',
   styleUrl: './search.scss',

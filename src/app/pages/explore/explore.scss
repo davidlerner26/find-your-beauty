@@ -74,7 +74,8 @@
 .offer {
   flex: 0 0 min(24rem, calc(100vw - 5rem));
   display: flex;
-  min-height: 9.5rem;
+  // The photo on the first line, the rest of the card on the second
+  flex-direction: column;
   border-radius: var(--radius);
   overflow: hidden;
   background: #fff;
@@ -89,7 +90,9 @@
 
 .offer-image {
   position: relative;
-  width: 9rem;
+  width: 100%;
+  // Shorter on the carousel over the map, so the map still shows; the list is taller (below)
+  height: 9rem;
   flex: none;
   overflow: hidden;
   background-color: var(--primary-light);
@@ -282,6 +285,10 @@
     flex: none;
   }
 
+  .offer-image {
+    height: 13rem;
+  }
+
   .muted {
     padding: 1rem 0;
   }
@@ -353,9 +360,6 @@
 
   .offer {
     flex: none;
-    // The photo on the first line, the rest of the card on the second
-    flex-direction: column;
-    min-height: 0;
     transition: box-shadow 0.2s;
 
     &:hover {

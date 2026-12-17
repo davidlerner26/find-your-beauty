@@ -35,9 +35,13 @@ export const placesOf = (professional: WithPlaces): WorkPlace[] =>
         ...(professional.moreAddresses ?? []),
       ].filter((place) => !!place.address);
 
-const onMap = ({ position }: WorkPlace) => position.lat !== 0 || position.lng !== 0;
+export const onMap = ({ position }: WorkPlace) => position.lat !== 0 || position.lng !== 0;
 
 // The address closest to the client (the first one when the position of the client is not known)
+// The addresses that have a place on the map (the ones to draw as pins); never empty for a professional with an address
+export const mapPlaces = (professional: WithPlaces): WorkPlace[] =>
+  placesOf(professional).filter(onMap);
+
 export const nearestPlace = (professional: WithPlaces, user: Point | null): WorkPlace => {
   const first = { address: professional.address, position: professional.position };
   if (!user) return first;

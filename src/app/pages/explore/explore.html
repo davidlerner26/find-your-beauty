@@ -33,12 +33,14 @@
       @for (salon of visibleSalons; track salon.name; let i = $index) {
         <!-- The pin is for who has an address; who only goes to the home has none -->
         @if (salon.located) {
-          <map-marker
-            [position]="salon.position"
-            [icon]="markerIcon(i, salon.pro)"
-            [options]="salon.pro && proOn ? proMarker : {}"
-            (mapClick)="onPin(i, salon.id)"
-          />
+          @for (pin of salon.pins; track $index) {
+            <map-marker
+              [position]="pin"
+              [icon]="markerIcon(i, salon.pro)"
+              [options]="salon.pro && proOn ? proMarker : {}"
+              (mapClick)="onPin(i, salon.id)"
+            />
+          }
         }
       }
     </google-map>

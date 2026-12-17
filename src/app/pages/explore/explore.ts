@@ -1,4 +1,4 @@
-import { nearestPlace, placesOf } from '../../utils/work-places';
+import { mapPlaces, nearestPlace, placesOf } from '../../utils/work-places';
 import { ArtistDetails } from '../artist-details/artist-details';
 import { ClientCity } from '../../services/client-city';
 import { areasWith } from '../../models/service-areas';
@@ -27,6 +27,7 @@ import {
   OnInit,
   signal,
   inject,
+  viewChild,
 } from '@angular/core';
 import { GoogleMap, MapCircle, MapMarker } from '@angular/google-maps';
 import { Spinner } from '../../components/spinner/spinner';
@@ -111,6 +112,7 @@ export class Explore implements OnInit {
   });
   protected readonly userPosition = computed(() => this.userLocation.position());
   protected readonly zoom = 14;
+  private readonly map = viewChild(GoogleMap);
   protected readonly mapOptions: google.maps.MapOptions = {
     disableDefaultUI: true,
     clickableIcons: false,
@@ -372,6 +374,10 @@ export class Explore implements OnInit {
         ...salon,
         located,
         position: place.position,
+        // Every address is a pin (the closest one is the one of the card)
+        pins: mapPlaces(salon).length
+          ? mapPlaces(salon).map((item) => item.position)
+          : [place.position],
         address: shortLocationLabel({ ...salon, address: place.address }),
         // Work photos (the profile photo when there is no gallery)
         photos: salon.gallery.length ? salon.gallery : [salon.image],
@@ -549,12 +555,25 @@ export class Explore implements OnInit {
     const salon = this.visibleSalons[index];
     if (!salon) return;
     if (salon.located) {
-      this.center.set({ ...salon.position });
+      this.showPins(salon.pins);
       return;
     }
     const user = this.userLocation.position();
     if (user) this.center.set({ ...user });
     else void this.locateMe();
+  }
+
+  // The map shows all the pins of a professional: one pin is centered, more than one are fitted in the screen
+  private showPins(pins: google.maps.LatLngLiteral[]) {
+    const map = this.map();
+    if (pins.length < 2 || !map) {
+      this.center.set({ ...pins[0] });
+      return;
+    }
+    const bounds = new google.maps.LatLngBounds();
+    pins.forEach((pin) => bounds.extend(pin));
+    this.center.set(bounds.getCenter().toJSON());
+    map.fitBounds(bounds, 90);
   }
 
   // The id of the selected professional (none: null). The cards of the list are marked by it, not by their position: the list

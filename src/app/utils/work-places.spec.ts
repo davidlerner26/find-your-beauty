@@ -1,4 +1,4 @@
-import { hasUnfinishedPlace, nearestPlace, placesOf, toWorkPlaces } from './work-places';
+import { hasUnfinishedPlace, mapPlaces, nearestPlace, placesOf, toWorkPlaces } from './work-places';
 
 const botafogo = { address: 'Rua A - Botafogo', position: { lat: -22.95, lng: -43.18 } };
 const recreio = { address: 'Rua B - Recreio', position: { lat: -23.02, lng: -43.46 } };
@@ -8,6 +8,12 @@ describe('work places', () => {
   it('lists every address, and none for who only goes to the home', () => {
     expect(placesOf(pro)).toEqual([botafogo, recreio]);
     expect(placesOf({ ...pro, serviceMode: 'home' })).toEqual([]);
+  });
+
+  it('draws a pin for every address that has a place on the map', () => {
+    expect(mapPlaces(pro)).toEqual([botafogo, recreio]);
+    const unplaced = { address: 'Rua C', position: { lat: 0, lng: 0 } };
+    expect(mapPlaces({ ...pro, moreAddresses: [unplaced] })).toEqual([botafogo]);
   });
 
   it('takes the address closest to the client', () => {

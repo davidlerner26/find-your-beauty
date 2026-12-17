@@ -46,6 +46,7 @@ import {
   shortLocationLabel,
 } from '../../models/professional';
 import { distanceKm, formatDistance } from '../../utils/geo';
+import { nearbyOrder } from '../../utils/nearby';
 import { environment } from '../../../environments/environment';
 import { INTL_LOCALE } from '../../utils/locale';
 import { dotsWindow } from '../../utils/photo-dots';
@@ -362,7 +363,7 @@ export class Explore implements OnInit {
     const ordered = filters.sort ? found : [...found].sort((a, b) => b.rating - a.rating);
 
     // Everybody that passes is in the list. The ones that only go to the home have no place: no pin on the map, no distance.
-    return ordered.map((card) => {
+    const salons = ordered.map((card) => {
       const salon = this.professionals.byId(card.id)!;
       const located = hasLocation(salon);
       // With more than one address, the pin and the card are the closest one
@@ -377,8 +378,11 @@ export class Explore implements OnInit {
         positions: photoPositions(salon),
         distance: user && located ? formatDistance(distanceKm(user, place.position)) : null,
         km: user && located ? distanceKm(user, place.position) : null,
+        distanceKm: user && located ? distanceKm(user, place.position) : null,
       };
     });
+    // Without an order chosen: the near ones, the ones that go to the home, the far ones (as on the home)
+    return filters.sort ? salons : nearbyOrder(salons);
   }
 
   // The list of the round button shows the same professionals, in the same order, as the carousel (the pins are only for the

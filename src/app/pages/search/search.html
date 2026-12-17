@@ -50,15 +50,18 @@
   </form>
 
   @if (searching()) {
-    <p i18n class="count-label muted">
-      {{ results().length }}
-      @if (results().length === 1) {
-        resultado
-      } @else {
-        resultados
-      }
-    </p>
-    <div class="list">
+    <div class="count-row">
+      <p i18n class="count-label muted">
+        {{ results().length }}
+        @if (results().length === 1) {
+          resultado
+        } @else {
+          resultados
+        }
+      </p>
+      <ng-container *ngTemplateOutlet="viewSwitch" />
+    </div>
+    <div class="list" [class.carousel]="view.mode() === 'carousel'">
       @for (item of results(); track item.id) {
         <ng-container *ngTemplateOutlet="card; context: { $implicit: item }" />
       } @empty {
@@ -99,8 +102,11 @@
       </div>
     }
 
-    <h2 i18n>Profissionais</h2>
-    <div class="list">
+    <div class="count-row">
+      <h2 i18n>Profissionais</h2>
+      <ng-container *ngTemplateOutlet="viewSwitch" />
+    </div>
+    <div class="list" [class.carousel]="view.mode() === 'carousel'">
       @for (item of suggestions(); track item.id) {
         <ng-container *ngTemplateOutlet="card; context: { $implicit: item }" />
       } @empty {
@@ -109,6 +115,32 @@
     </div>
   }
 </div>
+
+<!-- How the cards are laid out: one under the other (default) or a carousel -->
+<ng-template #viewSwitch>
+  <div class="view-switch" role="group" i18n-aria-label aria-label="Modo de exibição">
+    <button
+      type="button"
+      [class.on]="view.mode() === 'list'"
+      [attr.aria-pressed]="view.mode() === 'list'"
+      [attr.aria-label]="t.viewList"
+      [title]="t.viewList"
+      (click)="view.set('list')"
+    >
+      <mat-icon>view_agenda</mat-icon>
+    </button>
+    <button
+      type="button"
+      [class.on]="view.mode() === 'carousel'"
+      [attr.aria-pressed]="view.mode() === 'carousel'"
+      [attr.aria-label]="t.viewCarousel"
+      [title]="t.viewCarousel"
+      (click)="view.set('carousel')"
+    >
+      <mat-icon>view_carousel</mat-icon>
+    </button>
+  </div>
+</ng-template>
 
 <ng-template #card let-item>
   <a class="result" [routerLink]="['/explorar', item.id]">

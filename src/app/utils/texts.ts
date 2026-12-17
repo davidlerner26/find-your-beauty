@@ -1,6 +1,8 @@
 // Texts that go in attributes of the templates (aria-label, alt, placeholder, title): a template can't translate
 // them when they depend on the state of the screen, so they are written here
 export const T = {
+  viewList: $localize`Ver em lista`,
+  viewCarousel: $localize`Ver em carrossel`,
   favorite: (on: boolean) => (on ? $localize`Remover dos favoritos` : $localize`Favoritar`),
   copyLink: (copied: boolean) => (copied ? $localize`Link copiado` : $localize`Copiar link`),
   copyAddress: (copied: boolean) =>

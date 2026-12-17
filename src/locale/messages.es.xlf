@@ -6857,6 +6857,18 @@
           <context context-type="linenumber">87,93</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="2233440489279946114" datatype="html">
+        <source>Modo de exibição</source>
+        <target>Modo de visualización</target>
+      </trans-unit>
+      <trans-unit id="4208544109075082740" datatype="html">
+        <source>Ver em lista</source>
+        <target>Ver como lista</target>
+      </trans-unit>
+      <trans-unit id="2093107596782167405" datatype="html">
+        <source>Ver em carrossel</source>
+        <target>Ver como carrusel</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

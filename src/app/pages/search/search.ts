@@ -7,6 +7,7 @@ import { ReviewsLabelPipe } from '../../utils/reviews-label.pipe';
 import { PricePipe } from '../../utils/price.pipe';
 import { Location, NgTemplateOutlet } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { CardsView } from '../../services/cards-view';
 import { Favorites } from '../../services/favorites';
 import { Professionals } from '../../services/professionals';
 import { CarouselArrows } from '../../components/carousel-arrows/carousel-arrows';
@@ -70,6 +71,8 @@ export class Search {
   protected query = '';
 
   // Photo being shown in the card of each result (for the dots)
+  // How the cards are shown: one under the other, or a carousel
+  protected readonly view = inject(CardsView);
   protected readonly photoIndex = signal<Record<string, number | undefined>>({});
 
   protected onPhotosScroll(event: Event, id: string) {

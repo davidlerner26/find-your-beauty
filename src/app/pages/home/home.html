@@ -152,10 +152,33 @@
   </section>
 
   <section>
-    <div class="section-head">
+    <div class="section-head with-switch">
       <h2 i18n>Profissionais próximos</h2>
+      <!-- How the cards are laid out: one under the other (default) or a carousel -->
+      <div class="view-switch" role="group" i18n-aria-label aria-label="Modo de exibição">
+        <button
+          type="button"
+          [class.on]="nearbyView.mode() === 'list'"
+          [attr.aria-pressed]="nearbyView.mode() === 'list'"
+          [attr.aria-label]="t.viewList"
+          [title]="t.viewList"
+          (click)="nearbyView.set('list')"
+        >
+          <mat-icon>view_agenda</mat-icon>
+        </button>
+        <button
+          type="button"
+          [class.on]="nearbyView.mode() === 'carousel'"
+          [attr.aria-pressed]="nearbyView.mode() === 'carousel'"
+          [attr.aria-label]="t.viewCarousel"
+          [title]="t.viewCarousel"
+          (click)="nearbyView.set('carousel')"
+        >
+          <mat-icon>view_carousel</mat-icon>
+        </button>
+      </div>
     </div>
-    <div class="offers">
+    <div class="offers" [class.carousel]="nearbyView.mode() === 'carousel'">
       @for (offer of nearbyOffers(); track offer.id) {
         <article class="offer" [routerLink]="['/explorar', offer.id]">
           <div class="offer-image">

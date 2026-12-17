@@ -4,6 +4,7 @@ import { RouterLink } from '@angular/router';
 import { FocusPipe } from '../../utils/focus.pipe';
 import { ReviewsLabelPipe } from '../../utils/reviews-label.pipe';
 import { Component, computed, signal, inject } from '@angular/core';
+import { CardsView } from '../../services/cards-view';
 import { Favorites } from '../../services/favorites';
 import { Auth } from '../../services/auth';
 import { UserLocation } from '../../services/user-location';
@@ -115,6 +116,8 @@ export class Home {
 
   // Chips of "Mais buscados": both start selected and they can be selected together
   protected readonly interests = ['Maquiagem', 'Cabelo'];
+  // How the nearby professionals are shown: one card under the other, or a carousel
+  protected readonly nearbyView = inject(CardsView);
   protected readonly activeInterests = signal<string[]>([...this.interests]);
 
   // At least one chip always stays selected

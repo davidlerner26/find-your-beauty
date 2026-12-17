@@ -95,3 +95,36 @@
   color: var(--primary);
   cursor: pointer;
 }
+
+// The switch with two icon buttons (list / carousel) beside the title of a list of cards; the button that is on has `.on`
+@mixin view-switch {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.2rem;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-pill);
+
+  button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: var(--muted);
+    cursor: pointer;
+
+    mat-icon {
+      @include icon-size(1.4rem);
+    }
+
+    &.on {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+  }
+}

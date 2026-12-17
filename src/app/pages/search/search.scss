@@ -369,3 +369,47 @@ h2 {
     text-decoration: underline;
   }
 }
+
+// The title (or the count) and the switch on the same line
+.count-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 1.25rem 0 1rem;
+
+  h2,
+  .count-label {
+    margin: 0;
+  }
+
+  .view-switch {
+    @include view-switch;
+  }
+}
+
+// Carousel: the next card peeks in from the right edge of the screen
+.list.carousel {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  margin: 0 -1.5rem;
+  padding: 0 1.5rem 1rem;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0 1.5rem;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  .result {
+    flex: 0 0 min(19rem, calc(100vw - 5rem));
+    scroll-snap-align: start;
+  }
+
+  @include desktop {
+    margin: 0;
+    padding: 0 0 1rem;
+    scroll-padding: 0;
+  }
+}

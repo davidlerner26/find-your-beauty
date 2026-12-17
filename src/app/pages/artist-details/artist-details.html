@@ -268,11 +268,7 @@
               [attr.aria-label]="t.addService(isSelected(service), service.name)"
               (click)="$event.stopPropagation(); toggleService(service)"
             >
-              @if (isSelected(service)) {
-                −
-              } @else {
-                +
-              }
+              <mat-icon>{{ isSelected(service) ? 'remove' : 'add' }}</mat-icon>
             </button>
           </article>
         }

@@ -13,6 +13,7 @@ import { distanceKm, formatDistance } from '../../utils/geo';
 import { lowestPrice } from '../../utils/pricing';
 import { nearestPlace, placesOf } from '../../utils/work-places';
 import { isWorkingDay } from '../../utils/slots';
+import { nearbyOrder } from '../../utils/nearby';
 
 export type SortKey = 'price-asc' | 'rating' | 'distance' | 'price-desc';
 
@@ -175,6 +176,12 @@ export const search = (
   // No chosen order keeps the order of the catalog (Pro first, where the subscription exists: the sort is stable).
   // Without a price or a distance, a professional goes last.
   if (!sort) return proFirst ? found.sort((a, b) => Number(b.pro) - Number(a.pro)) : found;
+  // "Closest": the addresses near the client, then who goes to the client's home, then the addresses far away
+  if (sort === 'distance') {
+    return nearbyOrder(
+      found.map((card) => ({ ...card, located: hasLocation(card), distanceKm: card.km })),
+    );
+  }
   const last = (value: number | null, fallback: number) => value ?? fallback;
   return found.sort((a, b) => {
     switch (sort) {
@@ -184,8 +191,6 @@ export const search = (
         return last(b.minPrice, -Infinity) - last(a.minPrice, -Infinity) || 0;
       case 'rating':
         return b.rating - a.rating;
-      case 'distance':
-        return last(a.km, Infinity) - last(b.km, Infinity) || 0;
     }
   });
 };

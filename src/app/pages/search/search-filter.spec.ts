@@ -270,6 +270,20 @@ describe('search', () => {
     ]);
   });
 
+  it('sorts by distance: near addresses, then who goes to the home, then far addresses', () => {
+    const user = { lat: -22.9519, lng: -43.1837 };
+    const near = pro({ name: 'Near' });
+    const home = pro({ name: 'Home', serviceMode: 'home', rating: 5 });
+    // About 400 km away (São Paulo)
+    const far = pro({ name: 'Far', position: { lat: -23.55, lng: -46.63 } });
+
+    expect(names(search([far, home, near], '', filters({ sort: 'distance' }), user))).toEqual([
+      'Near',
+      'Home',
+      'Far',
+    ]);
+  });
+
   it('does not change the list it receives', () => {
     const input = [ana, bia, cris];
     search(input, '', filters({ sort: 'rating' }), null);

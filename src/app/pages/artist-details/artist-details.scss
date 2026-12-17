@@ -846,3 +846,25 @@ section > p,
     }
   }
 }
+
+// Very narrow phones (320px): the total and the two buttons must fit in one row
+@media (max-width: 360px) {
+  .book-bar {
+    padding-inline: 1rem;
+    gap: 0.5rem;
+  }
+
+  .book-actions {
+    gap: 0.5rem;
+  }
+
+  .chat {
+    width: 3.25rem;
+    padding: 0;
+  }
+
+  .book {
+    min-width: 0;
+    width: 5rem;
+  }
+}

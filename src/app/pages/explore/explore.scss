@@ -276,6 +276,8 @@
   flex: 1;
   overflow-y: auto;
   display: grid;
+  // Each card has the height of its content (with `auto` the cards of a list taller than the screen are squeezed)
+  grid-auto-rows: max-content;
   align-content: start;
   gap: 1rem;
   // Room for the menu of the app

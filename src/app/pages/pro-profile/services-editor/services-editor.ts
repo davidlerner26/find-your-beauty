@@ -91,15 +91,15 @@ export class ServicesEditor {
   // Photos of a service: the id of the service that is uploading
   protected readonly uploadingService = signal<string | null>(null);
 
-  // The name of a service was chosen: its duration starts as the average of the others, read now
+  // The name of a service was chosen: its duration starts as the average of the others, read now (0:00 when nobody offers it)
   protected async nameChosen(service: ServiceDraft, name: string) {
     service.name = name;
     if (!this.suggestDuration() || !name) return;
     try {
       const minutes = await this.admin.averageDuration(name);
-      // The choice may have changed while it was loading
-      if (minutes && service.name === name) {
-        service.duration = durationToText(minutes);
+      // The choice may have changed while it was loading. Nobody offers it yet: it starts at 0:00.
+      if (service.name === name) {
+        service.duration = durationToText(minutes ?? 0);
         this.changed.emit();
       }
     } catch (error) {

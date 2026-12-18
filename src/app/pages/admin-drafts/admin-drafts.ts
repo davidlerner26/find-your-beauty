@@ -63,6 +63,30 @@ export class AdminDrafts {
     }
   }
 
+  // Deletes the draft and its photos (the same as "Apagar perfil" of the page of the draft)
+  protected async remove(draft: ProfessionalDraft) {
+    if (
+      !confirm($localize`Apagar o perfil de ${draft.form.name}:name:? Isso não pode ser desfeito.`)
+    )
+      return;
+    this.working.set(draft.id);
+    this.error.set('');
+    try {
+      await this.drafts.remove(draft.id, [
+        draft.form.image,
+        ...draft.form.gallery,
+        ...draft.form.services.flatMap((service) => service.photos),
+      ]);
+      this.list.update((list) => list.filter((item) => item.id !== draft.id));
+      if (this.made()?.name === draft.form.name) this.made.set(null);
+    } catch (error) {
+      log.error('Failed to delete the draft', error);
+      this.error.set($localize`Não foi possível apagar o perfil.`);
+    } finally {
+      this.working.set(null);
+    }
+  }
+
   protected selectAll(event: Event) {
     (event.target as HTMLInputElement).select();
   }

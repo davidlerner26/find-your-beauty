@@ -54,20 +54,34 @@
               }
             }
           </a>
-          <button
-            i18n
-            type="button"
-            class="invite"
-            [disabled]="working() === draft.id"
-            (click)="makeLink(draft)"
-          >
-            <mat-icon>link</mat-icon>
-            @if (status(draft) === 'none') {
-              Gerar e copiar link
-            } @else {
-              Gerar novo link
-            }
-          </button>
+          <div class="actions">
+            <button
+              i18n
+              type="button"
+              class="invite"
+              [disabled]="working() === draft.id"
+              (click)="makeLink(draft)"
+            >
+              <mat-icon>link</mat-icon>
+              @if (status(draft) === 'none') {
+                Gerar e copiar link
+              } @else {
+                Gerar novo link
+              }
+            </button>
+            <button
+              i18n-aria-label
+              i18n-title
+              type="button"
+              class="delete"
+              aria-label="Apagar perfil"
+              title="Apagar perfil"
+              [disabled]="working() === draft.id"
+              (click)="remove(draft)"
+            >
+              <mat-icon>delete</mat-icon>
+            </button>
+          </div>
         </article>
       } @empty {
         <p i18n class="muted">Nenhum perfil criado ainda.</p>

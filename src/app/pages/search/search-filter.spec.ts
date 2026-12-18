@@ -148,6 +148,12 @@ describe('toCard', () => {
     expect(toCard(home, { lat: -22.9, lng: -43.1 }).km).toBeNull();
   });
 
+  it("says that who works at an address and at the client's home goes to the home too", () => {
+    expect(toCard(pro({ serviceMode: 'both' }), null).alsoHome).toBe(true);
+    expect(toCard(pro({ serviceMode: 'studio' }), null).alsoHome).toBe(false);
+    expect(toCard(pro({ serviceMode: 'home' }), null).alsoHome).toBe(false);
+  });
+
   it('shows the profile photo when there is no gallery', () => {
     expect(toCard(pro(), null).photos).toEqual(['ana.jpg']);
     expect(toCard(pro({ gallery: ['a.jpg', 'b.jpg'] }), null).photos).toEqual(['a.jpg', 'b.jpg']);

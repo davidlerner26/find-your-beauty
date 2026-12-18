@@ -241,6 +241,9 @@
                 <app-pro-badge [pro]="offer.pro" />
               </h3>
               <p class="muted">{{ offer.address }}</p>
+              @if (offer.alsoHome) {
+                <p i18n class="muted">Atendimento a domicílio</p>
+              }
               <p class="rating">
                 <mat-icon class="star filled">star</mat-icon>
                 <strong>{{ offer.rating }}</strong> ({{ offer.reviews }}

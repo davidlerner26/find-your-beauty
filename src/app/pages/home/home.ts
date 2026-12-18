@@ -56,6 +56,8 @@ type Salon = {
   distanceKm: number | null;
   // Has an address (on the map). The ones that only go to the client's home do not.
   located: boolean;
+  // Works at an address and also goes to the client's home (the card shows both)
+  alsoHome: boolean;
   // An active Pro subscription (the badge only shows where the subscription exists)
   pro: boolean;
 };
@@ -185,6 +187,7 @@ export class Home {
       distance: km === null ? null : formatDistance(km),
       distanceKm: km,
       located: hasLocation(professional),
+      alsoHome: professional.serviceMode === 'both',
       pro: isPro(professional),
     };
   }

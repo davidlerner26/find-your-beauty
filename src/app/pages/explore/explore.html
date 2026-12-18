@@ -221,6 +221,9 @@
         <span class="name-text">{{ salon.name }}</span> <app-pro-badge [pro]="salon.pro" />
       </h3>
       <p class="muted">{{ salon.address }}</p>
+      @if (salon.alsoHome) {
+        <p i18n class="muted">Atendimento a domicílio</p>
+      }
       <p class="rating">
         <mat-icon class="star filled">star</mat-icon> <strong>{{ salon.rating }}</strong> ({{
           salon.reviewsCount

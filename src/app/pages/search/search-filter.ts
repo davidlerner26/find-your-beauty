@@ -119,6 +119,8 @@ export const toCard = (professional: Professional, user: Point | null) => {
     address: locationLabel({ ...professional, address: place.address }),
     distance: km === null ? null : formatDistance(km),
     km,
+    // Works at an address and also goes to the client's home (the card shows both)
+    alsoHome: professional.serviceMode === 'both',
     // An active Pro subscription (the badge and the priority; the badge shows only where the subscription exists)
     pro: isPro(professional),
     // The cheapest service: "a partir de"

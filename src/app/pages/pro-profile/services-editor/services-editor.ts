@@ -10,6 +10,7 @@ import {
 } from '../../../models/professional';
 import { Admin } from '../../../services/admin';
 import { Photos } from '../../../services/photos';
+import { AutoGrow } from '../../../utils/auto-grow.directive';
 import { CatalogPipe } from '../../../utils/catalog.pipe';
 import { durationToText, maskDuration, parseDuration } from '../../../utils/duration';
 import { log } from '../../../utils/log';
@@ -30,7 +31,7 @@ import {
 // It edits the drafts the form hands it; saving is up to the form (it is told when something changed).
 @Component({
   selector: 'app-services-editor',
-  imports: [CatalogPipe, Spinner, FormsModule, TimeField],
+  imports: [AutoGrow, CatalogPipe, Spinner, FormsModule, TimeField],
   templateUrl: './services-editor.html',
   styleUrl: './services-editor.scss',
   // The screen of the admin (`simple`) is narrow: its cards are two for each line, filling it

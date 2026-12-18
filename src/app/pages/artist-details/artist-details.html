@@ -462,7 +462,7 @@
     <app-service-sheet
       [service]="service"
       [selected]="isSelected(service)"
-      (toggled)="toggleService(service)"
+      (toggled)="toggleService(service); detailId.set(null)"
       (closed)="detailId.set(null)"
     />
   }

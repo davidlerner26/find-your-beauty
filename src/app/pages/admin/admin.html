@@ -32,6 +32,22 @@
           <span i18n class="hint">{{ o.invites }} com link ativo</span>
         }
       </a>
+      <div class="stat">
+        <span class="icon"><mat-icon>event_available</mat-icon></span>
+        <span class="number">{{ counts()?.completedBookings ?? '–' }}</span>
+        <span i18n class="label">Agendamentos realizados</span>
+      </div>
+      <div class="stat">
+        <span class="icon"><mat-icon>event</mat-icon></span>
+        <span class="number">{{ counts()?.upcomingBookings ?? '–' }}</span>
+        <span i18n class="label">Agendamentos futuros</span>
+      </div>
+      <div class="stat">
+        <span class="icon"><mat-icon>group</mat-icon></span>
+        <span class="number">{{ counts()?.clients ?? '–' }}</span>
+        <span i18n class="label">Clientes</span>
+        <span i18n class="hint">contas que não são profissionais</span>
+      </div>
     </div>
   </section>
 

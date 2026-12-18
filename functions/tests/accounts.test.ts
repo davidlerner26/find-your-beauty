@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   anonymizedBooking,
+  clientsCount,
   confirmationMatches,
   DELETED_NAME,
   DELETED_UID,
@@ -8,6 +9,7 @@ import {
   isRecentLogin,
   matchesQuery,
   statusAfterDeletion,
+  upcomingCount,
 } from '../src/accounts';
 
 describe('matchesQuery', () => {
@@ -128,5 +130,19 @@ describe('isRecentLogin', () => {
   it('rejects a token without the time of the login', () => {
     expect(isRecentLogin(undefined, now)).toBe(false);
     expect(isRecentLogin('123', now)).toBe(false);
+  });
+});
+
+describe('clientsCount', () => {
+  it('counts the accounts that have no professional profile', () => {
+    expect(clientsCount(['a', 'b', 'c'], ['b'])).toBe(2);
+    expect(clientsCount([], ['b'])).toBe(0);
+  });
+});
+
+describe('upcomingCount', () => {
+  it('counts only the bookings that are still in the future', () => {
+    expect(upcomingCount([100, 200, null, 50], 100)).toBe(1);
+    expect(upcomingCount([], 100)).toBe(0);
   });
 });

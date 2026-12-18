@@ -1,5 +1,5 @@
 // The numbers of the dashboard of the admin, from what the admin can read (the professionals are public, the drafts
-// are for admins). Clients and bookings are closed by the Firestore rules, so they are not here.
+// are for admins). Clients and bookings are closed by the Firestore rules: their numbers come from a Cloud Function (`AdminCounts`).
 
 export type OverviewProfessional = {
   approved?: boolean;
@@ -8,6 +8,15 @@ export type OverviewProfessional = {
   published?: boolean;
   // An admin's own profile (set by hand): it is not counted as hidden
   admin?: boolean;
+};
+
+// What only the server can count (the clients' data and the bookings are closed to the browser)
+export type AdminCounts = {
+  // Accounts that are not professionals
+  clients: number;
+  completedBookings: number;
+  // Pending or confirmed, in the future
+  upcomingBookings: number;
 };
 
 export type OverviewDraft = { invited: boolean; inviteExpiresAt: number | null };

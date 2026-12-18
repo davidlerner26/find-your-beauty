@@ -6889,6 +6889,22 @@
         <source> Você ainda não tem conversas. Abra o perfil de um profissional para começar uma. </source>
         <target> Aún no tienes conversaciones. Abre el perfil de un profesional para iniciar una. </target>
       </trans-unit>
+      <trans-unit id="1280310606388332896" datatype="html">
+        <source>Agendamentos realizados</source>
+        <target>Citas realizadas</target>
+      </trans-unit>
+      <trans-unit id="1885195376358699042" datatype="html">
+        <source>Agendamentos futuros</source>
+        <target>Citas futuras</target>
+      </trans-unit>
+      <trans-unit id="7944595083423468556" datatype="html">
+        <source>Clientes</source>
+        <target>Clientes</target>
+      </trans-unit>
+      <trans-unit id="3221803524750478343" datatype="html">
+        <source>contas que não são profissionais</source>
+        <target>cuentas que no son profesionales</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

@@ -119,6 +119,46 @@ export type AccountRow = {
   createdAt: string;
 };
 
+// --- The numbers of the admin dashboard that the Firestore rules close to the browser ---
+
+// Clients are the accounts with a `users` document and no professional profile
+export const clientsCount = (userIds: string[], professionalIds: string[]) => {
+  const professionals = new Set(professionalIds);
+  return userIds.filter((id) => !professionals.has(id)).length;
+};
+
+// Open bookings (pending or confirmed) whose time has not come yet
+export const upcomingCount = (startsAt: (number | null)[], now: number) =>
+  startsAt.filter((time) => time !== null && time > now).length;
+
+export const adminCounts = onCall(PUBLIC, async (request) => {
+  await requireAdmin(request.auth?.uid);
+  const [users, professionals, completed, open] = await Promise.all([
+    db().collection('users').select().get(),
+    db().collection('professionals').select().get(),
+    db().collection('bookings').where('status', '==', 'completed').count().get(),
+    db()
+      .collection('bookings')
+      .where('status', 'in', ['pending', 'confirmed'])
+      .select('startsAt')
+      .get(),
+  ]);
+  return {
+    clients: clientsCount(
+      users.docs.map((d) => d.id),
+      professionals.docs.map((d) => d.id),
+    ),
+    completedBookings: completed.data().count,
+    upcomingBookings: upcomingCount(
+      open.docs.map((d) => {
+        const value = d.get('startsAt');
+        return typeof value?.toMillis === 'function' ? (value.toMillis() as number) : null;
+      }),
+      Date.now(),
+    ),
+  };
+});
+
 // The accounts that match the search (up to 20), with what they are in the app
 export const searchAccounts = onCall(PUBLIC, async (request) => {
   await requireAdmin(request.auth?.uid);

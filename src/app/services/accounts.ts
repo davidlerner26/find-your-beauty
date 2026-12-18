@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { httpsCallable } from 'firebase/functions';
+import { AdminCounts } from '../utils/admin-overview';
 import { AccountRow } from '../utils/accounts';
 import { functions } from './firebase';
 
@@ -13,6 +14,12 @@ export class Accounts {
       'searchAccounts',
     )({ query });
     return data.accounts;
+  }
+
+  // The numbers of the dashboard that the browser cannot read: clients and bookings
+  async counts() {
+    const { data } = await httpsCallable<void, AdminCounts>(functions, 'adminCounts')();
+    return data;
   }
 
   // Deletes the account with everything it has: Firestore, Storage and Authentication. `confirm` is what the admin

@@ -6,6 +6,8 @@ export type OverviewProfessional = {
   submitted?: boolean;
   rejected?: boolean;
   published?: boolean;
+  // An admin's own profile (set by hand): it is not counted as hidden
+  admin?: boolean;
 };
 
 export type OverviewDraft = { invited: boolean; inviteExpiresAt: number | null };
@@ -15,7 +17,7 @@ export type Overview = {
   professionals: number;
   // The ones clients can find
   published: number;
-  // Approved, but hidden or incomplete: clients do not find them
+  // Approved, but hidden or incomplete: clients do not find them (the profiles of admins are not counted)
   hidden: number;
   // Finished the sign up and wait for an admin
   pending: number;
@@ -36,7 +38,7 @@ export const overviewOf = (
   return {
     professionals: approved.length,
     published,
-    hidden: approved.length - published,
+    hidden: approved.filter((p) => p.published !== true && p.admin !== true).length,
     pending: professionals.filter(
       (p) => p.approved === false && p.submitted === true && p.rejected !== true,
     ).length,

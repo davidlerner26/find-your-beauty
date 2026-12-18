@@ -17,6 +17,16 @@ describe('overviewOf', () => {
     expect(overview.hidden).toBe(1);
   });
 
+  it('does not count the profiles of admins as hidden', () => {
+    const list = [
+      { approved: true, published: false },
+      { approved: true, published: false, admin: true },
+      { approved: true, published: false, admin: false },
+      { approved: true, published: true, admin: true },
+    ];
+    expect(overviewOf(list, []).hidden).toBe(2);
+  });
+
   it('counts the sign ups that wait for an admin, and the denied ones', () => {
     const overview = overviewOf(professionals, []);
     expect(overview.pending).toBe(1);

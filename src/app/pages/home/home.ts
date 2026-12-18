@@ -23,6 +23,7 @@ import {
 import { ClientCity } from '../../services/client-city';
 import { Professionals } from '../../services/professionals';
 import { distanceKm, formatDistance } from '../../utils/geo';
+import { addressLines } from '../../utils/work-places';
 import { dotsWindow } from '../../utils/photo-dots';
 import { T } from '../../utils/texts';
 import { environment } from '../../../environments/environment';
@@ -49,7 +50,8 @@ type Salon = {
   positions: (ImagePosition | undefined)[];
   // Work photos shown in the featured card (the profile photo when there is no gallery)
   photos: string[];
-  address: string;
+  // One line for each address of the professional
+  addresses: string[];
   rating: number;
   reviews: string;
   distance: string | null;
@@ -179,7 +181,7 @@ export class Home {
       imagePosition: professional.imagePosition,
       positions: photoPositions(professional),
       photos: professional.gallery.length ? professional.gallery : [professional.image],
-      address: shortLocationLabel(professional),
+      addresses: addressLines(professional, position, shortLocationLabel),
       rating: professional.rating,
       reviews: professional.reviewsCount,
       tags: professional.tags.join(' . '),

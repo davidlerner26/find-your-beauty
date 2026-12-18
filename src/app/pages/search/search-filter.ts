@@ -11,7 +11,7 @@ import { areaLabel, areasOf, worksIn } from '../../models/service-areas';
 import { catalogLabel } from '../../utils/catalog.pipe';
 import { distanceKm, formatDistance } from '../../utils/geo';
 import { lowestPrice } from '../../utils/pricing';
-import { nearestPlace, placesOf } from '../../utils/work-places';
+import { addressLines, nearestPlace, placesOf } from '../../utils/work-places';
 import { isWorkingDay } from '../../utils/slots';
 import { nearbyOrder } from '../../utils/nearby';
 
@@ -116,7 +116,7 @@ export const toCard = (professional: Professional, user: Point | null) => {
     positions: photoPositions(professional),
     // The photos of the work (the profile photo when there is no gallery), like the cards of the home
     photos: professional.gallery.length ? professional.gallery : [professional.image],
-    address: locationLabel({ ...professional, address: place.address }),
+    addresses: addressLines(professional, user, locationLabel),
     distance: km === null ? null : formatDistance(km),
     km,
     // Works at an address and also goes to the client's home (the card shows both)

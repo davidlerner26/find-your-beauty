@@ -197,7 +197,9 @@
       <h3>
         <span class="name-text">{{ item.name }}</span> <app-pro-badge [pro]="item.pro" />
       </h3>
-      <p class="muted address">{{ item.address }}</p>
+      @for (line of item.addresses; track $index) {
+        <p class="muted address">{{ line }}</p>
+      }
       @if (item.alsoHome) {
         <p i18n class="muted address">Atendimento a domicílio</p>
       }

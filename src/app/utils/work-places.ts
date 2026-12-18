@@ -42,6 +42,25 @@ export const onMap = ({ position }: WorkPlace) => position.lat !== 0 || position
 export const mapPlaces = (professional: WithPlaces): WorkPlace[] =>
   placesOf(professional).filter(onMap);
 
+// The lines of address of a card: one for each address, the closest to the client first (the order of the profile when the position
+// of the client is not known). `label` writes an address; who only goes to the home has one line, the label of the profile.
+export const addressLines = (
+  professional: WithPlaces,
+  user: Point | null,
+  label: (professional: WithPlaces) => string,
+): string[] => {
+  const places = placesOf(professional);
+  if (!places.length) return [label(professional)];
+  const ordered = user
+    ? [...places].sort(
+        (a, b) =>
+          (onMap(a) ? distanceKm(user, a.position) : Infinity) -
+          (onMap(b) ? distanceKm(user, b.position) : Infinity),
+      )
+    : places;
+  return ordered.map((place) => label({ ...professional, address: place.address }));
+};
+
 export const nearestPlace = (professional: WithPlaces, user: Point | null): WorkPlace => {
   const first = { address: professional.address, position: professional.position };
   if (!user) return first;

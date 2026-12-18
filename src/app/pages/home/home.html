@@ -101,7 +101,9 @@
               <a class="name" [routerLink]="['/explorar', salon.id]">{{ salon.name }}</a>
               <app-pro-badge [pro]="salon.pro" />
             </h3>
-            <p class="muted">{{ salon.address }}</p>
+            @for (line of salon.addresses; track $index) {
+              <p class="muted">{{ line }}</p>
+            }
             <p class="rating">
               <mat-icon class="star filled">star</mat-icon> <strong>{{ salon.rating }}</strong> ({{
                 salon.reviews
@@ -240,7 +242,9 @@
                 <a class="name" [routerLink]="['/explorar', offer.id]">{{ offer.name }}</a>
                 <app-pro-badge [pro]="offer.pro" />
               </h3>
-              <p class="muted">{{ offer.address }}</p>
+              @for (line of offer.addresses; track $index) {
+                <p class="muted">{{ line }}</p>
+              }
               @if (offer.alsoHome) {
                 <p i18n class="muted">Atendimento a domicílio</p>
               }

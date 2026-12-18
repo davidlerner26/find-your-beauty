@@ -1,4 +1,4 @@
-import { mapPlaces, nearestPlace, placesOf } from '../../utils/work-places';
+import { addressLines, mapPlaces, nearestPlace, placesOf } from '../../utils/work-places';
 import { ArtistDetails } from '../artist-details/artist-details';
 import { ClientCity } from '../../services/client-city';
 import { areasWith } from '../../models/service-areas';
@@ -305,7 +305,7 @@ export class Explore implements OnInit {
         pins: mapPlaces(salon).length
           ? mapPlaces(salon).map((item) => item.position)
           : [place.position],
-        address: shortLocationLabel({ ...salon, address: place.address }),
+        addresses: addressLines(salon, user, shortLocationLabel),
         // Work photos (the profile photo when there is no gallery)
         photos: salon.gallery.length ? salon.gallery : [salon.image],
         positions: photoPositions(salon),

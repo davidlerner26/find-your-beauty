@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   claimedPhotoPath,
   cpfOf,
+  validDocument,
   firstPublishFromInvite,
   hashToken,
   inviteState,
@@ -94,6 +95,22 @@ describe('cpfOf', () => {
     expect(cpfOf({ cpf: '11.222.333/0001-81' })).toBe('11.222.333/0001-81');
     expect(cpfOf({ cpf: '52998224725' })).toBe('');
     expect(cpfOf({})).toBe('');
+  });
+});
+
+describe('validDocument', () => {
+  it('accepts a CPF or a CNPJ with or without the mask and formats it', () => {
+    expect(validDocument('52998224725')).toBe('529.982.247-25');
+    expect(validDocument('529.982.247-25')).toBe('529.982.247-25');
+    expect(validDocument('11222333000181')).toBe('11.222.333/0001-81');
+  });
+
+  it('refuses wrong check digits, repeated digits and other lengths', () => {
+    expect(validDocument('529.982.247-26')).toBe('');
+    expect(validDocument('11111111111')).toBe('');
+    expect(validDocument('11.222.333/0001-82')).toBe('');
+    expect(validDocument('123')).toBe('');
+    expect(validDocument(undefined)).toBe('');
   });
 });
 

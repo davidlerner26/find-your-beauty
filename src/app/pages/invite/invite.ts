@@ -4,12 +4,13 @@ import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angula
 import { ActivatedRoute, Router } from '@angular/router';
 import { Spinner } from '../../components/spinner/spinner';
 import { Auth } from '../../services/auth';
-import { emailValidator, passwordValidator } from '../../utils/form-validators';
+import { formatCpfCnpj } from '../../utils/cpf';
+import { cpfCnpjValidator, emailValidator, passwordValidator } from '../../utils/form-validators';
 import { log } from '../../utils/log';
 import { PATHS } from '../../utils/paths';
 import { authErrorMessage, PASSWORD_RULE } from '../../utils/validators';
 
-type InviteInfo = { name: string; image: string; email: string };
+type InviteInfo = { name: string; image: string; email: string; cpf: string };
 
 // The page of the link in the invite e-mail: the professional signs in (or creates the password) with the invited
 // e-mail and claims the profile an admin made for her. See claimProfessionalDraft in the Cloud Functions.
@@ -38,6 +39,8 @@ export class Invite {
   protected readonly passwordRule = PASSWORD_RULE;
 
   protected readonly form = inject(NonNullableFormBuilder).group({
+    // The CPF or CNPJ the admin typed comes filled in; the professional confirms it
+    cpf: ['', [Validators.required, cpfCnpjValidator]],
     // Only asked when the invite has no e-mail: then the professional uses her own
     email: [''],
     password: ['', [Validators.required, passwordValidator]],
@@ -64,6 +67,7 @@ export class Invite {
       if (!invite.email) {
         this.form.controls.email.setValidators([Validators.required, emailValidator]);
       }
+      this.form.controls.cpf.setValue(formatCpfCnpj(invite.cpf));
       this.invite.set(invite);
     } catch (error) {
       log.warn('Invalid invite', error);
@@ -79,6 +83,16 @@ export class Invite {
   protected get showError() {
     const { password } = this.form.controls;
     return password.invalid && (this.submitted() || password.touched);
+  }
+
+  protected get showCpfError() {
+    const { cpf } = this.form.controls;
+    return cpf.invalid && (this.submitted() || cpf.touched);
+  }
+
+  protected maskCpf() {
+    const { cpf } = this.form.controls;
+    cpf.setValue(formatCpfCnpj(cpf.value));
   }
 
   protected get showEmailError() {
@@ -106,7 +120,7 @@ export class Invite {
   }
 
   private claim() {
-    return this.auth.claimProfessional(this.draftId, this.token);
+    return this.auth.claimProfessional(this.draftId, this.token, this.form.controls.cpf.value);
   }
 
   protected async submit() {
@@ -122,7 +136,15 @@ export class Invite {
     });
   }
 
+  // The CPF is asked before any way of claiming
+  private cpfOk() {
+    this.submitted.set(true);
+    this.form.controls.cpf.markAsTouched();
+    return this.form.controls.cpf.valid;
+  }
+
   protected google() {
+    if (!this.cpfOk()) return;
     return this.run(async () => {
       await this.auth.signInWithGoogleForInvite(this.invite()?.email ?? '');
       await this.claim();
@@ -132,6 +154,7 @@ export class Invite {
 
   // Already signed in with the invited e-mail
   protected claimNow() {
+    if (!this.cpfOk()) return;
     return this.run(async () => {
       await this.claim();
       await this.router.navigateByUrl(PATHS.proHome);

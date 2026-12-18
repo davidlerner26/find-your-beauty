@@ -288,12 +288,12 @@ export class Auth {
   // The admin sends the link by hand, so these accounts skip the e-mail code of the client sign up. The account only
   // becomes a professional when claimProfessional succeeds.
 
-  // The name, the photo and the e-mail of the invite (empty when it has none), or an error when the link is not valid
+  // The name, the photo, the e-mail and the CPF/CNPJ of the invite (empty when it has none), or an error when the link is not valid
   // (the message is ready)
   async inviteInfo(draftId: string, token: string) {
     const { data } = await call<
       { draftId: string; token: string; lang: string },
-      { name: string; image: string; email: string }
+      { name: string; image: string; email: string; cpf: string }
     >('professionalInviteInfo')({ draftId, token, lang: APP_LANGUAGE });
     return data;
   }
@@ -324,10 +324,10 @@ export class Auth {
   }
 
   // The Cloud Function copies the draft to professionals/{uid}; then the account is a professional
-  async claimProfessional(draftId: string, token: string) {
-    await call<{ draftId: string; token: string; lang: string }, { ok: boolean }>(
+  async claimProfessional(draftId: string, token: string, cpf: string) {
+    await call<{ draftId: string; token: string; cpf: string; lang: string }, { ok: boolean }>(
       'claimProfessionalDraft',
-    )({ draftId, token, lang: APP_LANGUAGE });
+    )({ draftId, token, cpf, lang: APP_LANGUAGE });
     await this.resolveRole(this.auth.currentUser);
   }
 

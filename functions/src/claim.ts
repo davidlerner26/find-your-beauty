@@ -178,6 +178,39 @@ export const cpfOf = (draft: Data) =>
     ? draft['cpf']
     : '';
 
+// The CPF or CNPJ the professional typed on the invite page: the same check digits as the app (src/app/utils/cpf.ts).
+// Returns it formatted, or '' when it is not valid.
+export const validDocument = (value: unknown) => {
+  const digits = String(value ?? '').replace(/\D/g, '');
+  if (/^(\d)\1+$/.test(digits)) return '';
+  const check = (weights: number[]) => {
+    const sum = weights.reduce((total, weight, i) => total + weight * Number(digits[i]), 0);
+    return sum;
+  };
+  if (digits.length === 11) {
+    const digit = (length: number) => {
+      const rest = (check(Array.from({ length }, (_, i) => length + 1 - i)) * 10) % 11;
+      return rest === 10 ? 0 : rest;
+    };
+    if (digit(9) !== Number(digits[9]) || digit(10) !== Number(digits[10])) return '';
+    return `${digits.slice(0, 3)}.${digits.slice(3, 6)}.${digits.slice(6, 9)}-${digits.slice(9)}`;
+  }
+  if (digits.length === 14) {
+    const digit = (weights: number[]) => {
+      const rest = check(weights) % 11;
+      return rest < 2 ? 0 : 11 - rest;
+    };
+    if (
+      digit([5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2]) !== Number(digits[12]) ||
+      digit([6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2]) !== Number(digits[13])
+    ) {
+      return '';
+    }
+    return `${digits.slice(0, 2)}.${digits.slice(2, 5)}.${digits.slice(5, 8)}/${digits.slice(8, 12)}-${digits.slice(12)}`;
+  }
+  return '';
+};
+
 // --- Callables ---
 
 const db = () => getFirestore();
@@ -259,6 +292,8 @@ export const professionalInviteInfo = onCall(PUBLIC, async (request) => {
     name: String(draft['name'] ?? ''),
     image: typeof draft['image'] === 'string' ? draft['image'] : '',
     email: cleanEmail(draft['claimEmail']),
+    // What the admin typed (valid or empty): the professional checks it and may fix it
+    cpf: cpfOf(draft),
   };
 });
 
@@ -321,6 +356,19 @@ export const claimProfessionalDraft = onCall(PUBLIC, async (request) => {
     );
   }
 
+  // The professional confirms the CPF or CNPJ (the one of the draft is only a suggestion)
+  const cpf = validDocument(request.data?.cpf);
+  if (!cpf) {
+    throw new HttpsError(
+      'invalid-argument',
+      L(lang, {
+        pt: 'Digite um CPF ou CNPJ válido.',
+        en: 'Enter a valid CPF or CNPJ.',
+        es: 'Escribe un CPF o CNPJ válido.',
+      }),
+    );
+  }
+
   const target = db().doc(`professionals/${uid}`);
   if ((await target.get()).exists) {
     throw new HttpsError(
@@ -347,9 +395,8 @@ export const claimProfessionalDraft = onCall(PUBLIC, async (request) => {
       ...profileFromDraft(current, uid, draftId, photos, email),
       createdAt: FieldValue.serverTimestamp(),
     });
-    // The CPF is private: it is moved from the draft to the document only the owner and the admins read
-    const cpf = cpfOf(current);
-    if (cpf) transaction.set(db().doc(`professionals/${uid}/private/identity`), { cpf });
+    // The CPF is private: it goes to the document only the owner and the admins read
+    transaction.set(db().doc(`professionals/${uid}/private/identity`), { cpf });
     transaction.delete(ref);
   });
 

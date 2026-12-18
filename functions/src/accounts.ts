@@ -121,10 +121,13 @@ export type AccountRow = {
 
 // --- The numbers of the admin dashboard that the Firestore rules close to the browser ---
 
-// Clients are the accounts with a `users` document and no professional profile
-export const clientsCount = (userIds: string[], professionalIds: string[]) => {
+// Clients are the accounts with a `users` document, no professional profile and no admin flag
+export const clientsCount = (
+  users: { id: string; admin?: boolean }[],
+  professionalIds: string[],
+) => {
   const professionals = new Set(professionalIds);
-  return userIds.filter((id) => !professionals.has(id)).length;
+  return users.filter((user) => user.admin !== true && !professionals.has(user.id)).length;
 };
 
 // Open bookings (pending or confirmed) whose time has not come yet
@@ -134,7 +137,7 @@ export const upcomingCount = (startsAt: (number | null)[], now: number) =>
 export const adminCounts = onCall(PUBLIC, async (request) => {
   await requireAdmin(request.auth?.uid);
   const [users, professionals, completed, open] = await Promise.all([
-    db().collection('users').select().get(),
+    db().collection('users').select('admin').get(),
     db().collection('professionals').select().get(),
     db().collection('bookings').where('status', '==', 'completed').count().get(),
     db()
@@ -145,7 +148,7 @@ export const adminCounts = onCall(PUBLIC, async (request) => {
   ]);
   return {
     clients: clientsCount(
-      users.docs.map((d) => d.id),
+      users.docs.map((d) => ({ id: d.id, admin: d.get('admin') === true })),
       professionals.docs.map((d) => d.id),
     ),
     completedBookings: completed.data().count,

@@ -134,8 +134,17 @@ describe('isRecentLogin', () => {
 });
 
 describe('clientsCount', () => {
-  it('counts the accounts that have no professional profile', () => {
-    expect(clientsCount(['a', 'b', 'c'], ['b'])).toBe(2);
+  it('counts the accounts that have no professional profile and are not admins', () => {
+    expect(clientsCount([{ id: 'a' }, { id: 'b' }, { id: 'c' }], ['b'])).toBe(2);
+    expect(
+      clientsCount(
+        [
+          { id: 'a', admin: true },
+          { id: 'c', admin: false },
+        ],
+        [],
+      ),
+    ).toBe(1);
     expect(clientsCount([], ['b'])).toBe(0);
   });
 });

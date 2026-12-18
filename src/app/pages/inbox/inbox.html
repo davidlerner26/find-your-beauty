@@ -1,4 +1,18 @@
-@if (isSplit()) {
+@if (noConversations()) {
+  <div class="inbox">
+    <ng-container *ngTemplateOutlet="tabsBar" />
+    <div class="empty empty-screen">
+      @if (auth.role() === 'professional') {
+        <p i18n class="muted">Você ainda não recebeu mensagens.</p>
+      } @else {
+        <p i18n class="muted">
+          Você ainda não tem conversas. Abra o perfil de um profissional para começar uma.
+        </p>
+        <a i18n class="find" [routerLink]="paths.explore">Encontrar um profissional</a>
+      }
+    </div>
+  </div>
+} @else if (isSplit()) {
   <!-- Messages: the list of conversations and, next to it, the chat that is open (on phones only one of them shows) -->
   <div class="inbox split" [class.chat-open]="!!id()" [class.no-list]="!auth.user()">
     @if (auth.user()) {

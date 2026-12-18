@@ -64,6 +64,17 @@ export class Inbox {
     () => this.tab() === 'mensagens' && this.auth.ready() && (!!this.auth.user() || !!this.id()),
   );
 
+  // The messages screen of who has no conversation at all (and none open): only the message, in the middle of the screen
+  protected readonly noConversations = computed(
+    () =>
+      this.tab() === 'mensagens' &&
+      !!this.auth.user() &&
+      !this.messages.loading() &&
+      !this.conversations().length &&
+      !this.id(),
+  );
+
+  protected readonly paths = PATHS;
   protected readonly relative = formatRelative;
 
   protected readonly newNotifications = computed(() =>

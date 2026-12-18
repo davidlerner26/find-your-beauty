@@ -6881,6 +6881,14 @@
         <source>Nenhum agendamento próximo.</source>
         <target>Ninguna reserva próxima.</target>
       </trans-unit>
+      <trans-unit id="2508488089204757734" datatype="html">
+        <source>Você ainda não recebeu mensagens.</source>
+        <target>Aún no has recibido mensajes.</target>
+      </trans-unit>
+      <trans-unit id="7183303253623845076" datatype="html">
+        <source> Você ainda não tem conversas. Abra o perfil de um profissional para começar uma. </source>
+        <target> Aún no tienes conversaciones. Abre el perfil de un profesional para iniciar una. </target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

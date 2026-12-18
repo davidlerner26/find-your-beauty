@@ -33,6 +33,8 @@ export class Messages {
   private readonly auth = inject(Auth);
 
   readonly conversations = signal<Conversation[]>([]);
+  // True until the list of the logged in user arrives (an empty list before that is not "no conversations")
+  readonly loading = signal(true);
   // The text of every message of each conversation, loaded when the user searches (conversation id -> messages)
   readonly texts = signal<Record<string, string[]>>({});
   private readonly textsLoadedAt = new Map<string, number>();
@@ -46,8 +48,10 @@ export class Messages {
       const uid = this.auth.user()?.uid;
       if (!uid) {
         this.conversations.set([]);
+        this.loading.set(false);
         return;
       }
+      this.loading.set(true);
 
       const q = query(
         collection(db, COLLECTIONS.conversations),
@@ -75,8 +79,12 @@ export class Messages {
             (a, b) => (b.lastMessageAt?.getTime() ?? 0) - (a.lastMessageAt?.getTime() ?? 0),
           );
           this.conversations.set(list);
+          this.loading.set(false);
         },
-        (error) => log.error('Failed to load conversations', error),
+        (error) => {
+          log.error('Failed to load conversations', error);
+          this.loading.set(false);
+        },
       );
       onCleanup(unsubscribe);
     });

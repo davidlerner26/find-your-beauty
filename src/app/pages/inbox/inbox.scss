@@ -108,6 +108,21 @@ h2 {
   padding: 0;
 }
 
+// The button under the message of the empty messages
+.find {
+  @include solid-button;
+  display: inline-flex;
+  margin-top: 1rem;
+  padding: 0.8rem 1.6rem;
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.empty-screen {
+  flex-direction: column;
+}
+
 .conversation {
   display: flex;
   align-items: center;

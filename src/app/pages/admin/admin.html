@@ -1,6 +1,30 @@
 <div class="admin">
   <h1 i18n>Administração</h1>
 
+  <section class="cards" aria-labelledby="shortcuts-title">
+    <h2 i18n id="shortcuts-title">Atalhos</h2>
+    <div class="shortcuts">
+      <a class="shortcut" routerLink="/admin/perfis/novo">
+        <span class="icon"><mat-icon>add</mat-icon></span>
+        <span class="text">
+          <strong i18n>Criar perfil sem conta</strong>
+          <span i18n class="muted">Monte o perfil e gere o link para o profissional assumir.</span>
+        </span>
+        <mat-icon class="chevron">chevron_right</mat-icon>
+      </a>
+      <a class="shortcut danger" routerLink="/admin/usuarios">
+        <span class="icon"><mat-icon>person_remove</mat-icon></span>
+        <span class="text">
+          <strong i18n>Apagar um usuário</strong>
+          <span i18n class="muted"
+            >Remove a conta com tudo: Firestore, Storage, Stripe e login.</span
+          >
+        </span>
+        <mat-icon class="chevron">chevron_right</mat-icon>
+      </a>
+    </div>
+  </section>
+
   <section class="cards" aria-labelledby="overview-title">
     <h2 i18n id="overview-title">Visão geral</h2>
     <div class="stats">
@@ -13,6 +37,12 @@
         <span class="number">{{ overview()?.pending ?? '–' }}</span>
         <span i18n class="label">Aguardando aprovação</span>
       </a>
+      <div class="stat">
+        <span class="icon"><mat-icon>group</mat-icon></span>
+        <span class="number">{{ counts()?.clients ?? '–' }}</span>
+        <span i18n class="label">Clientes</span>
+        <span i18n class="hint">contas que não são profissionais</span>
+      </div>
       <div class="stat">
         <span class="icon"><mat-icon>visibility</mat-icon></span>
         <span class="number">{{ overview()?.published ?? '–' }}</span>
@@ -42,36 +72,6 @@
         <span class="number">{{ counts()?.upcomingBookings ?? '–' }}</span>
         <span i18n class="label">Agendamentos futuros</span>
       </div>
-      <div class="stat">
-        <span class="icon"><mat-icon>group</mat-icon></span>
-        <span class="number">{{ counts()?.clients ?? '–' }}</span>
-        <span i18n class="label">Clientes</span>
-        <span i18n class="hint">contas que não são profissionais</span>
-      </div>
-    </div>
-  </section>
-
-  <section class="cards" aria-labelledby="shortcuts-title">
-    <h2 i18n id="shortcuts-title">Atalhos</h2>
-    <div class="shortcuts">
-      <a class="shortcut" routerLink="/admin/perfis/novo">
-        <span class="icon"><mat-icon>add</mat-icon></span>
-        <span class="text">
-          <strong i18n>Criar perfil sem conta</strong>
-          <span i18n class="muted">Monte o perfil e gere o link para o profissional assumir.</span>
-        </span>
-        <mat-icon class="chevron">chevron_right</mat-icon>
-      </a>
-      <a class="shortcut danger" routerLink="/admin/usuarios">
-        <span class="icon"><mat-icon>person_remove</mat-icon></span>
-        <span class="text">
-          <strong i18n>Apagar um usuário</strong>
-          <span i18n class="muted"
-            >Remove a conta com tudo: Firestore, Storage, Stripe e login.</span
-          >
-        </span>
-        <mat-icon class="chevron">chevron_right</mat-icon>
-      </a>
     </div>
   </section>
 </div>

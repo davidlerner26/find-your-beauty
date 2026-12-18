@@ -15,6 +15,7 @@ describe('PATHS', () => {
       PATHS.verifyEmail,
       PATHS.agenda,
       PATHS.admin,
+      PATHS.adminApprovals,
       PATHS.proHome,
       PATHS.proLogin,
       PATHS.proSignup,

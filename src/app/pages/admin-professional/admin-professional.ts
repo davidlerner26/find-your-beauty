@@ -104,8 +104,8 @@ export class AdminProfessional {
     try {
       if (approve) await this.admin.approve(professional.id);
       else await this.admin.reject(professional.id);
-      // Answered: it is no longer in the waiting list
-      this.router.navigateByUrl(PATHS.admin);
+      // Answered: it is no longer in the waiting list, back to the list
+      this.router.navigateByUrl(PATHS.adminApprovals);
     } catch (error) {
       log.error('Failed to answer', error);
       this.error.set($localize`Não foi possível concluir. Tente novamente.`);

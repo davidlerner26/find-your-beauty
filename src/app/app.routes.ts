@@ -163,6 +163,12 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/admin/admin').then((m) => m.Admin),
   },
   {
+    path: 'admin/aprovacoes',
+    canActivate: [adminGuard],
+    loadComponent: () =>
+      import('./pages/admin-approvals/admin-approvals').then((m) => m.AdminApprovals),
+  },
+  {
     path: 'admin/profissionais/:id',
     canActivate: [adminGuard],
     loadComponent: () =>

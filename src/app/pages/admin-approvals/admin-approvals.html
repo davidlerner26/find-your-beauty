@@ -1,0 +1,62 @@
+<div class="approvals">
+  <a i18n class="back" [routerLink]="paths.admin">Voltar para a administração</a>
+  <h1 i18n>Aguardando aprovação</h1>
+
+  <ng-template #card let-professional>
+    <article class="item">
+      <a class="info" [routerLink]="['/admin/profissionais', professional.id]">
+        <h3>{{ professional.name }}</h3>
+        <p class="muted">{{ professional.email }}</p>
+        <p i18n class="muted">
+          @if (professional.phone) {
+            {{ professional.phone }}
+          } @else {
+            Sem celular
+          }
+        </p>
+        @if (professional.createdAt) {
+          <p i18n class="muted">Cadastro: {{ relative(professional.createdAt) }}</p>
+        }
+        <span i18n class="view">Ver perfil completo</span>
+      </a>
+      <div class="actions">
+        <button
+          i18n
+          type="button"
+          class="approve"
+          [disabled]="working() === professional.id"
+          (click)="answer(professional, true)"
+        >
+          <mat-icon>check</mat-icon>
+          Aprovar
+        </button>
+        <button
+          i18n
+          type="button"
+          class="deny"
+          [disabled]="working() === professional.id"
+          (click)="answer(professional, false)"
+        >
+          <mat-icon>close</mat-icon>
+          Negar
+        </button>
+      </div>
+    </article>
+  </ng-template>
+
+  @if (loading()) {
+    <app-spinner />
+  } @else {
+    @if (error()) {
+      <p class="error" role="alert">{{ error() }}</p>
+    }
+
+    <div class="list">
+      @for (professional of waiting(); track professional.id) {
+        <ng-container *ngTemplateOutlet="card; context: { $implicit: professional }" />
+      } @empty {
+        <p i18n class="muted">Nenhum cadastro aguardando aprovação.</p>
+      }
+    </div>
+  }
+</div>

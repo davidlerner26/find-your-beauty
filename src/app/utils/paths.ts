@@ -8,6 +8,8 @@ export const PATHS = {
   verifyEmail: '/verificar-email',
   agenda: '/agenda',
   admin: '/admin',
+  // The professionals waiting for an answer from an admin
+  adminApprovals: '/admin/aprovacoes',
   // Profiles an admin makes for professionals who have no account yet, and the invite page they receive
   adminDrafts: '/admin/perfis',
   adminUsers: '/admin/usuarios',

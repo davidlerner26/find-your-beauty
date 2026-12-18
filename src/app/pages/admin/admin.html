@@ -17,9 +17,6 @@
         <span class="icon"><mat-icon>visibility</mat-icon></span>
         <span class="number">{{ overview()?.published ?? '–' }}</span>
         <span i18n class="label">Profissionais públicos</span>
-        @if (overview(); as o) {
-          <span i18n class="hint">de {{ o.professionals }} aprovados</span>
-        }
       </div>
       <div class="stat">
         <span class="icon"><mat-icon>visibility_off</mat-icon></span>

@@ -31,6 +31,7 @@ export const SERVICE_NAMES: Record<ServiceCategory, string[]> = {
     'Maquiagem para pele negra/retinta',
     'Maquiagem com airbrush',
     'Maquiagem blindada',
+    'Beauty Express',
   ],
   Cabelo: [
     'Penteado semipreso',

@@ -5250,9 +5250,9 @@
           <context context-type="linenumber">28,29</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="5048121378055173491" datatype="html">
-        <source><x id="START_BLOCK_IF" equiv-text="@if (working()) {"/> Aguarde... <x id="CLOSE_BLOCK_IF" equiv-text="}"/><x id="START_BLOCK_ELSE_IF" equiv-text="@else if (hasAccount()) {"/> Entrar e assumir o perfil <x id="CLOSE_BLOCK_ELSE_IF" equiv-text="}"/><x id="START_BLOCK_ELSE" equiv-text="@else {"/> Criar senha e assumir o perfil <x id="CLOSE_BLOCK_ELSE" equiv-text="}"/></source>
-        <target><x id="START_BLOCK_IF" equiv-text="@if (working()) {"/> Espera... <x id="CLOSE_BLOCK_IF" equiv-text="}"/><x id="START_BLOCK_ELSE_IF" equiv-text="@else if (hasAccount()) {"/> Entrar y asumir el perfil <x id="CLOSE_BLOCK_ELSE_IF" equiv-text="}"/><x id="START_BLOCK_ELSE" equiv-text="@else {"/> Crear contraseña y asumir el perfil <x id="CLOSE_BLOCK_ELSE" equiv-text="}"/></target>
+      <trans-unit id="6694477061853617771" datatype="html">
+        <source><x id="START_BLOCK_IF" equiv-text="@if (working()) {"/> Aguarde... <x id="CLOSE_BLOCK_IF" equiv-text="}"/><x id="START_BLOCK_ELSE_IF" equiv-text="@else if (hasAccount()) {"/> Entrar e assumir o perfil <x id="CLOSE_BLOCK_ELSE_IF" equiv-text="}"/><x id="START_BLOCK_ELSE" equiv-text="@else {"/> Assumir o perfil <x id="CLOSE_BLOCK_ELSE" equiv-text="}"/></source>
+        <target><x id="START_BLOCK_IF" equiv-text="@if (working()) {"/> Espera... <x id="CLOSE_BLOCK_IF" equiv-text="}"/><x id="START_BLOCK_ELSE_IF" equiv-text="@else if (hasAccount()) {"/> Entrar y asumir el perfil <x id="CLOSE_BLOCK_ELSE_IF" equiv-text="}"/><x id="START_BLOCK_ELSE" equiv-text="@else {"/> Asumir el perfil <x id="CLOSE_BLOCK_ELSE" equiv-text="}"/></target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/invite/invite.html</context>
           <context context-type="linenumber">56,63</context>

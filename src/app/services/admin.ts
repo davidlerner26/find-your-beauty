@@ -10,6 +10,7 @@ import {
   where,
 } from 'firebase/firestore';
 import { professionalConverter } from '../models/converters';
+import { averageDuration } from '../utils/average-duration';
 import { Overview, overviewOf } from '../utils/admin-overview';
 import { db } from './firebase';
 import { ProfessionalDrafts } from './professional-drafts';
@@ -39,6 +40,16 @@ export class Admin {
     return overviewOf(
       professionals.docs.map((d) => d.data()),
       drafts,
+    );
+  }
+
+  // The average duration (minutes) of a service among the professionals, read now so it is always up to date;
+  // null when nobody offers it
+  async averageDuration(name: string) {
+    const snapshot = await getDocs(collection(db, COLLECTIONS.professionals));
+    return averageDuration(
+      snapshot.docs.map((d) => d.data()),
+      name,
     );
   }
 

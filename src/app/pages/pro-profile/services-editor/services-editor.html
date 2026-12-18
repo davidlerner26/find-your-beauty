@@ -53,7 +53,7 @@
                 [class.invalid]="fieldInvalid(!comboParts(service.name)[0])"
                 [class.empty]="!comboParts(service.name)[0]"
                 [ngModel]="comboParts(service.name)[0]"
-                (ngModelChange)="setComboPart(service, 'makeup', $event)"
+                (ngModelChange)="comboChosen(service, 'makeup', $event)"
               >
                 <option i18n value="" disabled>Selecione</option>
                 @for (name of makeupNames; track name) {
@@ -68,7 +68,7 @@
                 [class.invalid]="fieldInvalid(!comboParts(service.name)[1])"
                 [class.empty]="!comboParts(service.name)[1]"
                 [ngModel]="comboParts(service.name)[1]"
-                (ngModelChange)="setComboPart(service, 'hair', $event)"
+                (ngModelChange)="comboChosen(service, 'hair', $event)"
               >
                 <option i18n value="" disabled>Selecione</option>
                 @for (name of hairNames; track name) {
@@ -86,7 +86,8 @@
               [disabled]="!service.category"
               [class.invalid]="fieldInvalid(!service.name.trim())"
               [class.empty]="!service.name"
-              [(ngModel)]="service.name"
+              [ngModel]="service.name"
+              (ngModelChange)="nameChosen(service, $event)"
             >
               <option i18n value="" disabled>Selecione</option>
               @for (name of serviceNames(service); track name) {

@@ -8,9 +8,11 @@ import {
   SERVICE_NAMES,
   ServiceCategory,
 } from '../../../models/professional';
+import { Admin } from '../../../services/admin';
 import { Photos } from '../../../services/photos';
 import { CatalogPipe } from '../../../utils/catalog.pipe';
-import { maskDuration, parseDuration } from '../../../utils/duration';
+import { durationToText, maskDuration, parseDuration } from '../../../utils/duration';
+import { log } from '../../../utils/log';
 import { maskMoney, parseMoney } from '../../../utils/money';
 import {
   isRuleComplete,
@@ -36,6 +38,7 @@ import {
 })
 export class ServicesEditor {
   private readonly photos = inject(Photos);
+  private readonly admin = inject(Admin);
 
   readonly services = model.required<ServiceDraft[]>();
   // A save was tried: the empty required fields are highlighted
@@ -47,6 +50,9 @@ export class ServicesEditor {
 
   // Only the basics of a service (category, name, price, duration): no prices by day and time or photos
   readonly simple = input(false);
+
+  // Choosing a service fills the duration with the average of the professionals who offer it (for the admin)
+  readonly suggestDuration = input(false);
 
   // Something worth saving changed (the form saves a draft)
   readonly changed = output<void>();
@@ -60,7 +66,6 @@ export class ServicesEditor {
   protected readonly makeupNames = SERVICE_NAMES.Maquiagem;
   protected readonly hairNames = SERVICE_NAMES.Cabelo;
   protected readonly comboParts = comboParts;
-  protected readonly setComboPart = setComboPart;
   protected readonly parseDuration = parseDuration;
   protected readonly parseMoney = parseMoney;
   protected readonly serviceNames = serviceNamesOf;
@@ -85,6 +90,29 @@ export class ServicesEditor {
 
   // Photos of a service: the id of the service that is uploading
   protected readonly uploadingService = signal<string | null>(null);
+
+  // The name of a service was chosen: its duration starts as the average of the others, read now
+  protected async nameChosen(service: ServiceDraft, name: string) {
+    service.name = name;
+    if (!this.suggestDuration() || !name) return;
+    try {
+      const minutes = await this.admin.averageDuration(name);
+      // The choice may have changed while it was loading
+      if (minutes && service.name === name) {
+        service.duration = durationToText(minutes);
+        this.changed.emit();
+      }
+    } catch (error) {
+      log.warn('Could not read the average duration', error);
+    }
+  }
+
+  // Half of a combo was chosen: the average is of the whole name, once both halves are there
+  protected comboChosen(service: ServiceDraft, part: 'makeup' | 'hair', name: string) {
+    setComboPart(service, part, name);
+    if (comboParts(service.name).every(Boolean)) return this.nameChosen(service, service.name);
+    return undefined;
+  }
 
   protected addService() {
     this.services.update((services) => [...services, newServiceDraft()]);

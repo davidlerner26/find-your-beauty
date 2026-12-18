@@ -121,6 +121,7 @@ export const toCard = (professional: Professional, user: Point | null) => {
     km,
     // Works at an address and also goes to the client's home (the card shows both)
     alsoHome: professional.serviceMode === 'both',
+    homeOnly: professional.serviceMode === 'home',
     // An active Pro subscription (the badge and the priority; the badge shows only where the subscription exists)
     pro: isPro(professional),
     // The cheapest service: "a partir de"

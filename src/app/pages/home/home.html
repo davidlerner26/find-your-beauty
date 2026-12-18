@@ -102,7 +102,10 @@
               <app-pro-badge [pro]="salon.pro" />
             </h3>
             @for (line of salon.addresses; track $index) {
-              <p class="muted">{{ line }}</p>
+              <p class="muted place-line">
+                <mat-icon>{{ salon.homeOnly ? 'home' : 'storefront' }}</mat-icon
+                ><span>{{ line }}</span>
+              </p>
             }
             <p class="rating">
               <mat-icon class="star filled">star</mat-icon> <strong>{{ salon.rating }}</strong> ({{
@@ -243,10 +246,15 @@
                 <app-pro-badge [pro]="offer.pro" />
               </h3>
               @for (line of offer.addresses; track $index) {
-                <p class="muted">{{ line }}</p>
+                <p class="muted place-line">
+                  <mat-icon>{{ offer.homeOnly ? 'home' : 'storefront' }}</mat-icon
+                  ><span>{{ line }}</span>
+                </p>
               }
               @if (offer.alsoHome) {
-                <p i18n class="muted">Atendimento a domicílio</p>
+                <p class="muted place-line">
+                  <mat-icon>home</mat-icon><span i18n>Atendimento a domicílio</span>
+                </p>
               }
               <p class="rating">
                 <mat-icon class="star filled">star</mat-icon>

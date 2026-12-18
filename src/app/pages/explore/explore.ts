@@ -313,6 +313,7 @@ export class Explore implements OnInit {
         km: user && located ? distanceKm(user, place.position) : null,
         distanceKm: user && located ? distanceKm(user, place.position) : null,
         alsoHome: salon.serviceMode === 'both',
+        homeOnly: salon.serviceMode === 'home',
       };
     });
     // Without an order chosen: the near ones, the ones that go to the home, the far ones (as on the home)

@@ -155,3 +155,22 @@
     bottom: 0;
   }
 }
+
+// A line of a card with the place of the professional: an icon (the studio or the house) and the text, which wraps (or ends in "..."
+// where the card says so)
+@mixin place-line {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+
+  mat-icon {
+    @include icon-size(1.1rem);
+    flex: none;
+  }
+
+  span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}

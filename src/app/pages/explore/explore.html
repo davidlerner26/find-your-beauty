@@ -221,10 +221,15 @@
         <span class="name-text">{{ salon.name }}</span> <app-pro-badge [pro]="salon.pro" />
       </h3>
       @for (line of salon.addresses; track $index) {
-        <p class="muted">{{ line }}</p>
+        <p class="muted place-line">
+          <mat-icon>{{ salon.homeOnly ? 'home' : 'storefront' }}</mat-icon
+          ><span>{{ line }}</span>
+        </p>
       }
       @if (salon.alsoHome) {
-        <p i18n class="muted">Atendimento a domicílio</p>
+        <p class="muted place-line">
+          <mat-icon>home</mat-icon><span i18n>Atendimento a domicílio</span>
+        </p>
       }
       <p class="rating">
         <mat-icon class="star filled">star</mat-icon> <strong>{{ salon.rating }}</strong> ({{

@@ -198,10 +198,15 @@
         <span class="name-text">{{ item.name }}</span> <app-pro-badge [pro]="item.pro" />
       </h3>
       @for (line of item.addresses; track $index) {
-        <p class="muted address">{{ line }}</p>
+        <p class="muted address place-line">
+          <mat-icon>{{ item.homeOnly ? 'home' : 'storefront' }}</mat-icon
+          ><span>{{ line }}</span>
+        </p>
       }
       @if (item.alsoHome) {
-        <p i18n class="muted address">Atendimento a domicílio</p>
+        <p class="muted address place-line">
+          <mat-icon>home</mat-icon><span i18n>Atendimento a domicílio</span>
+        </p>
       }
       @if (item.minPrice !== null && item.minPrice !== undefined) {
         <p i18n class="from-price">A partir de {{ item.minPrice | price }}</p>

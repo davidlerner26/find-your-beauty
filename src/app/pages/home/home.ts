@@ -60,6 +60,8 @@ type Salon = {
   located: boolean;
   // Works at an address and also goes to the client's home (the card shows both)
   alsoHome: boolean;
+  // Only goes to the client's home (the icon of its line is the house, not the studio)
+  homeOnly: boolean;
   // An active Pro subscription (the badge only shows where the subscription exists)
   pro: boolean;
 };
@@ -190,6 +192,7 @@ export class Home {
       distanceKm: km,
       located: hasLocation(professional),
       alsoHome: professional.serviceMode === 'both',
+      homeOnly: professional.serviceMode === 'home',
       pro: isPro(professional),
     };
   }

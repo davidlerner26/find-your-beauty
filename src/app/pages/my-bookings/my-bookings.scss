@@ -282,13 +282,23 @@ h2 {
   }
 }
 
-.empty a,
 h3 a {
   color: inherit;
 }
 
 .empty {
   padding: 1rem 0;
+}
+
+// The button of the empty list: the main action of the screen
+.find {
+  @include solid-button;
+  display: inline-flex;
+  margin-top: 1rem;
+  padding: 0.8rem 1.6rem;
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+  text-decoration: none;
 }
 
 // ----- Wide screens (web). Nothing above this line changes: phones and tablets keep their layout.

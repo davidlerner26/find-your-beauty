@@ -13,6 +13,7 @@ import { Feedback } from '../../services/feedback';
 import { copyText } from '../../utils/clipboard';
 import { FocusPipe } from '../../utils/focus.pipe';
 import { T } from '../../utils/texts';
+import { PATHS } from '../../utils/paths';
 import { formatClock } from '../../utils/format-date';
 import { PricePipe } from '../../utils/price.pipe';
 import { INTL_LOCALE } from '../../utils/locale';
@@ -53,6 +54,7 @@ export class MyBookings {
 
   protected readonly clock = formatClock;
   protected readonly t = T;
+  protected readonly paths = PATHS;
 
   // The address that was just copied (its button shows a check for a moment) and the message about it
   protected readonly isOpen = isOpen;

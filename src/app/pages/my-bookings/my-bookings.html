@@ -120,9 +120,10 @@
       @for (booking of upcoming(); track booking.id) {
         <ng-container *ngTemplateOutlet="card; context: { $implicit: booking }" />
       } @empty {
-        <p i18n class="empty muted">
-          Você não tem agendamentos. <a routerLink="/explorar">Encontre um profissional</a>.
-        </p>
+        <div class="empty">
+          <p i18n class="muted">Você não tem agendamentos.</p>
+          <a i18n class="find" [routerLink]="paths.explore">Encontrar um profissional</a>
+        </div>
       }
     </div>
 

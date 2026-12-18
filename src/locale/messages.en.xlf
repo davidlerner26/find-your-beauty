@@ -6869,6 +6869,14 @@
         <source>Ver em carrossel</source>
         <target>View as carousel</target>
       </trans-unit>
+      <trans-unit id="616866240773825466" datatype="html">
+        <source>Encontrar um profissional</source>
+        <target>Find a professional</target>
+      </trans-unit>
+      <trans-unit id="906330435485945203" datatype="html">
+        <source>Você não tem agendamentos.</source>
+        <target>You have no bookings.</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

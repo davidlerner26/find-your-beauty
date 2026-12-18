@@ -17,23 +17,25 @@
       </p>
     }
 
-    <form class="stack" [formGroup]="form" novalidate>
-      <label class="field" [class.invalid]="showCpfError">
-        <mat-icon class="filled">badge</mat-icon>
-        <input
-          i18n-placeholder
-          formControlName="cpf"
-          placeholder="CPF ou CNPJ"
-          inputmode="numeric"
-          maxlength="18"
-          autocomplete="off"
-          (input)="maskCpf()"
-        />
-      </label>
-      @if (showCpfError) {
-        <p i18n class="error">Digite um CPF ou CNPJ válido.</p>
-      }
-    </form>
+    @if (!invite.hasCpf) {
+      <form class="stack" [formGroup]="form" novalidate>
+        <label class="field" [class.invalid]="showCpfError">
+          <mat-icon class="filled">badge</mat-icon>
+          <input
+            i18n-placeholder
+            formControlName="cpf"
+            placeholder="CPF ou CNPJ"
+            inputmode="numeric"
+            maxlength="18"
+            autocomplete="off"
+            (input)="maskCpf()"
+          />
+        </label>
+        @if (showCpfError) {
+          <p i18n class="error">Digite um CPF ou CNPJ válido.</p>
+        }
+      </form>
+    }
 
     @if (auth.user() && matches()) {
       <button i18n type="button" class="primary" [disabled]="working()" (click)="claimNow()">

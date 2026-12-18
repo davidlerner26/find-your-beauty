@@ -10,7 +10,7 @@ import { log } from '../../utils/log';
 import { PATHS } from '../../utils/paths';
 import { authErrorMessage, PASSWORD_RULE } from '../../utils/validators';
 
-type InviteInfo = { name: string; image: string; email: string; cpf: string };
+type InviteInfo = { name: string; image: string; email: string; hasCpf: boolean };
 
 // The page of the link in the invite e-mail: the professional signs in (or creates the password) with the invited
 // e-mail and claims the profile an admin made for her. See claimProfessionalDraft in the Cloud Functions.
@@ -39,7 +39,7 @@ export class Invite {
   protected readonly passwordRule = PASSWORD_RULE;
 
   protected readonly form = inject(NonNullableFormBuilder).group({
-    // The CPF or CNPJ the admin typed comes filled in; the professional confirms it
+    // Only asked when the admin did not type it in the draft
     cpf: ['', [Validators.required, cpfCnpjValidator]],
     // Only asked when the invite has no e-mail: then the professional uses her own
     email: [''],
@@ -67,7 +67,8 @@ export class Invite {
       if (!invite.email) {
         this.form.controls.email.setValidators([Validators.required, emailValidator]);
       }
-      this.form.controls.cpf.setValue(formatCpfCnpj(invite.cpf));
+      if (invite.hasCpf) this.form.controls.cpf.clearValidators();
+      this.form.controls.cpf.updateValueAndValidity();
       this.invite.set(invite);
     } catch (error) {
       log.warn('Invalid invite', error);

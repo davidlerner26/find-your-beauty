@@ -288,12 +288,12 @@ export class Auth {
   // The admin sends the link by hand, so these accounts skip the e-mail code of the client sign up. The account only
   // becomes a professional when claimProfessional succeeds.
 
-  // The name, the photo, the e-mail and the CPF/CNPJ of the invite (empty when it has none), or an error when the link is not valid
+  // The name, the photo, the e-mail of the invite (empty when it has none) and whether the admin already typed the CPF/CNPJ, or an error when the link is not valid
   // (the message is ready)
   async inviteInfo(draftId: string, token: string) {
     const { data } = await call<
       { draftId: string; token: string; lang: string },
-      { name: string; image: string; email: string; cpf: string }
+      { name: string; image: string; email: string; hasCpf: boolean }
     >('professionalInviteInfo')({ draftId, token, lang: APP_LANGUAGE });
     return data;
   }

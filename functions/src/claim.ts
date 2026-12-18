@@ -292,8 +292,8 @@ export const professionalInviteInfo = onCall(PUBLIC, async (request) => {
     name: String(draft['name'] ?? ''),
     image: typeof draft['image'] === 'string' ? draft['image'] : '',
     email: cleanEmail(draft['claimEmail']),
-    // What the admin typed (valid or empty): the professional checks it and may fix it
-    cpf: cpfOf(draft),
+    // Whether the admin already typed a valid CPF/CNPJ: then the page does not ask for it
+    hasCpf: !!cpfOf(draft),
   };
 });
 
@@ -356,8 +356,8 @@ export const claimProfessionalDraft = onCall(PUBLIC, async (request) => {
     );
   }
 
-  // The professional confirms the CPF or CNPJ (the one of the draft is only a suggestion)
-  const cpf = validDocument(request.data?.cpf);
+  // The CPF or CNPJ the admin typed is used; without one, the professional types it on the invite page
+  const cpf = cpfOf(draft) || validDocument(request.data?.cpf);
   if (!cpf) {
     throw new HttpsError(
       'invalid-argument',

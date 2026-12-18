@@ -6877,6 +6877,10 @@
         <source>Você não tem agendamentos.</source>
         <target>No tienes reservas.</target>
       </trans-unit>
+      <trans-unit id="660020822124786332" datatype="html">
+        <source>Nenhum agendamento próximo.</source>
+        <target>Ninguna reserva próxima.</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

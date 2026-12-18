@@ -173,23 +173,26 @@
 // The bar on top of the photo: tap it to close the sheet
 .screen-handle {
   position: absolute;
-  top: 0.6rem;
-  left: 50%;
-  width: 3.5rem;
-  height: 1.5rem;
+  top: 0;
+  left: 0;
+  right: 0;
+  // A wide strip to grab, taller than the bar that is seen
+  height: 2.5rem;
   padding: 0;
   border: 0;
   background: none;
-  transform: translateX(-50%);
+  // The finger pulls the sheet down: the browser must not take that move as a scroll
+  touch-action: none;
   cursor: pointer;
 
   &::after {
     content: '';
     position: absolute;
-    top: 0.5rem;
-    left: 0;
-    right: 0;
+    top: 1rem;
+    left: 50%;
+    width: 3.5rem;
     height: 0.3rem;
+    transform: translateX(-50%);
     border-radius: var(--radius-pill);
     background: rgba(255, 255, 255, 0.9);
     box-shadow: 0 0 4px rgba(0, 0, 0, 0.35);

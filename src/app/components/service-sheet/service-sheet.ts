@@ -3,7 +3,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { Component, computed, input, output, signal } from '@angular/core';
 import { formatDuration, Service } from '../../models/professional';
 import { PricePipe } from '../../utils/price.pipe';
-import { ruleLabel } from '../../utils/pricing';
+import { ruleLabel, visibleRules } from '../../utils/pricing';
 import { CatalogPipe } from '../../utils/catalog.pipe';
 import { DialogFocus } from '../../utils/dialog.directive';
 
@@ -26,6 +26,7 @@ export class ServiceSheet {
   protected readonly slide = signal(0);
   protected readonly formatDuration = formatDuration;
   protected readonly ruleLabel = ruleLabel;
+  protected readonly visibleRules = visibleRules;
 
   // Pull down to close: the sheet follows the finger, and goes away when it is pulled far enough
   protected readonly offset = signal(0);

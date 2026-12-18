@@ -44,7 +44,7 @@ import { Users } from '../../services/users';
 import { Feedback } from '../../services/feedback';
 import { missingProfileData } from '../../models/user';
 import { Clamped } from '../../utils/clamped.directive';
-import { ruleLabel } from '../../utils/pricing';
+import { ruleLabel, visibleRules } from '../../utils/pricing';
 import { instagramUrl } from '../../utils/instagram';
 import { formatRelative } from '../../utils/format-date';
 import { dotsWindow } from '../../utils/photo-dots';
@@ -215,6 +215,7 @@ export class ArtistDetails {
 
   protected readonly formatDuration = formatDuration;
   protected readonly ruleLabel = ruleLabel;
+  protected readonly visibleRules = visibleRules;
   protected readonly instagramUrl = instagramUrl;
 
   protected readonly reviews = signal<Review[]>([]);

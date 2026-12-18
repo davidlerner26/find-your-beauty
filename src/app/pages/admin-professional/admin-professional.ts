@@ -13,7 +13,7 @@ import { proSubscriptionEnabled } from '../../utils/features';
 import { INTL_LOCALE } from '../../utils/locale';
 import { instagramUrl } from '../../utils/instagram';
 import { PricePipe } from '../../utils/price.pipe';
-import { ruleLabel } from '../../utils/pricing';
+import { ruleLabel, visibleRules } from '../../utils/pricing';
 import { T } from '../../utils/texts';
 import { CatalogPipe } from '../../utils/catalog.pipe';
 import { log } from '../../utils/log';
@@ -62,6 +62,7 @@ export class AdminProfessional {
   protected readonly formatDuration = formatDuration;
   protected readonly instagramUrl = instagramUrl;
   protected readonly ruleLabel = ruleLabel;
+  protected readonly visibleRules = visibleRules;
 
   protected readonly hours = computed(() => {
     const weekly = this.professional.value()?.availability?.weekly ?? {};

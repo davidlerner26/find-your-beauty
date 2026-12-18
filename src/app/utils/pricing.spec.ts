@@ -1,5 +1,5 @@
 import { Service } from '../models/professional';
-import { lowestPrice, priceAt, ruleLabel } from './pricing';
+import { lowestPrice, priceAt, ruleLabel, visibleRules } from './pricing';
 
 const service = (priceRules: Service['priceRules'] = []) =>
   ({ id: 's1', name: 'Corte', price: 100, durationMinutes: 60, priceRules }) as Service;
@@ -60,5 +60,21 @@ describe('ruleLabel', () => {
     expect(ruleLabel({ days: [0, 1], start: '00:00', end: '24:00', price: 1 })).toBe(
       'Seg e Dom, o dia todo',
     );
+  });
+});
+
+describe('visibleRules', () => {
+  const rule = { days: [1, 2], start: '08:00', end: '12:00', price: 100 };
+
+  it('shows a rule that is repeated only once, in the order they came', () => {
+    const other = { ...rule, price: 120 };
+    expect(visibleRules({ priceRules: [rule, other, { ...rule, days: [2, 1] }] })).toEqual([
+      rule,
+      other,
+    ]);
+  });
+
+  it('has no rules for a service without them', () => {
+    expect(visibleRules({})).toEqual([]);
   });
 });

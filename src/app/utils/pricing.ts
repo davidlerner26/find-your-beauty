@@ -20,6 +20,17 @@ export const priceAt = (service: Service, date: Date, time: string) =>
 export const lowestPrice = (service: Service) =>
   Math.min(service.price, ...(service.priceRules ?? []).map((rule) => rule.price));
 
+// The rules to show: a rule that is the same as one before it (same days, hours and price) says nothing new, so it is shown once
+export const visibleRules = (service: Pick<Service, 'priceRules'>): PriceRule[] => {
+  const seen = new Set<string>();
+  return (service.priceRules ?? []).filter((rule) => {
+    const key = `${[...rule.days].sort().join(',')}|${rule.start}|${rule.end}|${rule.price}`;
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+};
+
 // "Sex e Sáb, 18:00 às 22:00"
 export const ruleLabel = (rule: PriceRule) => {
   const days = [...rule.days]

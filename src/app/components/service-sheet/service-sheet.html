@@ -79,7 +79,7 @@
       <p class="screen-price">{{ service().price | price }}</p>
       @if (service().priceRules?.length) {
         <ul class="price-rules muted">
-          @for (rule of service().priceRules; track $index) {
+          @for (rule of visibleRules(service()); track $index) {
             <li>
               {{ ruleLabel(rule) }}: <strong>{{ rule.price | price }}</strong>
             </li>

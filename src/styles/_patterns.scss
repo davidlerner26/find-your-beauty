@@ -128,3 +128,30 @@
     }
   }
 }
+
+// The message of an empty screen (agenda, messages, notifications) in the middle of the area between the bars of the app, always in
+// the same place: the bottom tabs on phones (5rem), the bar on top on wide screens (4.5rem). The box does not take the clicks, only
+// what is inside it (the button).
+@mixin empty-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: calc(5rem + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 1.5rem;
+  text-align: center;
+  pointer-events: none;
+
+  > * {
+    pointer-events: auto;
+  }
+
+  @media (min-width: 1024px) {
+    top: 4.5rem;
+    bottom: 0;
+  }
+}

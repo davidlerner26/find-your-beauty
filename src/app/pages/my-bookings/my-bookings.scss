@@ -287,7 +287,9 @@ h3 a {
 }
 
 .empty {
-  padding: 1rem 0;
+  padding: 3rem 0;
+  // The message and the button in the middle of the list
+  text-align: center;
 }
 
 // The button of the empty list: the main action of the screen

@@ -37,6 +37,8 @@ export class ServiceSheet {
   private tracking = false;
 
   protected onDown(event: PointerEvent) {
+    // Wide screens: the sheet is a window, it is not pulled down
+    if (window.matchMedia('(min-width: 1024px)').matches) return;
     this.startX = event.clientX;
     this.startY = event.clientY;
     this.moved = false;

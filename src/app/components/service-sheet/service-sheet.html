@@ -14,6 +14,16 @@
   [style.transform]="'translateY(' + offset() + 'px)'"
   (keydown.escape)="closed.emit()"
 >
+  <!-- Wide screens: the window has an X on the corner (the bar to pull down is for phones) -->
+  <button
+    i18n-aria-label
+    type="button"
+    class="screen-close"
+    aria-label="Fechar"
+    (click)="closed.emit()"
+  >
+    <mat-icon>close</mat-icon>
+  </button>
   <div class="screen-scroll">
     <!-- Pull the photo (or the bar) down to close the sheet -->
     <div
